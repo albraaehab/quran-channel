@@ -199,6 +199,22 @@ def prepare_audio(ep, ref, build):
     return wav, ts
 
 
+def pingpong(clip, start, need):
+    """Forward+reverse loop of a clip (from `start`), repeated until it covers `need` seconds. Cached."""
+    out = ROOT / "build/_cache" / f"{clip.stem}_pp_{start}_{int(need) + 1}.mp4"
+    if out.exists():
+        return out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    one = probe_duration(clip) - start
+    reps = int(need // (2 * one)) + 1
+    f = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},split[a][b];"
+         f"[b]reverse[r];[a][r]concat=n=2:v=1:a=0,loop=loop={reps - 1}:size=32767[v]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-i", str(clip), "-an", "-filter_complex", f,
+                    "-map", "[v]", "-t", f"{need + 1:.2f}", "-c:v", "libx264", "-crf", "16", "-preset", "fast", str(out)],
+                   check=True)
+    return out
+
+
 def compose(ep, ref, ov, out, wav, ts):
     intro, outro, xf = ep["intro_seconds"], ep["outro_seconds"], ep["crossfade"]
     audio_dur = probe_duration(wav)
@@ -219,8 +235,13 @@ def compose(ep, ref, ov, out, wav, ts):
         seg = (b - a) + (xf if i < len(bounds) - 1 else 0)
         clip = ROOT / s["clip"]
         if s["clip_start"] + seg > probe_duration(clip) + 0.01:
-            die(f"المشهد {s['clip']} أقصر من المطلوب ({seg:.1f}ث)")
-        args += ["-ss", str(s["clip_start"]), "-t", f"{seg:.3f}", "-i", str(clip)]
+            # short clip: play forward then backward (ping-pong) so the motion stays continuous, never a hard jump
+            clip = pingpong(clip, s["clip_start"], seg)
+            if probe_duration(clip) + 0.01 < seg:
+                die(f"المشهد {s['clip']} أقصر من المطلوب حتى بعد التكرار ({seg:.1f}ث)")
+            args += ["-t", f"{seg:.3f}", "-i", str(clip)]
+        else:
+            args += ["-ss", str(s["clip_start"]), "-t", f"{seg:.3f}", "-i", str(clip)]
         filt.append(f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
                     f"eq=brightness={ep.get('bg_brightness', 0.0)}:saturation={ep.get('bg_saturation', 1.0)},format=yuv420p,setpts=PTS-STARTPTS[s{i}]")
     # crossfade chain
