@@ -30,3 +30,10 @@ transparent girih band blended under the text, duration auto from `--video` with
 - `"style": "majd"` + `"layout": "arch"` — PRIMARY: gold arch window with the real scene, side rosettes, full-width ayah band.
 - `"style": "majd"` + `"layout": "star"` — secondary, used less: eight-point star window, notched ribbon.
 - `"layout": "page"` (light manuscript page) — rejected, do not use.
+
+## Scene library (raw/clips/library.json)
+Every clip: file, license (CC0 / public domain / CC BY only), source page, artist, tags, and where it was used.
+Scenes in a spec may give `"tags": [...]` instead of a clip: the least-used clip with a free stretch is picked.
+Builds with `--final` record the stretches used; a final video can never reuse a stretch another final video used,
+a clip never appears twice in one video, and a clip is used in at most 3 videos. `python3 scripts/library.py` shows the table.
+Series dropped by the user: Quran stories.
