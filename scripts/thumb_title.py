@@ -16,7 +16,26 @@ ap.add_argument("name"); ap.add_argument("reciter")
 ap.add_argument("--tagline", default=""); ap.add_argument("--font", default="aref")
 ap.add_argument("--sfont", default=None, help="font for the small word سورة (default: same as --font)")
 ap.add_argument("--band", action="store_true"); ap.add_argument("--duration", default="")
+ap.add_argument("--video", default="", help="video file: duration label is computed from it")
 a = ap.parse_args()
+
+
+def duration_label(sec):
+    """Arabic, rounded, natural: دقيقة / دقيقتان / ٥ دقائق / ١٥ دقيقة / ساعة / ساعة ونصف / ساعتان / ٣ ساعات"""
+    d = lambda n: str(n).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
+    m = round(sec / 60)
+    if sec >= 50 * 60:
+        h = round(sec / 1800) / 2          # nearest half hour
+        return {1: "ساعة", 1.5: "ساعة ونصف", 2: "ساعتان", 2.5: "ساعتان ونصف"}.get(h) or (
+            (f"{d(int(h))} {'ساعات' if h < 11 else 'ساعة'}" + ("" if h == int(h) else " ونصف")))
+    if m <= 1: return "دقيقة"
+    if m == 2: return "دقيقتان"
+    return f"{d(m)} دقائق" if m <= 10 else f"{d(m)} دقيقة"
+
+
+if a.video and not a.duration:
+    secs = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.video]))
+    a.duration = duration_label(secs)
 out = Path(a.out).resolve(); out.parent.mkdir(parents=True, exist_ok=True)
 bg = out.with_suffix(".bg.jpg")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a.at), "-i", str(ROOT / a.clip), "-frames:v", "1", "-vf",
@@ -28,8 +47,8 @@ if a.band:  # light strapwork on transparent ground, faded at the top edge
     band = f'<div class="band">{svg}</div>'
 clock = ('<svg class="clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/>'
          '<path d="M12 6.5V12l3.6 2.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>')
-lead = f'{clock}{html.escape(a.duration)} {html.escape(a.tagline)}' if a.duration else html.escape(a.tagline)
-sub = " · ".join(x for x in (lead, html.escape(a.reciter)) if x)
+dur_part = f'<span class="nb">{clock}{html.escape(a.duration)}</span>' if a.duration else ""
+sub = " · ".join(x for x in (dur_part, html.escape(a.tagline), html.escape(a.reciter)) if x)
 dur = ""
 page = f"""<html><head><meta charset="utf-8"><style>
 @font-face {{ font-family:T; src:url('file://{ROOT}/fonts/{FONTS[a.font]}'); }}
@@ -47,7 +66,8 @@ html,body{{margin:0;width:1280px;height:720px;overflow:hidden;direction:rtl}}
 .n{{font-family:T;font-size:178px;color:#fff;line-height:1.05;
    text-shadow:0 4px 24px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.6)}}
 .sub{{font-family:A;font-size:44px;color:#f3e3b5;margin-top:6px;text-shadow:0 2px 10px rgba(0,0,0,.9)}}
-.clk{{width:38px;height:38px;vertical-align:-6px;margin-left:10px}}
+.clk{{width:28px;height:28px;vertical-align:-3px;margin-left:8px}}
+.nb{{white-space:nowrap}}
 .dur{{position:absolute;top:28px;right:30px;font-family:A;font-weight:700;font-size:40px;color:#fff;
      background:rgba(0,0,0,.55);padding:2px 24px 10px;border-radius:10px;border-bottom:3px solid #d9ae55}}
 </style></head><body><div class="bg"></div><div class="shade"></div>{band}{dur}
