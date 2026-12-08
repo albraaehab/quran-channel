@@ -1,0 +1,48 @@
+{
+ "id": "hifz_093_1-3_afasy_test",
+ "surah": 93,
+ "surah_name": "الضحى",
+ "reciter_id": 7,
+ "reciter_name": "مشاري راشد العفاسي",
+ "audio": "raw/afasy_93.mp3",
+ "timings": "raw/rec_7_93.json",
+ "intro_seconds": 4.0,
+ "outro_seconds": 2.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "meanings_note": "الكلمة تتحدد برقم موضعها في الآية (يبدأ من 1) وتتسحب من النص المرجعي، ما تتكتبش يدوي",
+ "ayah_from": 1,
+ "ayah_to": 3,
+ "repeat": 3,
+ "gap_seconds": 1.2,
+ "review": true,
+ "clip": "raw/clips/clouds.webm",
+ "clip_start": 0,
+ "blur": 18,
+ "meanings": {
+  "2": [
+   [
+    [
+     3
+    ],
+    "سكن بالخلق واشتد ظلامه"
+   ]
+  ],
+  "3": [
+   [
+    [
+     1,
+     2
+    ],
+    "ما تركك"
+   ],
+   [
+    [
+     4,
+     5
+    ],
+    "وما أبغضك"
+   ]
+  ]
+ }
+}

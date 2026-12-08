@@ -212,6 +212,30 @@ def probe_duration(path):
                                           "-of", "csv=p=0", str(path)]).decode().strip())
 
 
+def load_timings(ep):
+    return {int(x["verse_key"].split(":")[1]): x for x in json.load(open(ROOT / ep["timings"]))["audio_file"]["timestamps"]}
+
+
+def find_pause(ep, raw, a):
+    """The real pause between ayah a and a+1. The word timings can be off by a few hundred ms, so this is the
+    center of the quietest 240ms between the end of a's last word and shortly after a+1's first word."""
+    import numpy as np
+    words = lambda k: [w for w in raw[k]["segments"] if len(w) >= 3]
+    lo, hi = words(a)[-1][2] / 1000 - 0.1, words(a + 1)[0][1] / 1000 + 0.8
+    x = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-ss", f"{lo:.3f}", "-t", f"{hi - lo:.3f}",
+                      "-i", str(ROOT / ep["audio"]), "-ac", "1", "-ar", "8000", "-f", "f32le", "-"]), dtype=np.float32)
+    e = [float(np.sqrt(np.mean(x[k:k + 1920] ** 2))) for k in range(0, max(1, len(x) - 1920), 160)]
+    return lo + (int(np.argmin(e)) * 160 + 960) / 8000
+
+
+def rms_at(audio, t):
+    import numpy as np
+    pcm = subprocess.check_output(["ffmpeg", "-v", "error", "-ss", f"{max(0, t - 0.12):.3f}", "-t", "0.24", "-i",
+                                   str(audio), "-ac", "1", "-ar", "8000", "-f", "f32le", "-"])
+    x = np.frombuffer(pcm, dtype=np.float32)
+    return float(np.sqrt(np.mean(x ** 2))) if len(x) else 0.0
+
+
 def prepare_audio(ep, ref, build):
     """Returns (wav path, timings relative to it). Full surah: whole file. Excerpt: cut in the pause between ayat,
     and the cut points are checked to be silent so no word is ever clipped."""
@@ -222,16 +246,8 @@ def prepare_audio(ep, ref, build):
     first, last = min(ref), max(ref)
     src_dur = probe_duration(ROOT / ep["audio"])
     words = lambda a: [w for w in raw[a]["segments"] if len(w) >= 3]
-    def quietest(a):
-        """The word timings can be off by a few hundred ms, so look for the real pause between ayah a and a+1:
-        the center of the quietest 240ms between the end of a's last word and shortly after a+1's first word."""
-        lo, hi = words(a)[-1][2] / 1000 - 0.1, words(a + 1)[0][1] / 1000 + 0.8
-        x = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-ss", f"{lo:.3f}", "-t", f"{hi - lo:.3f}",
-                          "-i", str(ROOT / ep["audio"]), "-ac", "1", "-ar", "8000", "-f", "f32le", "-"]), dtype=np.float32)
-        e = [float(np.sqrt(np.mean(x[k:k + 1920] ** 2))) for k in range(0, max(1, len(x) - 1920), 160)]
-        return lo + (int(np.argmin(e)) * 160 + 960) / 8000
-    cut0 = 0.0 if first == 1 else quietest(first - 1)
-    cut1 = src_dur if last + 1 not in raw else quietest(last)
+    cut0 = 0.0 if first == 1 else find_pause(ep, raw, first - 1)
+    cut1 = src_dur if last + 1 not in raw else find_pause(ep, raw, last)
     wav = build / "recitation.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(ROOT / ep["audio"]), "-ss", f"{cut0:.3f}", "-to", f"{cut1:.3f}",
                     "-c:a", "pcm_s16le", str(wav)], check=True)
