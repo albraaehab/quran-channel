@@ -174,9 +174,12 @@ def render_overlays(ep, ref, outdir):
         elif vertical:
             head = (f'<div class="head"><div class="s">سورة</div><div class="n">{ep["surah_name"]}</div>'
                     f'<div class="r">{ep["reciter_name"]}</div></div>')
-            pages[f"a{a:03d}"] = f'<div class="band"></div>{head}<div class="wrap">{body}</div>'
+            # the header lives in its own layer that stays on screen; here only an invisible copy, for the safe-area check
+            pages[f"a{a:03d}"] = f'<div style="visibility:hidden">{head}</div><div class="wrap">{body}</div>'
+            pages["static"] = f'<div class="band"></div>{head}'
         else:
-            pages[f"a{a:03d}"] = f'<div class="band"></div><div class="wrap">{body}</div><div class="foot">{foot}</div>'
+            pages[f"a{a:03d}"] = f'<div class="wrap">{body}</div>'
+            pages["static"] = f'<div class="band"></div><div class="foot">{foot}</div>'
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium") if Path("/opt/pw-browsers/chromium").exists() else p.chromium.launch()
         pg = b.new_page(viewport={"width": W, "height": H})
@@ -334,21 +337,26 @@ def compose(ep, ref, ov, out, wav, ts):
 
     # overlays: intro card then one per ayah (shown from ayah start to next ayah start)
     n = len(ep["scenes"])
-    spans = [("intro", 0.3, intro - 0.15)] if intro >= 1.5 else []
+    # (page, start, end, fade): the surah/reciter layer stays on screen from the first ayah to the end;
+    # only the ayah text fades, when the ayah changes
+    afd = ep.get("overlay_fade", 0.35)
+    spans = [("intro", 0.3, intro - 0.15, afd)] if intro >= 1.5 else []
+    if (ov / "static.png").exists() and not majd:
+        spans.append(("static", max(0.0, intro - 0.15), total, 0.6))
     for a in sorted(ref):
         st = intro + ts[a][0]
         en = intro + (ts[a + 1][0] if a + 1 in ts else audio_dur + 1.2)
-        spans.append((f"a{a:03d}", st, en))
+        spans.append((f"a{a:03d}", st, en, afd))
     cur = "bg"
     if majd:   # static frame over the whole video, then the whole picture fades in/out together
         args += ["-loop", "1", "-t", f"{total:.3f}", "-i", str(ov / "frame.png")]
         filt.append(f"[{n}:v]format=rgba[fr];[bg][fr]overlay=0:0[bgf]")
         cur, n = "bgf", n + 1
-    for j, (name, st, en) in enumerate(spans):
+    for j, (name, st, en, fd) in enumerate(spans):
         idx = n + j
         d = en - st
         args += ["-loop", "1", "-t", f"{d:.3f}", "-i", str(ov / f"{name}.png")]
-        fd = min(ep.get("overlay_fade", 0.35), d / 4)
+        fd = min(fd, d / 4)
         filt.append(f"[{idx}:v]format=rgba,fade=t=in:st=0:d={fd:.2f}:alpha=1,"
                     f"fade=t=out:st={d - fd:.3f}:d={fd:.2f}:alpha=1,setpts=PTS-STARTPTS+{st:.3f}/TB[o{j}]")
         filt.append(f"[{cur}][o{j}]overlay=0:0:eof_action=pass[v{j}]")

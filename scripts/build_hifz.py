@@ -59,14 +59,16 @@ def pages_for(ep, ref):
                 f"<b>{html.escape(w)}</b>: {html.escape(g)}" for w, g in m) + "</div>"
         return b
 
+    # layers: the header stays on screen the whole time; the counter switches instantly; only the ayah fades,
+    # and only when the ayah changes (not between repeats of the same ayah)
+    P["hdr"] = top
     for a in ref:
+        P[f"a{a:03d}"] = f'<div class="wrap">{ayah_block(a)}</div>'
         for r in range(1, N + 1):
             dots = "".join(f'<span class="dot{" on" if k <= r else ""}"></span>' for k in range(1, N + 1))
-            P[f"a{a:03d}_r{r}"] = (f'{top}<div class="wrap">{ayah_block(a)}</div>'
-                                  f'<div class="count"><div class="dots">{dots}</div>'
+            P[f"c{a:03d}_r{r}"] = (f'<div class="count"><div class="dots">{dots}</div>'
                                   f'الآية {ar(a - first + 1)} من {ar(len(ref))} · التكرار {ar(r)} من {ar(N)}</div>')
-        P[f"v{a:03d}"] = (f'{top}<div class="wrap">{ayah_block(a)}</div>'
-                          f'<div class="count">مراجعة: {rng} مع بعض</div>')
+    P["crev"] = f'<div class="count">مراجعة: {rng} مع بعض</div>'
     return P
 
 
@@ -81,7 +83,7 @@ def render(ep, ref, outdir):
             f = outdir / "_page.html"
             f.write_text(f"<html><head><meta charset='utf-8'><style>{css}</style></head><body>{body}</body></html>", encoding="utf-8")
             pg.goto(f.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(120)
-            if name[0] in "av":
+            if name[0] == "a":
                 a = int(name[1:4])
                 # shrink long ayat until they fit between the header and the counter (never cut)
                 pg.evaluate("""() => { const w = document.querySelector('.wrap'), a = document.querySelector('.ayah');
@@ -142,13 +144,16 @@ def main():
     N, gap, intro, outro = ep.get("repeat", 3), ep.get("gap_seconds", 1.2), ep["intro_seconds"], ep["outro_seconds"]
 
     # timeline: (overlay page, start, end) and (audio segment, start)
-    spans, place, t = [("intro", 0.3, intro - 0.2)], [], intro
+    # spans: (page, start, end, fade seconds)
+    spans, place, t = [("intro", 0.3, intro - 0.2, 0.4)], [], intro
     for a in ref:
+        f, d, _ = segs[a]
+        a0 = t
         for r in range(1, N + 1):
-            f, d, _ = segs[a]
             place.append((a, t))
-            spans.append((f"a{a:03d}_r{r}", t - (0.25 if r == 1 else 0), t + d + gap * (0.6 if r < N else 0.3)))
+            spans.append((f"c{a:03d}_r{r}", t - (0.25 if r == 1 else 0), t + d + gap - (0.25 if r == N else 0), 0))
             t += d + gap
+        spans.append((f"a{a:03d}", a0 - 0.25, t - 0.25, 0.3))
     if ep.get("review", True):
         t += 0.8
         f, d, _ = segs["all"]
@@ -157,9 +162,11 @@ def main():
         for i, a in enumerate(al):
             st = t + review_ts[a]
             en = t + (review_ts[al[i + 1]] if i + 1 < len(al) else d + 0.8)
-            spans.append((f"v{a:03d}", st - (0.25 if i == 0 else 0), en))
+            spans.append((f"a{a:03d}", st - (0.25 if i == 0 else 0), en, 0.3))
+        spans.append(("crev", t - 1.05, t + d + 0.8, 0))
         t += d
     total = t + outro
+    spans.append(("hdr", intro - 0.2, total, 0.4))
 
     # audio: silence + segments concatenated exactly (no mixing, no level change)
     args, filt, chain, cur = ["ffmpeg", "-v", "error", "-y"], [], [], 0.0
@@ -180,12 +187,12 @@ def main():
           f"gblur=sigma={ep.get('blur', 18)},eq=brightness={ep.get('bg_brightness', -0.22)}:saturation={ep.get('bg_saturation', 0.8)},"
           f"vignette=PI/6,format=yuv420p,fade=t=in:st=0:d=1,fade=t=out:st={total - 1.5:.3f}:d=1.5[bg]"]
     cur = "bg"
-    for j, (name, st, en) in enumerate(spans):
+    for j, (name, st, en, fd) in enumerate(spans):
         d = en - st
         vargs += ["-loop", "1", "-t", f"{d:.3f}", "-i", str(ov / f"{name}.png")]
-        fd = min(0.25, d / 4)
-        vf.append(f"[{j + 1}:v]format=rgba,fade=t=in:st=0:d={fd:.2f}:alpha=1,fade=t=out:st={d - fd:.3f}:d={fd:.2f}:alpha=1,"
-                  f"setpts=PTS-STARTPTS+{st:.3f}/TB[o{j}]")
+        fd = min(fd, d / 4)
+        fades = (f"fade=t=in:st=0:d={fd:.2f}:alpha=1,fade=t=out:st={d - fd:.3f}:d={fd:.2f}:alpha=1," if fd > 0 else "")
+        vf.append(f"[{j + 1}:v]format=rgba,{fades}setpts=PTS-STARTPTS+{st:.3f}/TB[o{j}]")
         vf.append(f"[{cur}][o{j}]overlay=0:0:eof_action=pass[v{j}]")
         cur = f"v{j}"
     vargs += ["-i", str(wav), "-filter_complex", ";".join(vf), "-map", f"[{cur}]", "-map", f"{len(spans) + 1}:a",
