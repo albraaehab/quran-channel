@@ -41,6 +41,8 @@ def _rosette(cx, cy, r, gid):
 def frame_svg(theme, surah_name, reciter_label, layout="arch"):
     if layout == "star":
         return frame_star_svg(theme, surah_name, reciter_label)
+    if layout == "page":
+        return frame_page_svg(theme, surah_name, reciter_label)
     t = THEMES[theme]
     x, y, w, h = WIN
     arch = _arch(x, y, w, h)
@@ -112,11 +114,13 @@ FIT_JS = """() => { const w = document.querySelector('.wrap'), a = document.quer
 
 
 def css(fonts, layout="arch"):
-    t0, t1 = TEXT_BOX
+    t0, t1 = LAYOUTS[layout]["text"]
     out = (CSS.replace("{fonts}", fonts).replace("{t0}", str(t0)).replace("{th}", str(t1 - t0))
               .replace("{plq_top}", str(BAND[1] + 40)))
     if layout == "star":
         out += STAR_CSS
+    if layout == "page":
+        out += PAGE_CSS
     return out
 
 
@@ -198,3 +202,71 @@ STAR_CSS = """
 .wrap { left:250px; right:250px; }
 .ayah { max-width:1420px; }
 """.replace("{plq}", str(BAND[1] + 36))
+
+
+# ---------------------------------------------------------------- layout 3: illuminated manuscript page (light)
+# Cream page with an illuminated border; the scene stands in a tall arch on the right, the ayah is written in dark
+# ink on the page at the left, like a mushaf page.
+PAGE_WIN = (1110, 92, 700, 896)
+PAGE_TEXT = (250, 840)
+LAYOUTS["page"] = {"win": PAGE_WIN}
+for _k in ("arch", "star"):
+    LAYOUTS[_k]["text"] = TEXT_BOX
+LAYOUTS["page"]["text"] = PAGE_TEXT
+PAGE_INK = {"cream": {"paper": "#f4ead3", "edge": "#d9c49a", "blue": "#1d4a72", "ink": "#2a1c0c"},
+            "sand":  {"paper": "#efe2c6", "edge": "#c9ae7c", "blue": "#7a2a1f", "ink": "#2a1608"},
+            "mint":  {"paper": "#eaf0e4", "edge": "#b9c9a6", "blue": "#1f5a46", "ink": "#14261c"}}
+
+
+def frame_page_svg(theme, surah_name, reciter_label):
+    t = PAGE_INK.get(theme, PAGE_INK["cream"])
+    x, y, w, h = PAGE_WIN
+    arch = _arch(x, y, w, h)
+    arch_o = _arch(x - 14, y - 16, w + 28, h + 30)
+    pat = pattern_paths(W, H, side=34, kind="8")
+    band = pattern_paths(W, H, side=9, kind="8")
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#f3d98c"/><stop offset=".5" stop-color="#c79634"/><stop offset="1" stop-color="#8a5f1c"/></linearGradient>
+ <radialGradient id="paper" cx="40%" cy="45%" r="80%"><stop offset="0" stop-color="{t['paper']}"/><stop offset=".75" stop-color="{t['paper']}"/>
+  <stop offset="1" stop-color="{t['edge']}"/></radialGradient>
+ <mask id="hole"><rect width="{W}" height="{H}" fill="#fff"/><path d="{arch}" fill="#000"/></mask>
+ <mask id="border"><rect width="{W}" height="{H}" fill="#fff"/><rect x="44" y="44" width="{W - 88}" height="{H - 88}" fill="#000"/></mask>
+ <filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#5a3a10" flood-opacity=".35"/></filter>
+</defs>
+<g mask="url(#hole)">
+ <rect width="{W}" height="{H}" fill="url(#paper)"/>
+ <path d="{pat}" fill="none" stroke="#b08a4a" stroke-width="1.2" opacity=".13"/>
+ <g mask="url(#border)"><rect width="{W}" height="{H}" fill="{t['blue']}"/>
+  <path d="{band}" fill="none" stroke="url(#gold)" stroke-width="1.6"/></g>
+ <path d="{arch_o}" fill="{t['blue']}"/>
+</g>
+<rect x="18" y="18" width="{W - 36}" height="{H - 36}" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<rect x="44" y="44" width="{W - 88}" height="{H - 88}" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<rect x="56" y="56" width="{W - 112}" height="{H - 112}" fill="none" stroke="{t['blue']}" stroke-width="1.5"/>
+<g filter="url(#sh)">
+ <path d="{arch_o}" fill="none" stroke="url(#gold)" stroke-width="5"/>
+ <path d="{arch}" fill="none" stroke="url(#gold)" stroke-width="3"/>
+ <circle cx="{x + w / 2}" cy="{y - 30}" r="8" fill="url(#gold)"/>
+ <path d="M150,104 H1000 a46,46 0 0 1 0,92 H150 a46,46 0 0 1 0,-92 Z" fill="{t['blue']}" stroke="url(#gold)" stroke-width="5"/>
+ <path d="M160,114 H990 a36,36 0 0 1 0,72 H160 a36,36 0 0 1 0,-72 Z" fill="none" stroke="url(#gold)" stroke-width="1.5"/>
+ <path d="M575,{H - 132} l14,14 l-14,14 l-14,-14 Z" fill="url(#gold)"/>
+ <path d="M260,{H - 118} H520 M630,{H - 118} H890" stroke="#c79634" stroke-width="2.5"/>
+</g>
+</svg>""", (f'<div class="tab"><span class="s">سورة</span> <span class="n">{html.escape(surah_name)}</span></div>'
+            f'<div class="plq">{html.escape(reciter_label)}</div>')
+
+
+PAGE_CSS = """
+.tab { left:150px; width:850px; top:104px; height:92px; display:flex; align-items:center; justify-content:center; gap:16px; }
+.tab .s { font-size:36px; } .tab .n { font-size:62px; }
+.plq { left:150px; width:850px; top:{plq}px; height:60px; line-height:60px; color:{ink}; text-shadow:none; font-size:34px; }
+.wrap { left:120px; right:860px; }
+.ayah { color:{ink}; text-shadow:none; max-width:920px; font-size:74px; line-height:1.9; }
+.num { color:#9a6a1e; }
+.mean { color:#7a5520; text-shadow:none; font-size:34px; }
+.mean b { color:{ink}; }
+.big { color:{blue}; text-shadow:none; font-size:80px; }
+.basmv { color:{ink}; text-shadow:none; font-size:58px; margin-top:20px; }
+""".replace("{plq}", str(H - 210 + 12)).replace("{ink}", PAGE_INK["cream"]["ink"]).replace("{blue}", PAGE_INK["cream"]["blue"])

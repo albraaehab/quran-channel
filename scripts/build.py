@@ -181,7 +181,7 @@ def render_overlays(ep, ref, outdir):
                     die(f"النص المرسوم للآية {int(name[1:])} مختلف عن المرجع")
                 box = pg.eval_on_selector(".wrap", "e => { const r = [...e.querySelectorAll('.ayah,.mean')].map(x => x.getBoundingClientRect()); return [Math.min(...r.map(b => b.top)), Math.max(...r.map(b => b.bottom))]; }")
                 hb = pg.eval_on_selector(".head", "e => e.getBoundingClientRect().bottom") if vertical else 0
-                lo, hi = (SM.TEXT_BOX[0] - 1, SM.TEXT_BOX[1] + 1) if majd else (hb + 10, H - (480 if vertical else 100))
+                lo, hi = (SM.LAYOUTS[ep.get("layout", "arch")]["text"][0] - 1, SM.LAYOUTS[ep.get("layout", "arch")]["text"][1] + 1) if majd else (hb + 10, H - (480 if vertical else 100))
                 if box[0] < lo or box[1] > hi:
                     die(f"نص الآية {int(name[1:])} طالع برّه المساحة الآمنة ({box[0]:.0f}–{box[1]:.0f})")
                 fam = pg.evaluate("document.fonts.check('92px Q')")
