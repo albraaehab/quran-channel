@@ -25,3 +25,8 @@ python3 scripts/build.py episodes/093_duha_test.json
 ## Thumbnail (approved)
 `scripts/thumb_title.py` defaults = the approved design (v6 #2): Reem Kufi for both "سورة" and the surah name,
 transparent girih band blended under the text, duration auto from `--video` with a small clock, then tagline · reciter.
+
+## Long-video TV styles (approved)
+- `"style": "majd"` + `"layout": "arch"` — PRIMARY: gold arch window with the real scene, side rosettes, full-width ayah band.
+- `"style": "majd"` + `"layout": "star"` — secondary, used less: eight-point star window, notched ribbon.
+- `"layout": "page"` (light manuscript page) — rejected, do not use.
