@@ -110,16 +110,16 @@ html,body { margin:0; width:{W}px; height:{H}px; background:transparent; directi
 """
 
 # Shorts (1080x1920): text kept inside the area YouTube's buttons and captions never cover
-# (top ~150px, bottom ~480px, right ~140px), so everything sits a bit left of center.
+# (top ~150px, bottom ~480px); the buttons on the right sit low, so the centered text stays clear of them.
 CSS_V = """
 @font-face { font-family: K; src: url('file://{fonts}/display/ReemKufi-Bold.woff2'); }
-.band { top:24%; height:52%; background:radial-gradient(ellipse 70% 50% at 45% 50%, rgba(0,0,0,.34), rgba(0,0,0,.12) 60%, rgba(0,0,0,0) 100%); }
-.wrap { inset:0 140px 380px 40px; }
+.band { top:22%; height:56%; background:radial-gradient(ellipse 75% 50% at 50% 50%, rgba(0,0,0,.34), rgba(0,0,0,.12) 60%, rgba(0,0,0,0) 100%); }
+.wrap { inset:0 90px 380px 90px; }
 .ayah { font-size:80px; line-height:1.95; max-width:860px; }
 .num { font-size:62px; }
-.mean { font-size:38px; max-width:780px; line-height:1.6; padding:12px 28px; }
+.mean { font-size:42px; max-width:780px; line-height:1.6; padding:12px 28px; }
 .mean .sep { display:block; height:0; overflow:hidden; }
-.head { position:absolute; top:210px; left:40px; right:140px; text-align:center; text-shadow:0 2px 14px rgba(0,0,0,.85); }
+.head { position:absolute; top:200px; left:90px; right:90px; text-align:center; text-shadow:0 2px 14px rgba(0,0,0,.85); }
 .head .s { font-family:K; font-size:40px; color:#f3e3b5; }
 .head .n { font-family:K; font-size:92px; color:#fff; line-height:1.1; }
 .head .r { font-family:A; font-size:38px; color:rgba(255,255,255,.9); margin-top:6px; }
@@ -269,7 +269,7 @@ def compose(ep, ref, ov, out, wav, ts):
         else:
             args += ["-ss", str(s["clip_start"]), "-t", f"{seg:.3f}", "-i", str(clip)]
         filt.append(f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
-                    f"eq=brightness={ep.get('bg_brightness', 0.0)}:saturation={ep.get('bg_saturation', 1.0)},format=yuv420p,setpts=PTS-STARTPTS[s{i}]")
+                    f"eq=brightness={ep.get('bg_brightness', -0.07 if ep.get('format') == 'vertical' else 0.0)}:saturation={ep.get('bg_saturation', 1.0)},format=yuv420p,setpts=PTS-STARTPTS[s{i}]")
     # crossfade chain
     last, acc = "s0", bounds[0][1] - bounds[0][0]
     for i in range(1, len(bounds)):
