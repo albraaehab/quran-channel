@@ -13,9 +13,9 @@ FONTS = {"aref": "display/ArefRuqaa-Bold.woff2", "reem": "display/ReemKufi-Bold.
 ap = argparse.ArgumentParser()
 ap.add_argument("out"); ap.add_argument("clip"); ap.add_argument("at", type=float)
 ap.add_argument("name"); ap.add_argument("reciter")
-ap.add_argument("--tagline", default=""); ap.add_argument("--font", default="aref")
+ap.add_argument("--tagline", default=""); ap.add_argument("--font", default="reem")
 ap.add_argument("--sfont", default=None, help="font for the small word سورة (default: same as --font)")
-ap.add_argument("--band", action="store_true"); ap.add_argument("--duration", default="")
+ap.add_argument("--no-band", dest="band", action="store_false"); ap.add_argument("--duration", default="")
 ap.add_argument("--video", default="", help="video file: duration label is computed from it")
 a = ap.parse_args()
 

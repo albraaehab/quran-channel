@@ -21,3 +21,7 @@ python3 scripts/build.py episodes/093_duha_test.json
 - المعاني: التفسير الميسر (عبر Quran.com API).
 - الخط: Amiri Quran (رخصة OFL).
 - المشاهد (التجربة): Wikimedia Commons — راجع `episodes/*.json` للرخصة لكل مشهد.
+
+## Thumbnail (approved)
+`scripts/thumb_title.py` defaults = the approved design (v6 #2): Reem Kufi for both "سورة" and the surah name,
+transparent girih band blended under the text, duration auto from `--video` with a small clock, then tagline · reciter.
