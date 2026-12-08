@@ -130,7 +130,11 @@ def render_overlays(ep, ref, outdir):
     from playwright.sync_api import sync_playwright
     outdir.mkdir(parents=True, exist_ok=True)
     vertical = ep.get("format") == "vertical"
-    css = (CSS + (CSS_V if vertical else "")).replace("{fonts}", str(ROOT / "fonts")).replace("{W}", str(W)).replace("{H}", str(H))
+    majd = ep.get("style") == "majd"
+    if majd:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import style_majd as SM
+    css = (CSS + (CSS_V if vertical else "") + (SM.css(str(ROOT / "fonts")) if majd else "")).replace("{fonts}", str(ROOT / "fonts")).replace("{W}", str(W)).replace("{H}", str(H))
     foot = f"سورة {ep['surah_name']} · القارئ {ep['reciter_name']}"
     pages = {}
     first, last = min(ref), max(ref)
@@ -139,6 +143,10 @@ def render_overlays(ep, ref, outdir):
     basm = f'<div class="basm">{BASMALA}</div>' if first == 1 and ep["surah"] != 9 else ""
     pages["intro"] = (f'<div class="band"></div><div class="wrap"><div class="title">سورة {ep["surah_name"]}</div>'
                       f'{rng}<div class="sub">بصوت القارئ {ep["reciter_name"]}</div>{basm}</div>')
+    if majd:
+        svg, labels = SM.frame_svg(ep.get("theme", "green"), ep["surah_name"], f"القارئ / {ep['reciter_name']}")
+        pages["frame"] = f'<div class="frame">{svg}</div>{labels}'
+        pages["intro"] = SM.intro_body(ep["surah_name"], BASMALA if first == 1 and ep["surah"] != 9 else "")
     for a, t in ref.items():
         num = f'<span class="num">﴿{str(a).translate(AR_DIGITS)}﴾</span>'
         # data-quran holds the exact text that is drawn, read back after render for verification
@@ -147,7 +155,9 @@ def render_overlays(ep, ref, outdir):
         if m:
             items = '<span class="sep">•</span>'.join(f"<b>{html.escape(w)}</b>: {html.escape(g)}" for w, g in m)
             body += f'<div class="mean">{items}</div>'
-        if vertical:
+        if majd:
+            pages[f"a{a:03d}"] = f'<div class="wrap">{body}</div>'
+        elif vertical:
             head = (f'<div class="head"><div class="s">سورة</div><div class="n">{ep["surah_name"]}</div>'
                     f'<div class="r">{ep["reciter_name"]}</div></div>')
             pages[f"a{a:03d}"] = f'<div class="band"></div>{head}<div class="wrap">{body}</div>'
@@ -163,13 +173,16 @@ def render_overlays(ep, ref, outdir):
             pg.goto(page_file.as_uri())
             pg.evaluate("document.fonts.ready")
             pg.wait_for_timeout(150)
+            if majd:
+                pg.evaluate(SM.FIT_JS)
             if name.startswith("a"):
                 drawn = pg.eval_on_selector("[data-quran]", "e => e.textContent")
                 if drawn != ref[int(name[1:])]:
                     die(f"النص المرسوم للآية {int(name[1:])} مختلف عن المرجع")
                 box = pg.eval_on_selector(".wrap", "e => { const r = [...e.querySelectorAll('.ayah,.mean')].map(x => x.getBoundingClientRect()); return [Math.min(...r.map(b => b.top)), Math.max(...r.map(b => b.bottom))]; }")
                 hb = pg.eval_on_selector(".head", "e => e.getBoundingClientRect().bottom") if vertical else 0
-                if box[0] < hb + 10 or box[1] > H - (480 if vertical else 100):
+                lo, hi = (SM.TEXT_BOX[0] - 1, SM.TEXT_BOX[1] + 1) if majd else (hb + 10, H - (480 if vertical else 100))
+                if box[0] < lo or box[1] > hi:
                     die(f"نص الآية {int(name[1:])} طالع برّه المساحة الآمنة ({box[0]:.0f}–{box[1]:.0f})")
                 fam = pg.evaluate("document.fonts.check('92px Q')")
                 if not fam:
@@ -195,14 +208,16 @@ def prepare_audio(ep, ref, build):
     first, last = min(ref), max(ref)
     src_dur = probe_duration(ROOT / ep["audio"])
     words = lambda a: [w for w in raw[a]["segments"] if len(w) >= 3]
-    if first == 1:
-        cut0 = 0.0
-    else:
-        cut0 = (words(first - 1)[-1][2] + words(first)[0][1]) / 2000
-    if last + 1 not in raw:
-        cut1 = src_dur
-    else:
-        cut1 = (words(last)[-1][2] + words(last + 1)[0][1]) / 2000
+    def quietest(a):
+        """The word timings can be off by a few hundred ms, so look for the real pause between ayah a and a+1:
+        the center of the quietest 240ms between the end of a's last word and shortly after a+1's first word."""
+        lo, hi = words(a)[-1][2] / 1000 - 0.1, words(a + 1)[0][1] / 1000 + 0.8
+        x = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-ss", f"{lo:.3f}", "-t", f"{hi - lo:.3f}",
+                          "-i", str(ROOT / ep["audio"]), "-ac", "1", "-ar", "8000", "-f", "f32le", "-"]), dtype=np.float32)
+        e = [float(np.sqrt(np.mean(x[k:k + 1920] ** 2))) for k in range(0, max(1, len(x) - 1920), 160)]
+        return lo + (int(np.argmin(e)) * 160 + 960) / 8000
+    cut0 = 0.0 if first == 1 else quietest(first - 1)
+    cut1 = src_dur if last + 1 not in raw else quietest(last)
     wav = build / "recitation.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(ROOT / ep["audio"]), "-ss", f"{cut0:.3f}", "-to", f"{cut1:.3f}",
                     "-c:a", "pcm_s16le", str(wav)], check=True)
@@ -268,7 +283,13 @@ def compose(ep, ref, ov, out, wav, ts):
             args += ["-t", f"{seg:.3f}", "-i", str(clip)]
         else:
             args += ["-ss", str(s["clip_start"]), "-t", f"{seg:.3f}", "-i", str(clip)]
-        filt.append(f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
+        if ep.get("style") == "majd":   # scene plays inside the frame's window
+            import style_majd as SM
+            wx, wy, ww, wh = SM.WIN
+            fit = f"scale={ww}:{wh}:force_original_aspect_ratio=increase,crop={ww}:{wh},pad={W}:{H}:{wx}:{wy}:black,"
+        else:
+            fit = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+        filt.append(f"[{i}:v]{fit}fps={FPS},"
                     f"eq=brightness={ep.get('bg_brightness', -0.07 if ep.get('format') == 'vertical' else 0.0)}:saturation={ep.get('bg_saturation', 1.0)},format=yuv420p,setpts=PTS-STARTPTS[s{i}]")
     # crossfade chain
     last, acc = "s0", bounds[0][1] - bounds[0][0]
@@ -277,7 +298,9 @@ def compose(ep, ref, ov, out, wav, ts):
         filt.append(f"[{last}][s{i}]xfade=transition=fade:duration={xf}:offset={acc:.3f}[x{i}]")
         last, acc = f"x{i}", acc + (bounds[i][1] - bounds[i][0])
     # soft vignette for readability + fade from/to black
-    filt.append(f"[{last}]vignette=PI/8,fade=t=in:st=0:d=1,fade=t=out:st={total-1.5:.3f}:d=1.5[bg]")
+    majd = ep.get("style") == "majd"
+    fades = f"fade=t=in:st=0:d=1,fade=t=out:st={total-1.5:.3f}:d=1.5"
+    filt.append(f"[{last}]vignette=PI/8{'' if majd else ',' + fades}[bg]")
 
     # overlays: intro card then one per ayah (shown from ayah start to next ayah start)
     n = len(ep["scenes"])
@@ -287,6 +310,10 @@ def compose(ep, ref, ov, out, wav, ts):
         en = intro + (ts[a + 1][0] if a + 1 in ts else audio_dur + 1.2)
         spans.append((f"a{a:03d}", st, en))
     cur = "bg"
+    if majd:   # static frame over the whole video, then the whole picture fades in/out together
+        args += ["-loop", "1", "-t", f"{total:.3f}", "-i", str(ov / "frame.png")]
+        filt.append(f"[{n}:v]format=rgba[fr];[bg][fr]overlay=0:0[bgf]")
+        cur, n = "bgf", n + 1
     for j, (name, st, en) in enumerate(spans):
         idx = n + j
         d = en - st
@@ -297,6 +324,9 @@ def compose(ep, ref, ov, out, wav, ts):
         filt.append(f"[{cur}][o{j}]overlay=0:0:eof_action=pass[v{j}]")
         cur = f"v{j}"
 
+    if majd:
+        filt.append(f"[{cur}]{fades}[fin]")
+        cur = "fin"
     # audio: recitation untouched, only silence padded before and after
     ai = n + len(spans)
     args += ["-i", str(wav)]
