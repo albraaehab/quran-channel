@@ -1,0 +1,8 @@
+build/
+raw/clips/
+raw/frames/
+raw/*.mp3
+fonts/package/
+fonts/amiri/
+fonts/*.tgz
+__pycache__/

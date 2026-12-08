@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""Build a nature-scene Quran video from an episode spec.
+
+Steps: verify text -> render ayah overlays (Chromium) -> compose with ffmpeg -> verify output.
+Usage: python3 scripts/build.py episodes/093_duha_test.json
+"""
+import json, re, subprocess, sys, html, hashlib, unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+W, H, FPS = 1920, 1080, 30
+AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+
+def _basmala():
+    for line in open(Path(__file__).resolve().parent.parent / "raw/tanzil_uthmani.txt", encoding="utf-8"):
+        if line.startswith("1|1|"):
+            return line.rstrip("\n").split("|", 2)[2].strip()
+
+
+BASMALA = _basmala()  # taken from the reference text itself (Al-Fatiha 1:1), never typed by hand
+
+
+def die(msg):
+    print("❌ " + msg)
+    sys.exit(1)
+
+
+# ---------------------------------------------------------------- text
+def load_tanzil(surah):
+    """Reference text (Tanzil Uthmani). Ayah 1 of every surah except 1 and 9 carries the basmala prefix."""
+    out = {}
+    for line in open(ROOT / "raw/tanzil_uthmani.txt", encoding="utf-8"):
+        if line.startswith(f"{surah}|"):
+            _, a, t = line.rstrip("\n").split("|", 2)
+            out[int(a)] = t.strip()
+    if surah not in (1, 9) and out[1].startswith(BASMALA + " "):
+        out[1] = out[1][len(BASMALA) + 1:]
+    return out
+
+
+def load_qurancom(surah):
+    d = json.load(open(ROOT / f"raw/text_{surah}.json", encoding="utf-8"))
+    return {int(v["verse_key"].split(":")[1]): v["text_uthmani"].strip() for v in d["verses"]}
+
+
+def verify_text(ep):
+    ref = load_tanzil(ep["surah"])
+    alt = load_qurancom(ep["surah"])
+    if sorted(ref) != sorted(alt):
+        die("عدد الآيات مختلف بين المصدرين")
+    for a in ref:
+        if ref[a] != alt[a]:
+            die(f"الآية {a} مختلفة بين Tanzil و Quran.com")
+    # meanings: the word must be in the ayah, and the gloss must be verbatim from the tafsir source
+    tafsir = json.load(open(ROOT / f"raw/muyassar_{ep['surah']}.json", encoding="utf-8"))
+    tafsir_text = " ".join(re.sub("<[^>]+>", "", t["text"]) for t in tafsir["tafsirs"])
+    resolved = {}
+    for a, pairs in ep.get("meanings", {}).items():
+        words = ref[int(a)].split(" ")
+        for idx, gloss in pairs:
+            if any(i < 1 or i > len(words) for i in idx) or idx != list(range(idx[0], idx[-1] + 1)):
+                die(f"أرقام الكلمات {idx} غلط في الآية {a}")
+            word = " ".join(words[i - 1] for i in idx)  # pulled from the reference text, never typed
+            resolved.setdefault(a, []).append((word, gloss))
+            if gloss not in tafsir_text:
+                die(f"المعنى «{gloss}» مش منقول حرفياً من {ep['meanings_source']}")
+    print(f"✅ النص: {len(ref)} آية مطابقة حرف بحرف بين Tanzil و Quran.com")
+    ep["meanings"] = resolved
+    print(f"✅ المعاني: كل كلمة موجودة في آيتها وكل معنى منقول حرفياً من {ep['meanings_source']}")
+    return ref
+
+
+def verify_font(texts, font):
+    from fontTools.ttLib import TTFont
+    cmap = TTFont(font).getBestCmap()
+    missing = {c for t in texts for c in t if not c.isspace() and ord(c) not in cmap}
+    if missing:
+        die("الخط ناقصه حروف: " + " ".join(f"U+{ord(c):04X}" for c in missing))
+    print(f"✅ الخط {Path(font).name} فيه كل الحروف والعلامات المستخدمة")
+
+
+# ---------------------------------------------------------------- overlays
+CSS = """
+@font-face { font-family: Q; src: url('file://{fonts}/AmiriQuran.woff2'); }
+@font-face { font-family: A; src: url('file://{fonts}/Amiri.woff2'); }
+@font-face { font-family: A; font-weight: 700; src: url('file://{fonts}/Amiri-Bold.woff2'); }
+html,body { margin:0; width:{W}px; height:{H}px; background:transparent; direction:rtl; }
+.band { position:absolute; left:0; right:0; top:22%; height:56%;
+        background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,0,0,.42), rgba(0,0,0,.18) 60%, rgba(0,0,0,0) 100%); }
+.wrap { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.ayah { font-family:Q; color:#fff; font-size:92px; line-height:1.9; text-align:center; max-width:1600px;
+        text-shadow:0 2px 18px rgba(0,0,0,.85), 0 0 4px rgba(0,0,0,.6); }
+.num { font-family:Q; color:#f3e3b5; font-size:70px; }
+.mean { margin-top:26px; font-family:A; font-size:40px; color:#f3e3b5; text-align:center;
+        background:rgba(0,0,0,.38); padding:10px 34px; border-radius:14px; text-shadow:0 1px 6px rgba(0,0,0,.8); }
+.mean b { color:#fff; font-weight:700; }
+.mean .sep { opacity:.6; margin:0 14px; }
+.foot { position:absolute; bottom:46px; width:100%; text-align:center; font-family:A; font-size:34px;
+        color:rgba(255,255,255,.88); text-shadow:0 1px 8px rgba(0,0,0,.9); }
+.title { font-family:A; font-weight:700; font-size:120px; color:#fff; text-shadow:0 2px 22px rgba(0,0,0,.85); }
+.sub { font-family:A; font-size:46px; color:#f3e3b5; margin-top:10px; text-shadow:0 1px 10px rgba(0,0,0,.9); }
+.basm { font-family:Q; font-size:64px; color:#fff; margin-top:40px; text-shadow:0 2px 14px rgba(0,0,0,.85); }
+"""
+
+
+def render_overlays(ep, ref, outdir):
+    from playwright.sync_api import sync_playwright
+    outdir.mkdir(parents=True, exist_ok=True)
+    css = CSS.replace("{fonts}", str(ROOT / "fonts")).replace("{W}", str(W)).replace("{H}", str(H))
+    foot = f"سورة {ep['surah_name']} · القارئ {ep['reciter_name']}"
+    pages = {}
+    pages["intro"] = (f'<div class="band"></div><div class="wrap"><div class="title">سورة {ep["surah_name"]}</div>'
+                      f'<div class="sub">بصوت القارئ {ep["reciter_name"]}</div>'
+                      f'<div class="basm">{BASMALA}</div></div>')
+    for a, t in ref.items():
+        num = f'<span class="num">﴿{str(a).translate(AR_DIGITS)}﴾</span>'
+        # data-quran holds the exact text that is drawn, read back after render for verification
+        body = f'<div class="ayah"><span data-quran>{html.escape(t)}</span> {num}</div>'
+        m = ep.get("meanings", {}).get(str(a))
+        if m:
+            items = '<span class="sep">•</span>'.join(f"<b>{html.escape(w)}</b>: {html.escape(g)}" for w, g in m)
+            body += f'<div class="mean">{items}</div>'
+        pages[f"a{a:03d}"] = f'<div class="band"></div><div class="wrap">{body}</div><div class="foot">{foot}</div>'
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium") if Path("/opt/pw-browsers/chromium").exists() else p.chromium.launch()
+        pg = b.new_page(viewport={"width": W, "height": H})
+        for name, body in pages.items():
+            page_file = outdir / "_page.html"  # loaded from file:// so the local fonts are allowed
+            page_file.write_text(f"<html><head><meta charset='utf-8'><style>{css}</style></head><body>{body}</body></html>",
+                                 encoding="utf-8")
+            pg.goto(page_file.as_uri())
+            pg.evaluate("document.fonts.ready")
+            pg.wait_for_timeout(150)
+            if name.startswith("a"):
+                drawn = pg.eval_on_selector("[data-quran]", "e => e.textContent")
+                if drawn != ref[int(name[1:])]:
+                    die(f"النص المرسوم للآية {int(name[1:])} مختلف عن المرجع")
+                fam = pg.evaluate("document.fonts.check('92px Q')")
+                if not fam:
+                    die("الخط القرآني ما اتحملش")
+            pg.screenshot(path=str(outdir / f"{name}.png"), omit_background=True)
+        b.close()
+    print(f"✅ الآيات اترسمت ({len(ref)}) والنص المرسوم اتقرأ تاني وطابق المرجع")
+
+
+# ---------------------------------------------------------------- compose
+def probe_duration(path):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                          "-of", "csv=p=0", str(path)]).decode().strip())
+
+
+def compose(ep, ref, ov, out):
+    intro, outro, xf = ep["intro_seconds"], ep["outro_seconds"], ep["crossfade"]
+    ts = {int(x["verse_key"].split(":")[1]): (x["timestamp_from"] / 1000, x["timestamp_to"] / 1000)
+          for x in json.load(open(ROOT / ep["timings"]))["audio_file"]["timestamps"]}
+    if sorted(ts) != sorted(ref):
+        die("التوقيتات مش مغطية كل الآيات")
+    audio_dur = probe_duration(ROOT / ep["audio"])
+    total = intro + audio_dur + outro
+
+    # scene boundaries on the video timeline
+    bounds = []
+    for i, s in enumerate(ep["scenes"]):
+        start = 0 if i == 0 else intro + ts[s["from_ayah"]][0]
+        end = total if i == len(ep["scenes"]) - 1 else intro + ts[ep["scenes"][i + 1]["from_ayah"]][0]
+        bounds.append((start, end))
+    covered = sorted(a for s in ep["scenes"] for a in range(s["from_ayah"], s["to_ayah"] + 1))
+    if covered != sorted(ref):
+        die("المشاهد مش مغطية كل الآيات مرة واحدة بالظبط")
+
+    args, filt = ["ffmpeg", "-v", "error", "-y"], []
+    for i, (s, (a, b)) in enumerate(zip(ep["scenes"], bounds)):
+        seg = (b - a) + (xf if i < len(bounds) - 1 else 0)
+        clip = ROOT / s["clip"]
+        if s["clip_start"] + seg > probe_duration(clip) + 0.01:
+            die(f"المشهد {s['clip']} أقصر من المطلوب ({seg:.1f}ث)")
+        args += ["-ss", str(s["clip_start"]), "-t", f"{seg:.3f}", "-i", str(clip)]
+        filt.append(f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
+                    f"eq=brightness=-0.06:saturation=0.95,format=yuv420p,setpts=PTS-STARTPTS[s{i}]")
+    # crossfade chain
+    last, acc = "s0", bounds[0][1] - bounds[0][0]
+    for i in range(1, len(bounds)):
+        # each non-last segment carries xf extra seconds, so the fade starts exactly at the scene boundary
+        filt.append(f"[{last}][s{i}]xfade=transition=fade:duration={xf}:offset={acc:.3f}[x{i}]")
+        last, acc = f"x{i}", acc + (bounds[i][1] - bounds[i][0])
+    # soft vignette for readability + fade from/to black
+    filt.append(f"[{last}]vignette=PI/5,fade=t=in:st=0:d=1,fade=t=out:st={total-1.5:.3f}:d=1.5[bg]")
+
+    # overlays: intro card then one per ayah (shown from ayah start to next ayah start)
+    n = len(ep["scenes"])
+    spans = [("intro", 0.3, intro - 0.15)]
+    for a in sorted(ref):
+        st = intro + ts[a][0]
+        en = intro + (ts[a + 1][0] if a + 1 in ts else audio_dur + 1.2)
+        spans.append((f"a{a:03d}", st, en))
+    cur = "bg"
+    for j, (name, st, en) in enumerate(spans):
+        idx = n + j
+        d = en - st
+        args += ["-loop", "1", "-t", f"{d:.3f}", "-i", str(ov / f"{name}.png")]
+        fd = min(0.35, d / 4)
+        filt.append(f"[{idx}:v]format=rgba,fade=t=in:st=0:d={fd:.2f}:alpha=1,"
+                    f"fade=t=out:st={d - fd:.3f}:d={fd:.2f}:alpha=1,setpts=PTS-STARTPTS+{st:.3f}/TB[o{j}]")
+        filt.append(f"[{cur}][o{j}]overlay=0:0:eof_action=pass[v{j}]")
+        cur = f"v{j}"
+
+    # audio: recitation untouched, only silence padded before and after
+    ai = n + len(spans)
+    args += ["-i", str(ROOT / ep["audio"])]
+    ms = int(intro * 1000)
+    filt.append(f"[{ai}:a]adelay={ms}|{ms},apad=whole_dur={total:.3f}[aud]")
+    args += ["-filter_complex", ";".join(filt), "-map", f"[{cur}]", "-map", "[aud]",
+             "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
+    subprocess.run(args, check=True)
+    return total, audio_dur, ms
+
+
+def verify_audio(ep, out, audio_dur, delay_ms):
+    """Decode the recitation region of the output and correlate it with the source: catches cuts, shifts, added sound."""
+    import numpy as np
+
+    def pcm(path, ss=None, t=None):
+        cmd = ["ffmpeg", "-v", "error"] + (["-ss", str(ss)] if ss is not None else []) + ["-i", str(path)]
+        cmd += (["-t", str(t)] if t else []) + ["-ac", "1", "-ar", "8000", "-f", "f32le", "-"]
+        return np.frombuffer(subprocess.check_output(cmd), dtype=np.float32)
+
+    sr = 8000
+    src = pcm(ROOT / ep["audio"])
+    got = pcm(out, max(0, delay_ms / 1000 - 0.5), len(src) / sr + 1.0)
+    # find the exact alignment (codec delays shift by a few ms) on the first 10 seconds
+    a = src[: sr * 10]
+    lags = range(0, int(sr * 1.0))
+    scores = [float(np.dot(a, got[l:l + len(a)])) for l in lags]
+    lag = lags[int(np.argmax(scores))] - int(sr * 0.5) if delay_ms >= 500 else lags[int(np.argmax(scores))]
+    if abs(lag) > sr * 0.05:
+        die(f"التلاوة مزاحة عن مكانها ({lag / sr:.3f}ث)")
+    got = got[lag + int(sr * 0.5):][: len(src)] if delay_ms >= 500 else got[lag:][: len(src)]
+    if len(got) < len(src) - sr * 0.03:
+        die(f"التلاوة في الفيديو أقصر من الأصل ({len(got)/sr:.2f} مقابل {len(src)/sr:.2f})")
+    n = len(got)
+    # correlation per 2-second window: every window must match the source (catches any cut or added sound)
+    win, worst = 2 * sr, 1.0
+    for k in range(0, n - win, win):
+        x, y = src[k:k + win], got[k:k + win]
+        if np.std(x) < 1e-4:
+            continue
+        worst = min(worst, float(np.corrcoef(x, y)[0, 1]))
+    if worst < 0.95:
+        die(f"الصوت في الفيديو مش مطابق للتلاوة الأصلية (أقل تطابق {worst:.3f})")
+    full = pcm(out)
+    pre, post = full[: int(sr * delay_ms / 1000) - 400], full[int(sr * (delay_ms / 1000 + len(src) / sr)) + 400:]
+    if (len(pre) and np.abs(pre).max() > 0.01) or (len(post) and np.abs(post).max() > 0.01):
+        die("في صوت زيادة قبل أو بعد التلاوة")
+    print(f"✅ الصوت: التلاوة كاملة ({len(src)/sr:.2f}ث، إزاحة {lag*1000/sr:.0f}ms) ومطابقة للأصل في كل جزء (أقل تطابق {worst:.3f})، ومفيش أي صوت مضاف")
+
+
+def main():
+    ep = json.load(open(sys.argv[1], encoding="utf-8"))
+    ref = verify_text(ep)
+    verify_font(list(ref.values()) + [BASMALA], ROOT / "fonts/AmiriQuran.woff2")
+    build = ROOT / "build" / ep["id"]
+    render_overlays(ep, ref, build / "overlays")
+    out = build / f"{ep['id']}.mp4"
+    if "--verify-only" in sys.argv and out.exists():
+        total, audio_dur, delay = probe_duration(out), probe_duration(ROOT / ep["audio"]), int(ep["intro_seconds"] * 1000)
+    else:
+        total, audio_dur, delay = compose(ep, ref, build / "overlays", out)
+    print(f"✅ الفيديو اتركّب: {out} ({total:.1f}ث)")
+    verify_audio(ep, out, audio_dur, delay)
+    report = {"id": ep["id"], "video": str(out), "sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
+              "scenes": ep["scenes"], "text_source": "Tanzil Uthmani (verified vs Quran.com)",
+              "meanings_source": ep.get("meanings_source")}
+    (build / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
