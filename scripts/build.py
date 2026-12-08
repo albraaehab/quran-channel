@@ -109,11 +109,28 @@ html,body { margin:0; width:{W}px; height:{H}px; background:transparent; directi
 .basm { font-family:Q; font-size:64px; color:#fff; margin-top:40px; text-shadow:0 2px 14px rgba(0,0,0,.85); }
 """
 
+# Shorts (1080x1920): text kept inside the area YouTube's buttons and captions never cover
+# (top ~150px, bottom ~480px, right ~140px), so everything sits a bit left of center.
+CSS_V = """
+@font-face { font-family: K; src: url('file://{fonts}/display/ReemKufi-Bold.woff2'); }
+.band { top:24%; height:52%; background:radial-gradient(ellipse 70% 50% at 45% 50%, rgba(0,0,0,.34), rgba(0,0,0,.12) 60%, rgba(0,0,0,0) 100%); }
+.wrap { inset:0 140px 380px 40px; }
+.ayah { font-size:80px; line-height:1.95; max-width:860px; }
+.num { font-size:62px; }
+.mean { font-size:38px; max-width:780px; line-height:1.6; padding:12px 28px; }
+.mean .sep { display:block; height:0; overflow:hidden; }
+.head { position:absolute; top:210px; left:40px; right:140px; text-align:center; text-shadow:0 2px 14px rgba(0,0,0,.85); }
+.head .s { font-family:K; font-size:40px; color:#f3e3b5; }
+.head .n { font-family:K; font-size:92px; color:#fff; line-height:1.1; }
+.head .r { font-family:A; font-size:38px; color:rgba(255,255,255,.9); margin-top:6px; }
+"""
+
 
 def render_overlays(ep, ref, outdir):
     from playwright.sync_api import sync_playwright
     outdir.mkdir(parents=True, exist_ok=True)
-    css = CSS.replace("{fonts}", str(ROOT / "fonts")).replace("{W}", str(W)).replace("{H}", str(H))
+    vertical = ep.get("format") == "vertical"
+    css = (CSS + (CSS_V if vertical else "")).replace("{fonts}", str(ROOT / "fonts")).replace("{W}", str(W)).replace("{H}", str(H))
     foot = f"سورة {ep['surah_name']} · القارئ {ep['reciter_name']}"
     pages = {}
     first, last = min(ref), max(ref)
@@ -130,7 +147,12 @@ def render_overlays(ep, ref, outdir):
         if m:
             items = '<span class="sep">•</span>'.join(f"<b>{html.escape(w)}</b>: {html.escape(g)}" for w, g in m)
             body += f'<div class="mean">{items}</div>'
-        pages[f"a{a:03d}"] = f'<div class="band"></div><div class="wrap">{body}</div><div class="foot">{foot}</div>'
+        if vertical:
+            head = (f'<div class="head"><div class="s">سورة</div><div class="n">{ep["surah_name"]}</div>'
+                    f'<div class="r">{ep["reciter_name"]}</div></div>')
+            pages[f"a{a:03d}"] = f'<div class="band"></div>{head}<div class="wrap">{body}</div>'
+        else:
+            pages[f"a{a:03d}"] = f'<div class="band"></div><div class="wrap">{body}</div><div class="foot">{foot}</div>'
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium") if Path("/opt/pw-browsers/chromium").exists() else p.chromium.launch()
         pg = b.new_page(viewport={"width": W, "height": H})
@@ -145,6 +167,10 @@ def render_overlays(ep, ref, outdir):
                 drawn = pg.eval_on_selector("[data-quran]", "e => e.textContent")
                 if drawn != ref[int(name[1:])]:
                     die(f"النص المرسوم للآية {int(name[1:])} مختلف عن المرجع")
+                box = pg.eval_on_selector(".wrap", "e => { const r = [...e.querySelectorAll('.ayah,.mean')].map(x => x.getBoundingClientRect()); return [Math.min(...r.map(b => b.top)), Math.max(...r.map(b => b.bottom))]; }")
+                hb = pg.eval_on_selector(".head", "e => e.getBoundingClientRect().bottom") if vertical else 0
+                if box[0] < hb + 10 or box[1] > H - (480 if vertical else 100):
+                    die(f"نص الآية {int(name[1:])} طالع برّه المساحة الآمنة ({box[0]:.0f}–{box[1]:.0f})")
                 fam = pg.evaluate("document.fonts.check('92px Q')")
                 if not fam:
                     die("الخط القرآني ما اتحملش")
@@ -201,7 +227,7 @@ def prepare_audio(ep, ref, build):
 
 def pingpong(clip, start, need):
     """Forward+reverse loop of a clip (from `start`), repeated until it covers `need` seconds. Cached."""
-    out = ROOT / "build/_cache" / f"{clip.stem}_pp_{start}_{int(need) + 1}.mp4"
+    out = ROOT / "build/_cache" / f"{clip.stem}_pp_{start}_{int(need) + 1}_{W}x{H}.mp4"
     if out.exists():
         return out
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -255,7 +281,7 @@ def compose(ep, ref, ov, out, wav, ts):
 
     # overlays: intro card then one per ayah (shown from ayah start to next ayah start)
     n = len(ep["scenes"])
-    spans = [("intro", 0.3, intro - 0.15)]
+    spans = [("intro", 0.3, intro - 0.15)] if intro >= 1.5 else []
     for a in sorted(ref):
         st = intro + ts[a][0]
         en = intro + (ts[a + 1][0] if a + 1 in ts else audio_dur + 1.2)
@@ -323,7 +349,10 @@ def verify_audio(wav, out, audio_dur, delay_ms):
 
 
 def main():
+    global W, H
     ep = json.load(open(sys.argv[1], encoding="utf-8"))
+    if ep.get("format") == "vertical":
+        W, H = 1080, 1920
     ref = verify_text(ep)
     verify_font(list(ref.values()) + [BASMALA], ROOT / "fonts/AmiriQuran.woff2")
     build = ROOT / "build" / ep["id"]
