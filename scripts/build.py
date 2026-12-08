@@ -134,7 +134,7 @@ def render_overlays(ep, ref, outdir):
     if majd:
         sys.path.insert(0, str(ROOT / "scripts"))
         import style_majd as SM
-    css = (CSS + (CSS_V if vertical else "") + (SM.css(str(ROOT / "fonts")) if majd else "")).replace("{fonts}", str(ROOT / "fonts")).replace("{W}", str(W)).replace("{H}", str(H))
+    css = (CSS + (CSS_V if vertical else "") + (SM.css(str(ROOT / "fonts"), ep.get("layout", "arch")) if majd else "")).replace("{fonts}", str(ROOT / "fonts")).replace("{W}", str(W)).replace("{H}", str(H))
     foot = f"سورة {ep['surah_name']} · القارئ {ep['reciter_name']}"
     pages = {}
     first, last = min(ref), max(ref)
@@ -144,7 +144,7 @@ def render_overlays(ep, ref, outdir):
     pages["intro"] = (f'<div class="band"></div><div class="wrap"><div class="title">سورة {ep["surah_name"]}</div>'
                       f'{rng}<div class="sub">بصوت القارئ {ep["reciter_name"]}</div>{basm}</div>')
     if majd:
-        svg, labels = SM.frame_svg(ep.get("theme", "green"), ep["surah_name"], f"القارئ / {ep['reciter_name']}")
+        svg, labels = SM.frame_svg(ep.get("theme", "green"), ep["surah_name"], f"القارئ / {ep['reciter_name']}", ep.get("layout", "arch"))
         pages["frame"] = f'<div class="frame">{svg}</div>{labels}'
         pages["intro"] = SM.intro_body(ep["surah_name"], BASMALA if first == 1 and ep["surah"] != 9 else "")
     for a, t in ref.items():
@@ -285,7 +285,7 @@ def compose(ep, ref, ov, out, wav, ts):
             args += ["-ss", str(s["clip_start"]), "-t", f"{seg:.3f}", "-i", str(clip)]
         if ep.get("style") == "majd":   # scene plays inside the frame's window
             import style_majd as SM
-            wx, wy, ww, wh = SM.WIN
+            wx, wy, ww, wh = SM.LAYOUTS[ep.get("layout", "arch")]["win"]
             fit = f"scale={ww}:{wh}:force_original_aspect_ratio=increase,crop={ww}:{wh},pad={W}:{H}:{wx}:{wy}:black,"
         else:
             fit = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"

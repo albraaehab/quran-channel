@@ -9,6 +9,8 @@ THEMES = {
     "green":    {"c1": "#0f5a45", "c2": "#04251c", "band": "4,38,29"},
     "blue":     {"c1": "#12406b", "c2": "#041628", "band": "4,22,42"},
     "burgundy": {"c1": "#6a1a2c", "c2": "#22050c", "band": "40,6,14"},
+    "night":    {"c1": "#2a2620", "c2": "#070605", "band": "14,12,9"},
+    "teal":     {"c1": "#0f5560", "c2": "#03191d", "band": "3,30,34"},
 }
 W, H = 1920, 1080
 WIN = (590, 34, 740, 514)          # bottom edge hidden under the band top          # window box: x, y, w, h  (scene is scaled to exactly this)
@@ -36,7 +38,9 @@ def _rosette(cx, cy, r, gid):
             f'fill="none" stroke="url(#gold)" stroke-width="2.4"/></g>{rings}{petals}')
 
 
-def frame_svg(theme, surah_name, reciter_label):
+def frame_svg(theme, surah_name, reciter_label, layout="arch"):
+    if layout == "star":
+        return frame_star_svg(theme, surah_name, reciter_label)
     t = THEMES[theme]
     x, y, w, h = WIN
     arch = _arch(x, y, w, h)
@@ -107,12 +111,90 @@ FIT_JS = """() => { const w = document.querySelector('.wrap'), a = document.quer
     const n = a.querySelector('.num'); if (n) n.style.fontSize = Math.round(fs * .8) + 'px'; } }"""
 
 
-def css(fonts):
+def css(fonts, layout="arch"):
     t0, t1 = TEXT_BOX
-    return (CSS.replace("{fonts}", fonts).replace("{t0}", str(t0)).replace("{th}", str(t1 - t0))
-               .replace("{plq_top}", str(BAND[1] + 40)))
+    out = (CSS.replace("{fonts}", fonts).replace("{t0}", str(t0)).replace("{th}", str(t1 - t0))
+              .replace("{plq_top}", str(BAND[1] + 40)))
+    if layout == "star":
+        out += STAR_CSS
+    return out
 
 
 def intro_body(surah_name, basmala):
     b = f'<div class="basmv">{basmala}</div>' if basmala else ""
     return f'<div class="wrap"><div class="big">سورة {html.escape(surah_name)}</div>{b}</div>'
+
+
+# ---------------------------------------------------------------- layout 2: eight-point star window
+STAR_C, STAR_R = (960, 346), 300
+LAYOUTS = {"arch": {"win": WIN},
+           "star": {"win": (STAR_C[0] - STAR_R, STAR_C[1] - STAR_R, 2 * STAR_R, 2 * STAR_R)}}
+
+
+def _star(cx, cy, R):
+    """Outline of the eight-point star (two overlapping squares): 16 vertices."""
+    r = R * math.cos(math.pi / 4) / math.cos(math.pi / 8)
+    pts = []
+    for k in range(16):
+        a = -math.pi / 2 + k * math.pi / 8
+        rad = R if k % 2 == 0 else r
+        pts.append(f"{cx + rad * math.cos(a):.1f},{cy + rad * math.sin(a):.1f}")
+    return "M" + " L".join(pts) + " Z"
+
+
+def _ribbon(x0, x1, y0, y1, notch):
+    m = (y0 + y1) / 2
+    return f"M{x0},{y0} L{x1},{y0} L{x1 - notch},{m} L{x1},{y1} L{x0},{y1} L{x0 + notch},{m} Z"
+
+
+def frame_star_svg(theme, surah_name, reciter_label):
+    t = THEMES[theme]
+    cx, cy = STAR_C
+    star, star_o, star_o2 = _star(cx, cy, STAR_R), _star(cx, cy, STAR_R + 16), _star(cx, cy, STAR_R + 30)
+    pat = pattern_paths(W, H, side=26, kind="12")
+    b0, b1 = BAND
+    rib, rib_in = _ribbon(150, 1770, b0, b1, 60), _ribbon(166, 1754, b0 + 12, b1 - 12, 54)
+    corners = "".join(_rosette(x, y, 250, f"c{i}") for i, (x, y) in enumerate(((0, 0), (W, 0), (0, H), (W, H))))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#fbeab0"/><stop offset=".45" stop-color="#d6a84e"/><stop offset="1" stop-color="#8f6421"/></linearGradient>
+ <radialGradient id="ground" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="{t['c1']}"/><stop offset="1" stop-color="{t['c2']}"/></radialGradient>
+ <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3cf7a" stop-opacity=".35"/>
+  <stop offset="1" stop-color="#f3cf7a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="ribg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb({t['band']})" stop-opacity=".93"/>
+  <stop offset=".5" stop-color="rgb({t['band']})" stop-opacity=".86"/><stop offset="1" stop-color="rgb({t['band']})" stop-opacity=".93"/></linearGradient>
+ <mask id="hole"><rect width="{W}" height="{H}" fill="#fff"/><path d="{star}" fill="#000"/></mask>
+ <filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity=".65"/></filter>
+</defs>
+<g mask="url(#hole)">
+ <rect width="{W}" height="{H}" fill="url(#ground)"/>
+ <path d="{pat}" fill="none" stroke="#e2bd6a" stroke-width="1.3" opacity=".09"/>
+ <circle cx="{cx}" cy="{cy}" r="560" fill="url(#glow)"/>
+ <g filter="url(#sh)" opacity=".9">{corners}</g>
+ <path d="{star_o2}" fill="rgb({t['band']})" opacity=".85"/>
+</g>
+<g filter="url(#sh)">
+ <path d="{star_o2}" fill="none" stroke="url(#gold)" stroke-width="5"/>
+ <path d="{star_o}" fill="none" stroke="url(#gold)" stroke-width="2"/>
+ <path d="{star}" fill="none" stroke="url(#gold)" stroke-width="4"/>
+</g>
+<g filter="url(#sh)">
+ <path d="{rib}" fill="url(#ribg)" stroke="url(#gold)" stroke-width="5"/>
+ <path d="{rib_in}" fill="none" stroke="url(#gold)" stroke-width="1.6"/>
+ <path d="M70,40 h330 v120 h-330 Z" fill="rgb({t['band']})" stroke="url(#gold)" stroke-width="4"/>
+ <path d="M82,52 h306 v96 h-306 Z" fill="none" stroke="url(#gold)" stroke-width="1.5"/>
+ <path d="M235,28 l12,12 l-12,12 l-12,-12 Z M235,148 l12,12 l-12,12 l-12,-12 Z" fill="url(#gold)"/>
+ <path d="{_ribbon(700, 1220, b1 + 36, b1 + 112, 22)}" fill="rgb({t['band']})" stroke="url(#gold)" stroke-width="3"/>
+</g>
+</svg>""", (f'<div class="tab"><span class="s">سورة</span> <span class="n">{html.escape(surah_name)}</span></div>'
+            f'<div class="plq">{html.escape(reciter_label)}</div>')
+
+
+STAR_CSS = """
+.tab { left:70px; width:330px; top:40px; height:120px; display:flex; align-items:center; justify-content:center; gap:14px; }
+.tab .s { font-size:34px; } .tab .n { font-size:60px; }
+.plq { left:700px; width:520px; top:{plq}px; }
+.wrap { left:250px; right:250px; }
+.ayah { max-width:1420px; }
+""".replace("{plq}", str(BAND[1] + 36))
