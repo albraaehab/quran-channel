@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import ROOT  # noqa: E402
+from girih import girih_svg  # noqa: E402
 
 TW, TH = 1280, 720
 FONTS = {  # display fonts for the surah name (all OFL-1.1)
@@ -28,11 +29,13 @@ FONTS = {  # display fonts for the surah name (all OFL-1.1)
     "rakkas": ("display/Rakkas.woff2", "ركّاس"),
     "mirza": ("display/Mirza-Bold.woff2", "ميرزا"),
 }
-THEMES = {  # panel colour, ornament colour
-    "green": ("#11241c", "#c9a75b"),
-    "navy": ("#0e1a2c", "#c9a75b"),
-    "maroon": ("#2a1216", "#d4b26a"),
+THEMES = {  # pattern background, strap, strap inner line, accent text colour
+    "charcoal": ("#141414", "#4a4a4a", "#1d1d1d", "#d9c08a"),
+    "green": ("#0c1712", "#2f4b3d", "#11201a", "#d9c08a"),
+    "navy": ("#0b1220", "#2d3f5c", "#101a2c", "#d9c08a"),
+    "gold": ("#15110a", "#6a5631", "#1d170d", "#e6cf98"),
 }
+PATTERNS = {"8": dict(kind="8", side=44, strap_w=12, inner_w=5), "12": dict(kind="12", side=34, strap_w=8, inner_w=3)}
 
 
 def star_points(cx, cy, R, r, n=8, rot=math.pi / 8):
@@ -66,7 +69,7 @@ def small_star(color, size=26):
 
 def css_for(fonts_dir, bg_uri, font_key, theme):
     ffile = FONTS[font_key][0]
-    panel, gold = THEMES[theme]
+    bgc, _, _, accent = THEMES[theme]
     return f"""
 @font-face {{ font-family: T; src: url('file://{fonts_dir}/{ffile}'); }}
 @font-face {{ font-family: A; src: url('file://{fonts_dir}/Amiri.woff2'); }}
@@ -81,38 +84,46 @@ html,body {{ margin:0; width:{TW}px; height:{TH}px; overflow:hidden; direction:r
 .sub {{ position:absolute; bottom:52px; width:100%; display:flex; justify-content:center; align-items:center; gap:18px;
         font-family:A; font-size:52px; color:#f3e3b5; text-shadow:0 2px 10px rgba(0,0,0,.9); }}
 
-/* panel style */
-.pbg {{ position:absolute; top:0; bottom:0; left:0; width:64%; background:url('{bg_uri}') center/cover; }}
-.panel {{ position:absolute; top:0; bottom:0; right:0; width:40%; background-color:{panel};
-          background-image:radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.06), rgba(0,0,0,.25) 80%),
-                           url("{pattern_svg(gold)}");
-          box-shadow:-18px 0 40px rgba(0,0,0,.45); }}
-.panel::before {{ content:''; position:absolute; inset:22px; border:2px solid {gold}; border-radius:6px; opacity:.85; }}
-.panel::after  {{ content:''; position:absolute; inset:32px; border:1px solid {gold}; border-radius:4px; opacity:.5; }}
-.corner {{ position:absolute; width:26px; height:26px; }}
-.c1 {{ top:9px; right:9px; }} .c2 {{ top:9px; left:9px; }} .c3 {{ bottom:9px; right:9px; }} .c4 {{ bottom:9px; left:9px; }}
-.medal {{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:400px; padding:44px 10px 40px;
-          text-align:center; background:{panel}; border-radius:200px / 70px;
-          box-shadow:0 0 0 2px {gold}, 0 0 0 9px {panel}, 0 0 0 10px {gold}55; }}
-.pt {{ font-family:T; font-size:100px; color:#fff; line-height:1.15; }}
-.div {{ display:flex; align-items:center; justify-content:center; gap:12px; margin:18px 0 14px; }}
-.div span {{ width:90px; height:2px; background:linear-gradient(90deg, transparent, {gold}); }}
-.div span:last-child {{ background:linear-gradient(90deg, {gold}, transparent); }}
-.ps {{ font-family:A; font-weight:700; font-size:48px; color:{gold}; }}
-.pr {{ font-family:A; font-size:38px; color:rgba(255,255,255,.82); margin-top:12px; }}
+/* panel style: scene left, carved geometric pattern right */
+.pbg {{ position:absolute; top:0; bottom:0; left:0; width:62%; background:url('{bg_uri}') center/cover; }}
+.panel {{ position:absolute; top:0; bottom:0; right:0; width:40%; overflow:hidden; box-shadow:-20px 0 40px rgba(0,0,0,.6); }}
+.panel svg, .full svg {{ position:absolute; inset:0; }}
+.plate {{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:420px; padding:34px 0 30px;
+          text-align:center; background:radial-gradient(ellipse at center, {bgc}f2 0%, {bgc}e6 60%, {bgc}00 100%); }}
+.pt {{ font-family:T; font-size:104px; color:#fff; line-height:1.15; text-shadow:0 3px 12px #000; }}
+.ps {{ font-family:A; font-weight:700; font-size:50px; color:{accent}; margin-top:10px; text-shadow:0 2px 8px #000; }}
+.pr {{ font-family:A; font-size:40px; color:rgba(255,255,255,.85); margin-top:8px; text-shadow:0 2px 8px #000; }}
+
+/* arch style: whole canvas carved pattern, scene seen through a pointed arch */
+.full {{ position:absolute; inset:0; }}
+.arch {{ position:absolute; left:70px; top:56px; width:540px; height:664px; background:url('{bg_uri}') center/cover;
+         clip-path:path('M0,664 L0,250 C0,120 150,40 270,0 C390,40 540,120 540,250 L540,664 Z'); }}
+.archline {{ position:absolute; left:58px; top:44px; }}
+.atext {{ position:absolute; top:0; bottom:0; right:40px; width:560px; display:flex; flex-direction:column;
+          justify-content:center; align-items:center; text-align:center;
+          background:radial-gradient(ellipse at center, {bgc}e6 0%, {bgc}b3 55%, {bgc}00 75%); }}
 """
 
 
-def body_for(style, ep, th, theme):
+def pattern(theme, w, h, pat):
+    bg, strap, inner, _ = THEMES[theme]
+    return girih_svg(w, h, bg=bg, strap=strap, inner=inner, **PATTERNS[pat])
+
+
+def body_for(style, ep, th, theme, pat="8"):
     t, tag, rec = (html.escape(x) for x in (th["title"], th.get("tagline", ""), ep["reciter_name"]))
-    gold = THEMES[theme][1]
+    accent = THEMES[theme][3]
     if style == "title":
         return (f'<div class="bg"></div><div class="shade"></div><div class="big">{t}</div>'
-                f'<div class="sub"><span>{tag}</span>{small_star(gold, 22)}<span>{rec}</span></div>')
-    corners = "".join(f'<div class="corner c{i}">{small_star(gold)}</div>' for i in range(1, 5))
-    return (f'<div class="pbg"></div><div class="panel">{corners}<div class="medal"><div class="pt">{t}</div>'
-            f'<div class="div"><span></span>{small_star(gold)}<span></span></div>'
-            f'<div class="ps">{tag}</div><div class="pr">{rec}</div></div></div>')
+                f'<div class="sub"><span>{tag}</span>{small_star(accent, 22)}<span>{rec}</span></div>')
+    text = f'<div class="pt">{t}</div><div class="ps">{tag}</div><div class="pr">{rec}</div>'
+    if style == "arch":
+        _, strap, _, _ = THEMES[theme]
+        line = (f'<svg class="archline" width="564" height="690"><path d="M12,690 L12,262 C12,132 162,52 282,12 '
+                f'C402,52 552,132 552,262 L552,690" fill="none" stroke="{strap}" stroke-width="10" '
+                f'style="filter:drop-shadow(2px 3px 3px #000)"/></svg>')
+        return f'<div class="full">{pattern(theme, TW, TH, pat)}</div><div class="arch"></div>{line}<div class="atext">{text}</div>'
+    return f'<div class="pbg"></div><div class="panel">{pattern(theme, int(TW * .4), TH, pat)}<div class="plate">{text}</div></div>'
 
 
 def render_all(ep, jobs, out):
@@ -129,10 +140,10 @@ def render_all(ep, jobs, out):
         exe = "/opt/pw-browsers/chromium"
         b = p.chromium.launch(executable_path=exe) if Path(exe).exists() else p.chromium.launch()
         pg = b.new_page(viewport={"width": TW, "height": TH})
-        for name, style, font, theme, label in jobs:
+        for name, style, font, theme, pat, label in jobs:
             page = out / "_page.html"
             page.write_text(f"<html><head><meta charset='utf-8'><style>{css_for(ROOT / 'fonts', bg.as_uri(), font, theme)}"
-                            f"</style></head><body>{body_for(style, ep, th, theme)}</body></html>", encoding="utf-8")
+                            f"</style></head><body>{body_for(style, ep, th, theme, pat)}</body></html>", encoding="utf-8")
             pg.goto(page.as_uri())
             pg.evaluate("document.fonts.ready")
             pg.wait_for_timeout(250)
@@ -167,18 +178,15 @@ def main():
     th = ep["thumbnail"]
     out = ROOT / "build" / ep["id"] / "thumbs"
     if "--sampler" in sys.argv:
-        jobs = [(f"title_{k}", "title", k, "green", f"عنوان · {v[1]}") for k, v in FONTS.items()]
-        jobs += [(f"panel_{t}_{f}", "panel", f, t, f"لوحة · {t} · {FONTS[f][1]}")
-                 for t, f in [("green", "aref"), ("navy", "aref"), ("maroon", "aref"),
-                              ("green", "reem"), ("navy", "messiri"), ("green", "amiri")]]
+        jobs = [("p_charcoal_8", "panel", "aref", "charcoal", "8", ""), ("p_green_8", "panel", "aref", "green", "8", ""),
+                ("p_navy_12", "panel", "aref", "navy", "12", ""), ("a_charcoal_8", "arch", "aref", "charcoal", "8", ""),
+                ("a_green_12", "arch", "reem", "green", "12", ""), ("a_gold_8", "arch", "aref", "gold", "8", "")]
         made = render_all(ep, jobs, out)
-        label_sheet(made[:6], 3, out / "sampler_title.jpg")
-        label_sheet(made[6:], 3, out / "sampler_panel.jpg")
-        for i, (_, l) in enumerate(made):
-            print(i % 6 + 1, l)
+        label_sheet(made, 3, out / "sampler_pattern.jpg")
+        print(out / "sampler_pattern.jpg")
     else:
-        made = render_all(ep, [("thumb", th.get("style", "panel"), th.get("font", "aref"),
-                                th.get("theme", "green"), "")], out)
+        made = render_all(ep, [("thumb", th.get("style", "panel"), th.get("font", "aref"), th.get("theme", "charcoal"),
+                                th.get("pattern", "8"), "")], out)
         print(f"✅ {made[0][0]} ({made[0][0].stat().st_size // 1024} KB)")
 
 
