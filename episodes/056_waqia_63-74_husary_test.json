@@ -114,5 +114,16 @@
     "للمسافرين"
    ]
   ]
+ },
+ "thumbnail": {
+  "scene_clip": "raw/clips/wheat.webm",
+  "at": 8,
+  "title": "سورة الواقعة",
+  "tagline": "تأمّل في نِعَم الله",
+  "ayah": 64,
+  "words": [
+   1,
+   5
+  ]
  }
 }
