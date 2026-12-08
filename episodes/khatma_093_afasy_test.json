@@ -1,0 +1,116 @@
+{
+ "id": "khatma_093_afasy_test",
+ "surah": 93,
+ "surah_name": "الضحى",
+ "reciter_id": 7,
+ "reciter_name": "مشاري راشد العفاسي",
+ "audio": "raw/afasy_93.mp3",
+ "timings": "raw/rec_7_93.json",
+ "intro_seconds": 4.0,
+ "outro_seconds": 3.0,
+ "crossfade": 1.0,
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 1,
+   "clip": "raw/clips/clouds.webm",
+   "clip_start": 20,
+   "why": "الضحى: نهار مشرق وسماء صافية"
+  },
+  {
+   "from_ayah": 2,
+   "to_ayah": 2,
+   "clip": "raw/clips/night.webm",
+   "clip_start": 1,
+   "why": "والليل إذا سجى: ليل ساكن"
+  },
+  {
+   "from_ayah": 3,
+   "to_ayah": 5,
+   "clip": "raw/clips/clouds.webm",
+   "clip_start": 0,
+   "why": "طمأنة ورضا: سماء هادئة"
+  },
+  {
+   "from_ayah": 6,
+   "to_ayah": 8,
+   "clip": "raw/clips/waves.webm",
+   "clip_start": 0,
+   "why": "تذكير بالنعم: بحر وشاطئ"
+  },
+  {
+   "from_ayah": 9,
+   "to_ayah": 11,
+   "clip": "raw/clips/daybreak.webm",
+   "clip_start": 40,
+   "why": "الشكر والتحدث بالنعمة: فجر جديد"
+  }
+ ],
+ "meanings_source": "التفسير الميسر",
+ "meanings": {
+  "2": [
+   [
+    [
+     3
+    ],
+    "سكن بالخلق واشتد ظلامه"
+   ]
+  ],
+  "3": [
+   [
+    [
+     1,
+     2
+    ],
+    "ما تركك"
+   ],
+   [
+    [
+     4,
+     5
+    ],
+    "وما أبغضك"
+   ]
+  ],
+  "7": [
+   [
+    [
+     2
+    ],
+    "لا تدري ما الكتاب ولا الإيمان"
+   ]
+  ],
+  "8": [
+   [
+    [
+     2
+    ],
+    "فقيرًا"
+   ]
+  ],
+  "9": [
+   [
+    [
+     3,
+     4
+    ],
+    "فلا تُسِئْ معاملته"
+   ]
+  ],
+  "10": [
+   [
+    [
+     3,
+     4
+    ],
+    "فلا تزجره"
+   ]
+  ]
+ },
+ "meanings_note": "الكلمة تتحدد برقم موضعها في الآية (يبدأ من 1) وتتسحب من النص المرجعي، ما تتكتبش يدوي",
+ "style": "khatma",
+ "series_label": "الختمة المرتلة",
+ "bg_brightness": -0.1,
+ "blur": 7,
+ "group_chars": 230
+}

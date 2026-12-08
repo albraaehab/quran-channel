@@ -124,6 +124,25 @@ CSS_SLEEP = """
 .basm { font-size:52px; color:rgba(255,255,255,.8); }
 """
 
+# Khatma style: several ayat together on a calm panel, like reading along in the mushaf; scene softly blurred behind
+CSS_KHATMA = """
+@font-face { font-family: K; src: url('file://{fonts}/display/ReemKufi-Bold.woff2'); }
+.band { display:none; }
+.panel { position:absolute; left:150px; right:150px; top:178px; bottom:150px; border-radius:28px;
+         background:rgba(6,12,14,.50); border:2px solid rgba(226,195,122,.55); box-shadow:0 10px 40px rgba(0,0,0,.35); }
+.panel:after { content:""; position:absolute; inset:10px; border-radius:20px; border:1px solid rgba(226,195,122,.30); }
+.khead { position:absolute; top:44px; width:100%; text-align:center; text-shadow:0 2px 10px rgba(0,0,0,.85); }
+.khead .l { font-family:K; font-size:30px; color:#e2c37a; letter-spacing:1px; }
+.khead .n { font-family:K; font-size:62px; color:#fff; line-height:1.15; }
+.kfoot { position:absolute; bottom:52px; width:100%; text-align:center; font-family:A; font-size:34px; color:rgba(255,255,255,.88);
+         text-shadow:0 1px 8px rgba(0,0,0,.9); }
+.kinfo { position:absolute; bottom:52px; left:170px; font-family:A; font-size:30px; color:#e2c37a; text-shadow:0 1px 8px rgba(0,0,0,.9); }
+.wrap { left:210px; right:210px; top:215px; bottom:185px; position:absolute; }
+.para { font-family:Q; color:#fff; font-size:68px; line-height:2.05; text-align:center; text-shadow:0 2px 10px rgba(0,0,0,.7); }
+.para .num { font-size:54px; }
+.mean { margin-top:10px; font-size:32px; background:none; padding:0; }
+"""
+
 CSS_V = """
 @font-face { font-family: K; src: url('file://{fonts}/display/ReemKufi-Bold.woff2'); }
 .band { top:22%; height:56%; background:radial-gradient(ellipse 75% 50% at 50% 50%, rgba(0,0,0,.34), rgba(0,0,0,.12) 60%, rgba(0,0,0,0) 100%); }
@@ -148,7 +167,8 @@ def render_overlays(ep, ref, outdir):
         sys.path.insert(0, str(ROOT / "scripts"))
         import style_majd as SM
     sleep = ep.get("style") == "sleep"
-    css = (CSS + (CSS_V if vertical else "") + (CSS_SLEEP if sleep else "") + (SM.css(str(ROOT / "fonts"), ep.get("layout", "arch")) if majd else "")).replace("{fonts}", str(ROOT / "fonts")).replace("{W}", str(W)).replace("{H}", str(H))
+    khatma = ep.get("style") == "khatma"
+    css = (CSS + (CSS_V if vertical else "") + (CSS_SLEEP if sleep else "") + (CSS_KHATMA if khatma else "") + (SM.css(str(ROOT / "fonts"), ep.get("layout", "arch")) if majd else "")).replace("{fonts}", str(ROOT / "fonts")).replace("{W}", str(W)).replace("{H}", str(H))
     foot = f"سورة {ep['surah_name']} · القارئ {ep['reciter_name']}"
     pages = {}
     first, last = min(ref), max(ref)
@@ -157,11 +177,25 @@ def render_overlays(ep, ref, outdir):
     basm = f'<div class="basm">{BASMALA}</div>' if first == 1 and ep["surah"] != 9 else ""
     pages["intro"] = (f'<div class="band"></div><div class="wrap"><div class="title">سورة {ep["surah_name"]}</div>'
                       f'{rng}<div class="sub">بصوت القارئ {ep["reciter_name"]}</div>{basm}</div>')
+    if khatma:
+        meta = load_meta(ep["surah"])
+        ad = lambda n: str(n).translate(AR_DIGITS)
+        pages["static"] = (f'<div class="panel"></div><div class="khead"><div class="l">{ep.get("series_label", "الختمة المرتلة")}</div>'
+                           f'<div class="n">سورة {ep["surah_name"]}</div></div><div class="kfoot">القارئ {ep["reciter_name"]}</div>')
+        for pgno in sorted({meta[a]["page_number"] for a in ref}):
+            a0 = min(a for a in ref if meta[a]["page_number"] == pgno)
+            pages[f"info{pgno}"] = f'<div class="kinfo">الجزء {ad(meta[a0]["juz_number"])} · صفحة {ad(pgno)}</div>'
+        for gi, grp in enumerate(khatma_groups(ep, ref)):
+            para = " ".join(f'<span data-quran>{html.escape(ref[a])}</span> <span class="num">﴿{ad(a)}﴾</span>' for a in grp)
+            ms = [(w, g) for a in grp for w, g in ep.get("meanings", {}).get(str(a), [])]
+            mean = ('<div class="mean">' + '<span class="sep">•</span>'.join(f"<b>{html.escape(w)}</b>: {html.escape(g)}" for w, g in ms)
+                    + "</div>") if ms else ""
+            pages[f"g{gi:03d}"] = f'<div class="wrap"><div class="para">{para}</div>{mean}</div>'
     if majd:
         svg, labels = SM.frame_svg(ep.get("theme", "green"), ep["surah_name"], f"القارئ / {ep['reciter_name']}", ep.get("layout", "arch"))
         pages["frame"] = f'<div class="frame">{svg}</div>{labels}'
         pages["intro"] = SM.intro_body(ep["surah_name"], BASMALA if first == 1 and ep["surah"] != 9 else "")
-    for a, t in ref.items():
+    for a, t in ({} if khatma else ref).items():
         num = f'<span class="num">﴿{str(a).translate(AR_DIGITS)}﴾</span>'
         # data-quran holds the exact text that is drawn, read back after render for verification
         body = f'<div class="ayah"><span data-quran>{html.escape(t)}</span> {num}</div>'
@@ -192,6 +226,17 @@ def render_overlays(ep, ref, outdir):
             pg.wait_for_timeout(150)
             if majd:
                 pg.evaluate(SM.FIT_JS)
+            if name.startswith("g"):
+                grp = khatma_groups(ep, ref)[int(name[1:])]
+                # shrink until the group fits in the panel, then read every drawn ayah back
+                pg.evaluate("""() => { const w = document.querySelector('.wrap'), p = document.querySelector('.para');
+                    let fs = 68; while (w.scrollHeight > w.clientHeight + 1 && fs > 34) { fs -= 2; p.style.fontSize = fs + 'px'; } }""")
+                drawn = pg.eval_on_selector_all("[data-quran]", "es => es.map(e => e.textContent)")
+                if drawn != [ref[a] for a in grp]:
+                    die(f"نص المجموعة {name} مختلف عن المرجع")
+                r = pg.evaluate("(() => { const w = document.querySelector('.wrap').getBoundingClientRect(), p = document.querySelector('.para').getBoundingClientRect(); return [w.top, w.bottom, p.top, p.bottom, document.querySelector('.wrap').scrollHeight > document.querySelector('.wrap').clientHeight + 1] })()")
+                if r[4] or r[0] < 200 or r[1] > H - 170 or r[2] < r[0] - 1:
+                    die(f"المجموعة {name} مش داخلة في اللوحة ({r})")
             if name.startswith("a"):
                 drawn = pg.eval_on_selector("[data-quran]", "e => e.textContent")
                 if drawn != ref[int(name[1:])]:
@@ -210,6 +255,24 @@ def render_overlays(ep, ref, outdir):
 
 
 # ---------------------------------------------------------------- compose
+def load_meta(surah):
+    """Mushaf page / juz per ayah (Quran.com, Madani mushaf)."""
+    d = json.load(open(ROOT / f"raw/meta_{surah}.json", encoding="utf-8"))
+    return {int(v["verse_key"].split(":")[1]): v for v in d["verses"]}
+
+
+def khatma_groups(ep, ref):
+    """Consecutive ayat shown together: never crossing a mushaf page, at most `group_chars` letters per screen."""
+    meta, cap = load_meta(ep["surah"]), ep.get("group_chars", 230)
+    groups, cur, n = [], [], 0
+    for a in sorted(ref):
+        L = len(ref[a])
+        if cur and (n + L > cap or meta[a]["page_number"] != meta[cur[0]]["page_number"]):
+            groups.append(cur); cur, n = [], 0
+        cur.append(a); n += L
+    return groups + ([cur] if cur else [])
+
+
 def probe_duration(path):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                           "-of", "csv=p=0", str(path)]).decode().strip())
@@ -322,6 +385,8 @@ def compose(ep, ref, ov, out, wav, ts):
             fit = f"scale={ww}:{wh}:force_original_aspect_ratio=increase,crop={ww}:{wh},pad={W}:{H}:{wx}:{wy}:black,"
         else:
             fit = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+        if ep.get("style") == "khatma":
+            fit += f"gblur=sigma={ep.get('blur', 7)},"
         filt.append(f"[{i}:v]{fit}fps={FPS},"
                     f"eq=brightness={ep.get('bg_brightness', -0.07 if ep.get('format') == 'vertical' else 0.0)}:saturation={ep.get('bg_saturation', 1.0)},format=yuv420p,setpts=PTS-STARTPTS[s{i}]")
     # crossfade chain
@@ -343,7 +408,19 @@ def compose(ep, ref, ov, out, wav, ts):
     spans = [("intro", 0.3, intro - 0.15, afd)] if intro >= 1.5 else []
     if (ov / "static.png").exists() and not majd:
         spans.append(("static", max(0.0, intro - 0.15), total, 0.6))
-    for a in sorted(ref):
+    if ep.get("style") == "khatma":
+        meta, groups = load_meta(ep["surah"]), khatma_groups(ep, ref)
+        pgs = sorted({meta[a]["page_number"] for a in ref})
+        for i, p in enumerate(pgs):   # page/juz line switches instantly when the page changes
+            a0 = min(a for a in ref if meta[a]["page_number"] == p)
+            st = max(0.0, intro - 0.15) if i == 0 else intro + ts[a0][0]
+            nxt = [a for a in ref if meta[a]["page_number"] == pgs[i + 1]] if i + 1 < len(pgs) else None
+            spans.append((f"info{p}", st, total if not nxt else intro + ts[min(nxt)][0], 0.6 if i == 0 else 0))
+        for gi, g in enumerate(groups):
+            st = intro + ts[g[0]][0] - (0.3 if gi == 0 else 0.15)
+            en = intro + (ts[groups[gi + 1][0]][0] - 0.15 if gi + 1 < len(groups) else audio_dur + 1.2)
+            spans.append((f"g{gi:03d}", st, en, 0.5))
+    for a in ([] if ep.get("style") == "khatma" else sorted(ref)):
         st = intro + ts[a][0]
         en = intro + (ts[a + 1][0] if a + 1 in ts else audio_dur + 1.2)
         spans.append((f"a{a:03d}", st, en, afd))
