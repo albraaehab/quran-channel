@@ -57,6 +57,8 @@ def verify_text(ep):
     tafsir_text = " ".join(re.sub("<[^>]+>", "", t["text"]) for t in tafsir["tafsirs"])
     resolved = {}
     for a, pairs in ep.get("meanings", {}).items():
+        if int(a) not in ref:
+            die(f"في معنى لآية {a} وهي مش في المقطع")
         words = ref[int(a)].split(" ")
         for idx, gloss in pairs:
             if any(i < 1 or i > len(words) for i in idx) or idx != list(range(idx[0], idx[-1] + 1)):
@@ -66,6 +68,10 @@ def verify_text(ep):
             if gloss not in tafsir_text:
                 die(f"المعنى «{gloss}» مش منقول حرفياً من {ep['meanings_source']}")
     print(f"✅ النص: {len(ref)} آية مطابقة حرف بحرف بين Tanzil و Quran.com")
+    a0, a1 = ep.get("ayah_from", 1), ep.get("ayah_to", max(ref))
+    if a0 < 1 or a1 > max(ref) or a0 > a1:
+        die("مدى الآيات غلط")
+    ref = {a: ref[a] for a in range(a0, a1 + 1)}
     ep["meanings"] = resolved
     print(f"✅ المعاني: كل كلمة موجودة في آيتها وكل معنى منقول حرفياً من {ep['meanings_source']}")
     return ref
@@ -87,7 +93,7 @@ CSS = """
 @font-face { font-family: A; font-weight: 700; src: url('file://{fonts}/Amiri-Bold.woff2'); }
 html,body { margin:0; width:{W}px; height:{H}px; background:transparent; direction:rtl; }
 .band { position:absolute; left:0; right:0; top:22%; height:56%;
-        background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,0,0,.42), rgba(0,0,0,.18) 60%, rgba(0,0,0,0) 100%); }
+        background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,0,0,.30), rgba(0,0,0,.12) 60%, rgba(0,0,0,0) 100%); }
 .wrap { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
 .ayah { font-family:Q; color:#fff; font-size:92px; line-height:1.9; text-align:center; max-width:1600px;
         text-shadow:0 2px 18px rgba(0,0,0,.85), 0 0 4px rgba(0,0,0,.6); }
@@ -110,9 +116,12 @@ def render_overlays(ep, ref, outdir):
     css = CSS.replace("{fonts}", str(ROOT / "fonts")).replace("{W}", str(W)).replace("{H}", str(H))
     foot = f"سورة {ep['surah_name']} · القارئ {ep['reciter_name']}"
     pages = {}
+    first, last = min(ref), max(ref)
+    full = first == 1 and last == len(load_tanzil(ep["surah"]))
+    rng = "" if full else f'<div class="sub">الآيات {str(first).translate(AR_DIGITS)} – {str(last).translate(AR_DIGITS)}</div>'
+    basm = f'<div class="basm">{BASMALA}</div>' if first == 1 and ep["surah"] != 9 else ""
     pages["intro"] = (f'<div class="band"></div><div class="wrap"><div class="title">سورة {ep["surah_name"]}</div>'
-                      f'<div class="sub">بصوت القارئ {ep["reciter_name"]}</div>'
-                      f'<div class="basm">{BASMALA}</div></div>')
+                      f'{rng}<div class="sub">بصوت القارئ {ep["reciter_name"]}</div>{basm}</div>')
     for a, t in ref.items():
         num = f'<span class="num">﴿{str(a).translate(AR_DIGITS)}﴾</span>'
         # data-quran holds the exact text that is drawn, read back after render for verification
@@ -150,13 +159,49 @@ def probe_duration(path):
                                           "-of", "csv=p=0", str(path)]).decode().strip())
 
 
-def compose(ep, ref, ov, out):
-    intro, outro, xf = ep["intro_seconds"], ep["outro_seconds"], ep["crossfade"]
-    ts = {int(x["verse_key"].split(":")[1]): (x["timestamp_from"] / 1000, x["timestamp_to"] / 1000)
-          for x in json.load(open(ROOT / ep["timings"]))["audio_file"]["timestamps"]}
-    if sorted(ts) != sorted(ref):
+def prepare_audio(ep, ref, build):
+    """Returns (wav path, timings relative to it). Full surah: whole file. Excerpt: cut in the pause between ayat,
+    and the cut points are checked to be silent so no word is ever clipped."""
+    import numpy as np
+    raw = {int(x["verse_key"].split(":")[1]): x for x in json.load(open(ROOT / ep["timings"]))["audio_file"]["timestamps"]}
+    if not all(a in raw for a in ref):
         die("التوقيتات مش مغطية كل الآيات")
-    audio_dur = probe_duration(ROOT / ep["audio"])
+    first, last = min(ref), max(ref)
+    src_dur = probe_duration(ROOT / ep["audio"])
+    words = lambda a: [w for w in raw[a]["segments"] if len(w) >= 3]
+    if first == 1:
+        cut0 = 0.0
+    else:
+        cut0 = (words(first - 1)[-1][2] + words(first)[0][1]) / 2000
+    if last + 1 not in raw:
+        cut1 = src_dur
+    else:
+        cut1 = (words(last)[-1][2] + words(last + 1)[0][1]) / 2000
+    wav = build / "recitation.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(ROOT / ep["audio"]), "-ss", f"{cut0:.3f}", "-to", f"{cut1:.3f}",
+                    "-c:a", "pcm_s16le", str(wav)], check=True)
+    # silence check at each cut point (±120ms)
+    def rms_at(t):
+        pcm = subprocess.check_output(["ffmpeg", "-v", "error", "-ss", f"{max(0, t - 0.12):.3f}", "-t", "0.24", "-i",
+                                       str(ROOT / ep["audio"]), "-ac", "1", "-ar", "8000", "-f", "f32le", "-"])
+        x = np.frombuffer(pcm, dtype=np.float32)
+        return float(np.sqrt(np.mean(x ** 2))) if len(x) else 0.0
+    speech = float(np.sqrt(np.mean(np.frombuffer(subprocess.check_output(
+        ["ffmpeg", "-v", "error", "-i", str(wav), "-ac", "1", "-ar", "8000", "-f", "f32le", "-"]), dtype=np.float32) ** 2)))
+    for t in ([cut0] if first != 1 else []) + ([cut1] if last + 1 in raw else []):
+        r = rms_at(t)
+        if r > speech * 0.25:
+            die(f"نقطة القص عند {t:.2f}ث مش في سكتة (طاقة {r:.4f} مقابل {speech:.4f}) — ممكن تقطع كلمة")
+    ts = {a: (raw[a]["timestamp_from"] / 1000 - cut0, raw[a]["timestamp_to"] / 1000 - cut0) for a in ref}
+    ts[first] = (0.0, ts[first][1])
+    kind = "السورة كاملة" if (first == 1 and last + 1 not in raw) else f"مقطع {first}–{last} مقصوص في السكتة بين الآيات"
+    print(f"✅ التلاوة: {kind} ({cut1 - cut0:.1f}ث)")
+    return wav, ts
+
+
+def compose(ep, ref, ov, out, wav, ts):
+    intro, outro, xf = ep["intro_seconds"], ep["outro_seconds"], ep["crossfade"]
+    audio_dur = probe_duration(wav)
     total = intro + audio_dur + outro
 
     # scene boundaries on the video timeline
@@ -177,7 +222,7 @@ def compose(ep, ref, ov, out):
             die(f"المشهد {s['clip']} أقصر من المطلوب ({seg:.1f}ث)")
         args += ["-ss", str(s["clip_start"]), "-t", f"{seg:.3f}", "-i", str(clip)]
         filt.append(f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
-                    f"eq=brightness=-0.06:saturation=0.95,format=yuv420p,setpts=PTS-STARTPTS[s{i}]")
+                    f"eq=brightness={ep.get('bg_brightness', 0.0)}:saturation={ep.get('bg_saturation', 1.0)},format=yuv420p,setpts=PTS-STARTPTS[s{i}]")
     # crossfade chain
     last, acc = "s0", bounds[0][1] - bounds[0][0]
     for i in range(1, len(bounds)):
@@ -185,7 +230,7 @@ def compose(ep, ref, ov, out):
         filt.append(f"[{last}][s{i}]xfade=transition=fade:duration={xf}:offset={acc:.3f}[x{i}]")
         last, acc = f"x{i}", acc + (bounds[i][1] - bounds[i][0])
     # soft vignette for readability + fade from/to black
-    filt.append(f"[{last}]vignette=PI/5,fade=t=in:st=0:d=1,fade=t=out:st={total-1.5:.3f}:d=1.5[bg]")
+    filt.append(f"[{last}]vignette=PI/8,fade=t=in:st=0:d=1,fade=t=out:st={total-1.5:.3f}:d=1.5[bg]")
 
     # overlays: intro card then one per ayah (shown from ayah start to next ayah start)
     n = len(ep["scenes"])
@@ -207,7 +252,7 @@ def compose(ep, ref, ov, out):
 
     # audio: recitation untouched, only silence padded before and after
     ai = n + len(spans)
-    args += ["-i", str(ROOT / ep["audio"])]
+    args += ["-i", str(wav)]
     ms = int(intro * 1000)
     filt.append(f"[{ai}:a]adelay={ms}|{ms},apad=whole_dur={total:.3f}[aud]")
     args += ["-filter_complex", ";".join(filt), "-map", f"[{cur}]", "-map", "[aud]",
@@ -217,7 +262,7 @@ def compose(ep, ref, ov, out):
     return total, audio_dur, ms
 
 
-def verify_audio(ep, out, audio_dur, delay_ms):
+def verify_audio(wav, out, audio_dur, delay_ms):
     """Decode the recitation region of the output and correlate it with the source: catches cuts, shifts, added sound."""
     import numpy as np
 
@@ -227,7 +272,7 @@ def verify_audio(ep, out, audio_dur, delay_ms):
         return np.frombuffer(subprocess.check_output(cmd), dtype=np.float32)
 
     sr = 8000
-    src = pcm(ROOT / ep["audio"])
+    src = pcm(wav)
     got = pcm(out, max(0, delay_ms / 1000 - 0.5), len(src) / sr + 1.0)
     # find the exact alignment (codec delays shift by a few ms) on the first 10 seconds
     a = src[: sr * 10]
@@ -263,12 +308,13 @@ def main():
     build = ROOT / "build" / ep["id"]
     render_overlays(ep, ref, build / "overlays")
     out = build / f"{ep['id']}.mp4"
+    wav, ts = prepare_audio(ep, ref, build)
     if "--verify-only" in sys.argv and out.exists():
-        total, audio_dur, delay = probe_duration(out), probe_duration(ROOT / ep["audio"]), int(ep["intro_seconds"] * 1000)
+        total, audio_dur, delay = probe_duration(out), probe_duration(wav), int(ep["intro_seconds"] * 1000)
     else:
-        total, audio_dur, delay = compose(ep, ref, build / "overlays", out)
+        total, audio_dur, delay = compose(ep, ref, build / "overlays", out, wav, ts)
     print(f"✅ الفيديو اتركّب: {out} ({total:.1f}ث)")
-    verify_audio(ep, out, audio_dur, delay)
+    verify_audio(wav, out, audio_dur, delay)
     report = {"id": ep["id"], "video": str(out), "sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
               "scenes": ep["scenes"], "text_source": "Tanzil Uthmani (verified vs Quran.com)",
               "meanings_source": ep.get("meanings_source")}

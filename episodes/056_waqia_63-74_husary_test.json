@@ -1,0 +1,34 @@
+{
+ "id": "056_waqia_63-74_husary_test",
+ "surah": 56,
+ "surah_name": "الواقعة",
+ "ayah_from": 63,
+ "ayah_to": 74,
+ "reciter_id": 6,
+ "reciter_name": "محمود خليل الحصري",
+ "audio": "raw/husary_56.mp3",
+ "timings": "raw/rec_6_56.json",
+ "intro_seconds": 3.5,
+ "outro_seconds": 3.0,
+ "crossfade": 1.2,
+ "bg_brightness": 0.0,
+ "bg_saturation": 1.0,
+ "scenes": [
+  {"from_ayah": 63, "to_ayah": 67, "clip": "raw/clips/wheat.webm", "clip_start": 0, "why": "الحرث والزرع"},
+  {"from_ayah": 68, "to_ayah": 68, "clip": "raw/clips/stream.webm", "clip_start": 0, "why": "الماء الذي تشربون"},
+  {"from_ayah": 69, "to_ayah": 69, "clip": "raw/clips/raincloud.webm", "clip_start": 0, "why": "المزن: السحاب الممطر"},
+  {"from_ayah": 70, "to_ayah": 70, "clip": "raw/clips/waves.webm", "clip_start": 0, "why": "أجاجاً: ماء البحر المالح"},
+  {"from_ayah": 71, "to_ayah": 73, "clip": "raw/clips/fire.webm", "clip_start": 0, "why": "النار التي توقدونها (نار الدنيا)"},
+  {"from_ayah": 74, "to_ayah": 74, "clip": "raw/clips/clouds.webm", "clip_start": 5, "why": "التسبيح: سماء واسعة"}
+ ],
+ "meanings_source": "التفسير الميسر",
+ "meanings_note": "الكلمة تتحدد برقم موضعها في الآية (يبدأ من 1) وتتسحب من النص المرجعي، ما تتكتبش يدوي",
+ "meanings": {
+  "65": [[[4], "هشيمًا، لا يُنتفع به في مطعم"], [[6], "تتعجبون"]],
+  "66": [[[2], "لخاسرون معذَّبون"]],
+  "69": [[[4], "السحاب"]],
+  "70": [[[4], "شديد الملوحة"]],
+  "71": [[[4], "توقدون"]],
+  "73": [[[5], "للمسافرين"]]
+ }
+}
