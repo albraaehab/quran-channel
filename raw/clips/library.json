@@ -1,0 +1,113 @@
+{
+ "wheat": {
+  "file": "raw/clips/wheat.webm",
+  "duration": 23.39,
+  "source": "Wikimedia Commons",
+  "title": "File:ASMR field of wheat - nature.webm",
+  "page": "https://commons.wikimedia.org/wiki/File:ASMR_field_of_wheat_-_nature.webm",
+  "license": "CC BY 3.0",
+  "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.youtube.com/@Coup53\">Coup 53</a>",
+  "tags": [
+   "field",
+   "crops",
+   "green",
+   "day",
+   "earth"
+  ],
+  "used": []
+ },
+ "rain": {
+  "file": "raw/clips/rain.webm",
+  "duration": 33.31,
+  "source": "Wikimedia Commons",
+  "title": "File:Rain drops - Japan -2016 July 20.webm",
+  "page": "https://commons.wikimedia.org/wiki/File:Rain_drops_-_Japan_-2016_July_20.webm",
+  "license": "CC BY 4.0",
+  "artist": "Nesnad",
+  "tags": [
+   "rain",
+   "water",
+   "drops"
+  ],
+  "used": []
+ },
+ "stream": {
+  "file": "raw/clips/stream.webm",
+  "duration": 22.89,
+  "source": "Wikimedia Commons",
+  "title": "File:Running Stream Of Water.webm",
+  "page": "https://commons.wikimedia.org/wiki/File:Running_Stream_Of_Water.webm",
+  "license": "CC0",
+  "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://pixabay.com/users/jlaswilson-2022093/\">jLasWilson</a>",
+  "tags": [
+   "water",
+   "river",
+   "day"
+  ],
+  "used": []
+ },
+ "clouds": {
+  "file": "raw/clips/clouds.webm",
+  "duration": 30.0,
+  "source": "Wikimedia Commons",
+  "title": "File:Timelapse of Clouds over Bellevue Canyon.webm",
+  "page": "https://commons.wikimedia.org/wiki/File:Timelapse_of_Clouds_over_Bellevue_Canyon.webm",
+  "license": "CC0",
+  "artist": "Extemporalist",
+  "tags": [
+   "sky",
+   "clouds",
+   "day",
+   "calm"
+  ],
+  "used": []
+ },
+ "daybreak": {
+  "file": "raw/clips/daybreak.webm",
+  "duration": 96.98,
+  "source": "Wikimedia Commons",
+  "title": "File:Daybreak Timelapse 1080p60fps.webm",
+  "page": "https://commons.wikimedia.org/wiki/File:Daybreak_Timelapse_1080p60fps.webm",
+  "license": "CC BY 3.0",
+  "artist": "FreeStockFootage (YouTube)",
+  "tags": [
+   "sky",
+   "dawn",
+   "trees",
+   "calm"
+  ],
+  "used": []
+ },
+ "night": {
+  "file": "raw/clips/night.webm",
+  "duration": 46.21,
+  "source": "Wikimedia Commons",
+  "title": "File:Glacier Bay Entrance Night Sky with Aurora and Moon.webm",
+  "page": "https://commons.wikimedia.org/wiki/File:Glacier_Bay_Entrance_Night_Sky_with_Aurora_and_Moon.webm",
+  "license": "Public domain",
+  "artist": "US National Park Service (Flickr)",
+  "tags": [
+   "sky",
+   "night",
+   "stars",
+   "calm"
+  ],
+  "used": []
+ },
+ "waves": {
+  "file": "raw/clips/waves.webm",
+  "duration": 30.97,
+  "source": "Wikimedia Commons",
+  "title": "File:Groyne and sea waves at Curonian Spit.webm",
+  "page": "https://commons.wikimedia.org/wiki/File:Groyne_and_sea_waves_at_Curonian_Spit.webm",
+  "license": "CC BY 3.0",
+  "artist": "Grebenkov",
+  "tags": [
+   "sea",
+   "water",
+   "beach",
+   "day"
+  ],
+  "used": []
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "wheat": {
+  "title": "File:ASMR field of wheat - nature.webm",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:ASMR_field_of_wheat_-_nature.webm",
+  "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.youtube.com/@Coup53\">Coup 53</a>",
+  "size": [
+   1920,
+   1080
+  ],
+  "duration": 23.381
+ },
+ "rain": {
+  "title": "File:Rain drops - Japan -2016 July 20.webm",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rain_drops_-_Japan_-2016_July_20.webm",
+  "artist": "Nesnad",
+  "size": [
+   1920,
+   1080
+  ],
+  "duration": 33.304
+ },
+ "stream": {
+  "title": "File:Running Stream Of Water.webm",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Running_Stream_Of_Water.webm",
+  "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://pixabay.com/users/jlaswilson-2022093/\">jLasWilson</a>",
+  "size": [
+   1920,
+   1080
+  ],
+  "duration": 22.883
+ }
+}

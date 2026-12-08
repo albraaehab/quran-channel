@@ -181,6 +181,13 @@ def main():
     subprocess.run(args + ["-filter_complex", ";".join(filt), "-map", "[aud]", "-c:a", "pcm_s16le", str(wav)], check=True)
 
     # video: one calm scene, heavily blurred and dimmed, so only the ayah holds the eye
+    import library as L
+    lib = L.load()
+    if "clip" not in ep:
+        name, st = L.pick(lib, ep["tags"], total, set(), ep["id"])
+        ep["clip"], ep["clip_start"] = lib[name]["file"], st
+    name = Path(ep["clip"]).stem
+    L.check_scene(lib, name, ep.get("clip_start", 0), total, ep["id"])
     bgclip = B.pingpong(ROOT / ep["clip"], ep.get("clip_start", 0), total)
     vargs = ["ffmpeg", "-v", "error", "-y", "-t", f"{total:.3f}", "-i", str(bgclip)]
     vf = [f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
@@ -202,6 +209,9 @@ def main():
     out = build / f"{ep['id']}.mp4"
     print(f"✅ الفيديو اتركّب: {out} ({total:.1f}ث)")
     verify(out, segs, place, total)
+    if "--final" in sys.argv:
+        L.record(lib, ep["id"], [(name, ep.get("clip_start", 0), lib[name]["duration"])])
+        print("✅ المكتبة: اتسجل استخدام المشهد للفيديو ده")
     (build / "report.json").write_text(json.dumps({"id": ep["id"], "video": str(out),
         "sha256": hashlib.sha256(out.read_bytes()).hexdigest(), "repeat": N, "placements": [(str(a), round(s, 3)) for a, s in place]},
         ensure_ascii=False, indent=2), encoding="utf-8")

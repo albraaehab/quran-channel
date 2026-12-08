@@ -13,37 +13,43 @@
   {
    "from_ayah": 1,
    "to_ayah": 1,
-   "clip": "raw/clips/clouds.webm",
-   "clip_start": 20,
-   "why": "الضحى: نهار مشرق وسماء صافية"
+   "tags": [
+    "sky",
+    "clouds"
+   ],
+   "why": "الضحى: نهار مشرق"
   },
   {
    "from_ayah": 2,
    "to_ayah": 2,
-   "clip": "raw/clips/night.webm",
-   "clip_start": 1,
-   "why": "والليل إذا سجى: ليل ساكن"
+   "tags": [
+    "night"
+   ],
+   "why": "والليل إذا سجى"
   },
   {
    "from_ayah": 3,
    "to_ayah": 5,
-   "clip": "raw/clips/clouds.webm",
-   "clip_start": 0,
-   "why": "طمأنة ورضا: سماء هادئة"
+   "tags": [
+    "dawn"
+   ],
+   "why": "طمأنة ووعد: فجر جديد"
   },
   {
    "from_ayah": 6,
    "to_ayah": 8,
-   "clip": "raw/clips/waves.webm",
-   "clip_start": 0,
-   "why": "تذكير بالنعم: بحر وشاطئ"
+   "tags": [
+    "sea"
+   ],
+   "why": "تذكير بالنعم"
   },
   {
    "from_ayah": 9,
    "to_ayah": 11,
-   "clip": "raw/clips/daybreak.webm",
-   "clip_start": 40,
-   "why": "الشكر والتحدث بالنعمة: فجر جديد"
+   "tags": [
+    "field"
+   ],
+   "why": "الشكر والتحدث بالنعمة: زرع وخير"
   }
  ],
  "meanings_source": "التفسير الميسر",

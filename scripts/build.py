@@ -5,6 +5,7 @@ Steps: verify text -> render ayah overlays (Chromium) -> compose with ffmpeg -> 
 Usage: python3 scripts/build.py episodes/093_duha_test.json
 """
 import json, re, subprocess, sys, html, hashlib, unicodedata
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -367,6 +368,23 @@ def compose(ep, ref, ov, out, wav, ts):
     if covered != sorted(ref):
         die("المشاهد مش مغطية كل الآيات مرة واحدة بالظبط")
 
+    # scenes come from the library: licensed, never a stretch another final video used, never twice in one video
+    import library as L
+    lib, taken, uses = L.load(), set(), []
+    for i, (s, (a, b)) in enumerate(zip(ep["scenes"], bounds)):
+        seg = (b - a) + (xf if i < len(bounds) - 1 else 0)
+        if "clip" not in s:
+            name, st = L.pick(lib, s["tags"], seg, taken, ep["id"])
+            s["clip"], s["clip_start"] = lib[name]["file"], round(st, 2)
+            print(f"   مشهد {s['from_ayah']}–{s['to_ayah']}: {name} من {st:.0f}ث (وسوم {','.join(s['tags'])})")
+        name = Path(s["clip"]).stem
+        if name in taken:
+            die(f"المشهد {name} متكرر في نفس الفيديو")
+        L.check_scene(lib, name, s["clip_start"], seg, ep["id"])
+        taken.add(name)
+        uses.append((name, s["clip_start"], min(lib[name]["duration"], s["clip_start"] + seg)))
+    ep["_uses"] = uses
+
     args, filt = ["ffmpeg", "-v", "error", "-y"], []
     for i, (s, (a, b)) in enumerate(zip(ep["scenes"], bounds)):
         seg = (b - a) + (xf if i < len(bounds) - 1 else 0)
@@ -510,6 +528,10 @@ def main():
         total, audio_dur, delay = compose(ep, ref, build / "overlays", out, wav, ts)
     print(f"✅ الفيديو اتركّب: {out} ({total:.1f}ث)")
     verify_audio(wav, out, audio_dur, delay)
+    if "--final" in sys.argv and "_uses" in ep:
+        import library as L
+        L.record(L.load(), ep["id"], ep["_uses"])
+        print(f"✅ المكتبة: اتسجل استخدام {len(ep['_uses'])} مشهد للفيديو ده، ومش هيتكرروا في فيديو تاني")
     report = {"id": ep["id"], "video": str(out), "sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
               "scenes": ep["scenes"], "text_source": "Tanzil Uthmani (verified vs Quran.com)",
               "meanings_source": ep.get("meanings_source")}
