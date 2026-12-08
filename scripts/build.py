@@ -111,6 +111,19 @@ html,body { margin:0; width:{W}px; height:{H}px; background:transparent; directi
 
 # Shorts (1080x1920): text kept inside the area YouTube's buttons and captions never cover
 # (top ~150px, bottom ~480px); the buttons on the right sit low, so the centered text stays clear of them.
+# Sleep style: one calm dark scene, the ayah small and dim near the bottom, nothing bright on screen
+CSS_SLEEP = """
+.band { display:none; }
+.wrap { justify-content:flex-end; padding-bottom:120px; }
+.ayah { font-size:58px; line-height:1.8; color:rgba(255,255,255,.80); max-width:1500px;
+        text-shadow:0 2px 14px rgba(0,0,0,.9); }
+.num { font-size:46px; color:rgba(243,227,181,.75); }
+.foot { bottom:40px; font-size:26px; color:rgba(255,255,255,.45); }
+.title { font-size:84px; color:rgba(255,255,255,.85); }
+.sub { font-size:36px; color:rgba(243,227,181,.7); }
+.basm { font-size:52px; color:rgba(255,255,255,.8); }
+"""
+
 CSS_V = """
 @font-face { font-family: K; src: url('file://{fonts}/display/ReemKufi-Bold.woff2'); }
 .band { top:22%; height:56%; background:radial-gradient(ellipse 75% 50% at 50% 50%, rgba(0,0,0,.34), rgba(0,0,0,.12) 60%, rgba(0,0,0,0) 100%); }
@@ -134,7 +147,8 @@ def render_overlays(ep, ref, outdir):
     if majd:
         sys.path.insert(0, str(ROOT / "scripts"))
         import style_majd as SM
-    css = (CSS + (CSS_V if vertical else "") + (SM.css(str(ROOT / "fonts"), ep.get("layout", "arch")) if majd else "")).replace("{fonts}", str(ROOT / "fonts")).replace("{W}", str(W)).replace("{H}", str(H))
+    sleep = ep.get("style") == "sleep"
+    css = (CSS + (CSS_V if vertical else "") + (CSS_SLEEP if sleep else "") + (SM.css(str(ROOT / "fonts"), ep.get("layout", "arch")) if majd else "")).replace("{fonts}", str(ROOT / "fonts")).replace("{W}", str(W)).replace("{H}", str(H))
     foot = f"سورة {ep['surah_name']} · القارئ {ep['reciter_name']}"
     pages = {}
     first, last = min(ref), max(ref)
@@ -318,7 +332,7 @@ def compose(ep, ref, ov, out, wav, ts):
         idx = n + j
         d = en - st
         args += ["-loop", "1", "-t", f"{d:.3f}", "-i", str(ov / f"{name}.png")]
-        fd = min(0.35, d / 4)
+        fd = min(ep.get("overlay_fade", 0.35), d / 4)
         filt.append(f"[{idx}:v]format=rgba,fade=t=in:st=0:d={fd:.2f}:alpha=1,"
                     f"fade=t=out:st={d - fd:.3f}:d={fd:.2f}:alpha=1,setpts=PTS-STARTPTS+{st:.3f}/TB[o{j}]")
         filt.append(f"[{cur}][o{j}]overlay=0:0:eof_action=pass[v{j}]")
