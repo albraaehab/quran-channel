@@ -1,0 +1,172 @@
+{
+ "id": "sleep_01_rifai",
+ "base": {
+  "style": "sleep",
+  "reciter_id": 5,
+  "reciter_name": "هاني الرفاعي",
+  "intro_seconds": 4.0,
+  "outro_seconds": 2.0,
+  "crossfade": 1.0,
+  "bg_brightness": -0.2,
+  "bg_saturation": 0.75,
+  "overlay_fade": 0.9,
+  "meanings_source": "التفسير الميسر",
+  "meanings": {}
+ },
+ "parts": [
+  {
+   "surah": 2,
+   "surah_name": "البقرة",
+   "scenes": [
+    {
+     "from_ayah": 255,
+     "to_ayah": 255,
+     "tags": [
+      "night",
+      "stars"
+     ],
+     "why": "تلاوة قبل النوم: مشهد ليل هادئ واحد"
+    }
+   ],
+   "ayah_from": 255,
+   "ayah_to": 255
+  },
+  {
+   "surah": 2,
+   "surah_name": "البقرة",
+   "scenes": [
+    {
+     "from_ayah": 285,
+     "to_ayah": 286,
+     "tags": [
+      "night",
+      "moon"
+     ],
+     "why": "تلاوة قبل النوم: مشهد ليل هادئ واحد"
+    }
+   ],
+   "ayah_from": 285,
+   "ayah_to": 286
+  },
+  {
+   "surah": 32,
+   "surah_name": "السجدة",
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 30,
+     "tags": [
+      "night",
+      "calm"
+     ],
+     "why": "تلاوة قبل النوم: مشهد ليل هادئ واحد"
+    }
+   ]
+  },
+  {
+   "surah": 67,
+   "surah_name": "الملك",
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 30,
+     "tags": [
+      "night",
+      "stars"
+     ],
+     "why": "تلاوة قبل النوم: مشهد ليل هادئ واحد"
+    }
+   ]
+  },
+  {
+   "surah": 36,
+   "surah_name": "يس",
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 83,
+     "tags": [
+      "night",
+      "moon"
+     ],
+     "why": "تلاوة قبل النوم: مشهد ليل هادئ واحد"
+    }
+   ]
+  },
+  {
+   "surah": 55,
+   "surah_name": "الرحمن",
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 78,
+     "tags": [
+      "night",
+      "calm"
+     ],
+     "why": "تلاوة قبل النوم: مشهد ليل هادئ واحد"
+    }
+   ]
+  },
+  {
+   "surah": 56,
+   "surah_name": "الواقعة",
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 96,
+     "tags": [
+      "night",
+      "stars"
+     ],
+     "why": "تلاوة قبل النوم: مشهد ليل هادئ واحد"
+    }
+   ]
+  },
+  {
+   "surah": 112,
+   "surah_name": "الإخلاص",
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 4,
+     "tags": [
+      "night",
+      "calm"
+     ],
+     "why": "تلاوة قبل النوم: مشهد ليل هادئ واحد"
+    }
+   ]
+  },
+  {
+   "surah": 113,
+   "surah_name": "الفلق",
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 5,
+     "tags": [
+      "night",
+      "calm"
+     ],
+     "why": "تلاوة قبل النوم: مشهد ليل هادئ واحد"
+    }
+   ]
+  },
+  {
+   "surah": 114,
+   "surah_name": "الناس",
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 6,
+     "tags": [
+      "night",
+      "calm"
+     ],
+     "why": "تلاوة قبل النوم: مشهد ليل هادئ واحد"
+    }
+   ]
+  }
+ ]
+}

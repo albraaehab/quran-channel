@@ -29,7 +29,13 @@
    "water",
    "drops"
   ],
-  "used": []
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 11.63
+   }
+  ]
  },
  "stream": {
   "file": "raw/clips/stream.webm",
@@ -76,7 +82,13 @@
    "trees",
    "calm"
   ],
-  "used": []
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 6.56
+   }
+  ]
  },
  "night": {
   "file": "raw/clips/night.webm",
@@ -92,7 +104,13 @@
    "stars",
    "calm"
   ],
-  "used": []
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 5.81
+   }
+  ]
  },
  "waves": {
   "file": "raw/clips/waves.webm",
@@ -213,7 +231,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 59.96
+   }
+  ]
  },
  "px20952": {
   "file": "raw/clips/px20952.mp4",
@@ -299,7 +323,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 15.42
+   }
+  ]
  },
  "px9825": {
   "file": "raw/clips/px9825.mp4",
@@ -335,7 +365,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 8.13
+   }
+  ]
  },
  "px59291": {
   "file": "raw/clips/px59291.mp4",
@@ -420,7 +456,13 @@
    "day"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 6.41
+   }
+  ]
  },
  "px284577": {
   "file": "raw/clips/px284577.mp4",
@@ -437,7 +479,13 @@
    "day"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 16.36
+   }
+  ]
  },
  "px319751": {
   "file": "raw/clips/px319751.mp4",
@@ -488,7 +536,13 @@
    "river"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 12.26
+   }
+  ]
  },
  "px6998": {
   "file": "raw/clips/px6998.mp4",
@@ -607,7 +661,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 6.04
+   }
+  ]
  },
  "px18420": {
   "file": "raw/clips/px18420.mp4",
@@ -643,7 +703,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 7.79
+   }
+  ]
  },
  "px22070": {
   "file": "raw/clips/px22070.mp4",
@@ -735,7 +801,13 @@
    "day"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 18.6
+   }
+  ]
  },
  "px7093": {
   "file": "raw/clips/px7093.mp4",
@@ -771,7 +843,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 29.69
+   }
+  ]
  },
  "px285511": {
   "file": "raw/clips/px285511.mp4",
@@ -823,7 +901,13 @@
    "cold"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 5.05
+   }
+  ]
  },
  "px199958": {
   "file": "raw/clips/px199958.mp4",
@@ -857,7 +941,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 11.65
+   }
+  ]
  },
  "px7102": {
   "file": "raw/clips/px7102.mp4",
@@ -905,6 +995,479 @@
   "tags": [
    "water",
    "lake",
+   "calm"
+  ],
+  "reviewed": true,
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 10.77
+   }
+  ]
+ },
+ "px10715": {
+  "file": "raw/clips/px10715.mp4",
+  "duration": 58.0,
+  "source": "Pixabay",
+  "pixabay_id": 10715,
+  "title": "sea, ocean, cloud, cumulonimbus, cloudscape, seascape, sky, horizon, water, reflection, storm, thunderstorm, sunlight, dark-cloud, white-cloud, blue-sky, weather, nature, dramatic, calm-water",
+  "page": "https://pixabay.com/videos/id-10715/",
+  "license": "Pixabay Content License",
+  "artist": "Pauline_17",
+  "thumb": "https://cdn.pixabay.com/video/2017/07/17/10715-226624864_large.jpg",
+  "tags": [
+   "sky",
+   "clouds",
+   "sea",
+   "calm"
+  ],
+  "reviewed": true,
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 29.09
+   }
+  ]
+ },
+ "px230528": {
+  "file": "raw/clips/px230528.mp4",
+  "duration": 10.0,
+  "source": "Pixabay",
+  "pixabay_id": 230528,
+  "title": "cloud, storm cloud, dark, gray, cloudy, sky, weather, meteorology, cloudscape, overcast, thunderstorm, turbulent, ominous, gloomy, nature, atmosphere, wind, beautiful wallpaper, dramatic, cloud movement, background, sky footage",
+  "page": "https://pixabay.com/videos/id-230528/",
+  "license": "Pixabay Content License",
+  "artist": "19168820",
+  "thumb": "https://cdn.pixabay.com/video/2024/09/09/230528_medium.jpg",
+  "tags": [
+   "storm",
+   "sky",
+   "dark"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px379251": {
+  "file": "raw/clips/px379251.mp4",
+  "duration": 59.0,
+  "source": "Pixabay",
+  "pixabay_id": 379251,
+  "title": "storm cloud, cumulonimbus, thunderstorm, rain, downpour, rain curtain, cloud, sky, weather, storm front, overcast, rural landscape, forest, hill, field, countryside, nature, cloudscape, heavy rain, cloud movement",
+  "page": "https://pixabay.com/videos/id-379251/",
+  "license": "Pixabay Content License",
+  "artist": "adege",
+  "thumb": "https://cdn.pixabay.com/video/2026/09/27/379251_medium.jpg",
+  "tags": [
+   "storm",
+   "sky",
+   "dark"
+  ],
+  "reviewed": true,
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 16.05
+   }
+  ]
+ },
+ "px117690": {
+  "file": "raw/clips/px117690.mp4",
+  "duration": 15.0,
+  "source": "Pixabay",
+  "pixabay_id": 117690,
+  "title": "cloud, storm cloud, sky, dark, gloomy, ominous, storm, weather, overcast, turbulent, moving cloud, wind, gray, black, dramatic, atmosphere, cloudscape, rain cloud, nature, cumulonimbus",
+  "page": "https://pixabay.com/videos/id-117690/",
+  "license": "Pixabay Content License",
+  "artist": "19168820",
+  "thumb": "https://cdn.pixabay.com/video/2022/05/21/117690-713035933_medium.jpg",
+  "tags": [
+   "storm",
+   "sky",
+   "dark"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px38125": {
+  "file": "raw/clips/px38125.mp4",
+  "duration": 11.0,
+  "source": "Pixabay",
+  "pixabay_id": 38125,
+  "title": "time-lapse, storm cloud, dark sky, cloudscape, storm, weather, meteorology, overcast, cloud formation, dramatic, gloomy, gray, atmosphere, daylight, raincloud, motion, sky, nature, stormy, storm clouds",
+  "page": "https://pixabay.com/videos/id-38125/",
+  "license": "Pixabay Content License",
+  "artist": "104paul",
+  "thumb": "https://cdn.pixabay.com/video/2020/05/05/38125-417752184_large.jpg",
+  "tags": [
+   "storm",
+   "sky",
+   "dark"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px127468": {
+  "file": "raw/clips/px127468.mp4",
+  "duration": 37.0,
+  "source": "Pixabay",
+  "pixabay_id": 127468,
+  "title": "cloud, storm-cloud, cloudscape, sky, storm, weather, overcast, cumulus-cloud, cumulonimbus, dark, dramatic, moving-cloud, time-lapse, sunlight, blue-sky, horizon, atmosphere, nature, moody, cloud-motion",
+  "page": "https://pixabay.com/videos/id-127468/",
+  "license": "Pixabay Content License",
+  "artist": "Bernard_Townsend",
+  "thumb": "https://cdn.pixabay.com/video/2022/08/10/127468-738466697_medium.jpg",
+  "tags": [
+   "storm",
+   "sky",
+   "dark"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px283737": {
+  "file": "raw/clips/px283737.mp4",
+  "duration": 53.0,
+  "source": "Pixabay",
+  "pixabay_id": 283737,
+  "title": "weather, flashes, sheet lightning, heaven, night sky, clouds, storm",
+  "page": "https://pixabay.com/videos/id-283737/",
+  "license": "Pixabay Content License",
+  "artist": "adege",
+  "thumb": "https://cdn.pixabay.com/video/2025/06/05/283737_medium.jpg",
+  "tags": [
+   "storm",
+   "lightning",
+   "night"
+  ],
+  "reviewed": true,
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 38.28
+   }
+  ]
+ },
+ "px200244": {
+  "file": "raw/clips/px200244.mp4",
+  "duration": 29.0,
+  "source": "Pixabay",
+  "pixabay_id": 200244,
+  "title": "stormy sea, ocean, wave, rough water, storm, cloud, overcast sky, wind, swell, choppy sea, dark, gray, turbulent, seascape, nature, water, ocean surface, dramatic, gloomy, horizon",
+  "page": "https://pixabay.com/videos/id-200244/",
+  "license": "Pixabay Content License",
+  "artist": "harrisonmiller",
+  "thumb": "https://cdn.pixabay.com/video/2024/02/12/200244-912370046_medium.jpg",
+  "tags": [
+   "storm",
+   "sea",
+   "dark"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px223270": {
+  "file": "raw/clips/px223270.mp4",
+  "duration": 28.0,
+  "source": "Pixabay",
+  "pixabay_id": 223270,
+  "title": "ocean, sea, wave, rock, offshore-rock, surf, sea-foam, spray, seascape, water, coast, rough-sea, stormy, turbulent, crashing, nature, slow-motion, white-foam, green-water, daylight",
+  "page": "https://pixabay.com/videos/id-223270/",
+  "license": "Pixabay Content License",
+  "artist": "Mario_Krimer",
+  "thumb": "https://cdn.pixabay.com/video/2024/07/26/223270_large.jpg",
+  "tags": [
+   "sea",
+   "water",
+   "day"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px296643": {
+  "file": "raw/clips/px296643.mp4",
+  "duration": 59.0,
+  "source": "Pixabay",
+  "pixabay_id": 296643,
+  "title": "ocean, sea, sunlight, sunbeam, cloud, dramatic sky, reflection, horizon, water, wave, sunset, sunrise, golden hour, light ray, shimmer, calm, peaceful, seascape, stormy, nature",
+  "page": "https://pixabay.com/videos/id-296643/",
+  "license": "Pixabay Content License",
+  "artist": "MAURICIO_BR",
+  "thumb": "https://cdn.pixabay.com/video/2025/08/10/296643_large.jpg",
+  "tags": [
+   "sea",
+   "calm",
+   "dawn"
+  ],
+  "reviewed": true,
+  "used": [
+   {
+    "episode": "078_naba_minshawi",
+    "start": 0.0,
+    "end": 7.27
+   }
+  ]
+ },
+ "px152174": {
+  "file": "raw/clips/px152174.mp4",
+  "duration": 22.0,
+  "source": "Pixabay",
+  "pixabay_id": 152174,
+  "title": "volcano, eruption, lava, magma, crater, volcanic-fountain, lava-flow, spatter, molten-rock, smoke, steam, geology, Iceland, nature, glowing, orange, red, heat, landscape, volcanology",
+  "page": "https://pixabay.com/videos/id-152174/",
+  "license": "Pixabay Content License",
+  "artist": "Gylfi",
+  "thumb": "https://cdn.pixabay.com/video/2023/02/25/152174-802335605_medium.jpg",
+  "tags": [
+   "fire",
+   "volcano",
+   "dark"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px152085": {
+  "file": "raw/clips/px152085.mp4",
+  "duration": 15.0,
+  "source": "Pixabay",
+  "pixabay_id": 152085,
+  "title": "volcano, Iceland, eruption, lava, molten rock, lava flow, volcanic crater, smoke, volcanic gas, aerial view, drone footage, landscape, geology, natural disaster, fire, glowing, basalt, volcanic activity, mountain, nature",
+  "page": "https://pixabay.com/videos/id-152085/",
+  "license": "Pixabay Content License",
+  "artist": "Gylfi",
+  "thumb": "https://cdn.pixabay.com/video/2023/02/25/152085-802335503_medium.jpg",
+  "tags": [
+   "fire",
+   "volcano",
+   "dark"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px262905": {
+  "file": "raw/clips/px262905.mp4",
+  "duration": 11.0,
+  "source": "Pixabay",
+  "pixabay_id": 262905,
+  "title": "volcano, eruption, lava, crater, molten rock, magma, lava flow, active volcano, volcanic landscape, volcanic activity, smoke, steam, glow, fire, orange, black, rock, volcanic fissure, geology, natural phenomenon, aerial view",
+  "page": "https://pixabay.com/videos/id-262905/",
+  "license": "Pixabay Content License",
+  "artist": "conghuynh8",
+  "thumb": "https://cdn.pixabay.com/video/2025/03/06/262905_medium.jpg",
+  "tags": [
+   "fire",
+   "volcano",
+   "dark"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px165042": {
+  "file": "raw/clips/px165042.mp4",
+  "duration": 15.0,
+  "source": "Pixabay",
+  "pixabay_id": 165042,
+  "title": "volcano, lava, lava-field, cooled-lava, basalt, volcanic-rock, mountain, landscape, Iceland, geology, texture, pattern, rock, terrain, barren, wilderness, nature, scenic, lava-flow, dark, blue",
+  "page": "https://pixabay.com/videos/id-165042/",
+  "license": "Pixabay Content License",
+  "artist": "Gylfi",
+  "thumb": "https://cdn.pixabay.com/video/2023/05/29/165042-831554909_medium.jpg",
+  "tags": [
+   "volcano",
+   "earth",
+   "desert"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px22555": {
+  "file": "raw/clips/px22555.mp4",
+  "duration": 17.0,
+  "source": "Pixabay",
+  "pixabay_id": 22555,
+  "title": "mountain, Schlern, Dolomites, night, night-sky, star, moonlight, cloud, timelapse, alpine, mountain-peak, ridge, snow, landscape, nature, twilight, astronomy, Italy, scenic, dark-sky",
+  "page": "https://pixabay.com/videos/id-22555/",
+  "license": "Pixabay Content License",
+  "artist": "adege",
+  "thumb": "https://cdn.pixabay.com/video/2019/04/03/22555-328624767_large.jpg",
+  "tags": [
+   "sky",
+   "night",
+   "stars",
+   "calm"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px238727": {
+  "file": "raw/clips/px238727.mp4",
+  "duration": 13.0,
+  "source": "Pixabay",
+  "pixabay_id": 238727,
+  "title": "mountain, starry-sky, Japanese-Alps, cloud, timelapse, night, landscape, mountain-peak, rocky-cliff, Milky-Way, twilight, dawn, celestial, nature, wilderness, high-altitude, cloudscape, long-exposure, sky, panorama",
+  "page": "https://pixabay.com/videos/id-238727/",
+  "license": "Pixabay Content License",
+  "artist": "Kanenori",
+  "thumb": "https://cdn.pixabay.com/video/2024/10/28/238727_medium.jpg",
+  "tags": [
+   "sky",
+   "night",
+   "stars",
+   "calm"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px50784": {
+  "file": "raw/clips/px50784.mp4",
+  "duration": 36.0,
+  "source": "Pixabay",
+  "pixabay_id": 50784,
+  "title": "moon, sea, moonlight, waves, water",
+  "page": "https://pixabay.com/videos/id-50784/",
+  "license": "Pixabay Content License",
+  "artist": "Veniamin_Danchek",
+  "thumb": "https://cdn.pixabay.com/video/2020/09/24/50784-461709586_large.jpg",
+  "tags": [
+   "sea",
+   "night",
+   "moon",
+   "calm"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px6435": {
+  "file": "raw/clips/px6435.mp4",
+  "duration": 10.0,
+  "source": "Pixabay",
+  "pixabay_id": 6435,
+  "title": "full moon, moonlight, ocean, sea, night, horizon, reflection, ripple, wave, cloud, star, night sky, seascape, water, lunar, blue, tranquil, dreamlike, nature, moon reflection",
+  "page": "https://pixabay.com/videos/id-6435/",
+  "license": "Pixabay Content License",
+  "artist": "Vimeo-Free-Videos",
+  "thumb": "https://cdn.pixabay.com/video/2016/11/15/6435-191745474_large.jpg",
+  "tags": [
+   "sea",
+   "night",
+   "moon",
+   "calm"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px264488": {
+  "file": "raw/clips/px264488.mp4",
+  "duration": 17.0,
+  "source": "Pixabay",
+  "pixabay_id": 264488,
+  "title": "aurora borealis, northern lights, night sky, star, frozen lake, snow, mountain, winter, landscape, green, purple, time-lapse, arctic, forest, reflection, polar night, nature, celestial, glow, cloud, remote",
+  "page": "https://pixabay.com/videos/id-264488/",
+  "license": "Pixabay Content License",
+  "artist": "conghuynh8",
+  "thumb": "https://cdn.pixabay.com/video/2025/03/13/264488_medium.jpg",
+  "tags": [
+   "water",
+   "lake",
+   "night",
+   "calm"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px176989": {
+  "file": "raw/clips/px176989.mp4",
+  "duration": 22.0,
+  "source": "Pixabay",
+  "pixabay_id": 176989,
+  "title": "aurora, northern lights, lake, mountain, reflection, night, star, snow, winter, landscape, nature, sky, water, ripple, turquoise, green, blue, cold, scenic, outdoors",
+  "page": "https://pixabay.com/videos/id-176989/",
+  "license": "Pixabay Content License",
+  "artist": "MAURICIO_BR",
+  "thumb": "https://cdn.pixabay.com/video/2023/08/20/176989-856259245_large.jpg",
+  "tags": [
+   "water",
+   "lake",
+   "night",
+   "calm"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px14955": {
+  "file": "raw/clips/px14955.mp4",
+  "duration": 17.0,
+  "source": "Pixabay",
+  "pixabay_id": 14955,
+  "title": "starry sky, night, star, mountain, Dolomites, South Tyrol, Schlern, Seiser Alm, time-lapse, cloud, alpine, landscape, rocky mountain, nature, astronomy, blue, night sky, mountain peak, long exposure",
+  "page": "https://pixabay.com/videos/id-14955/",
+  "license": "Pixabay Content License",
+  "artist": "adege",
+  "thumb": "https://cdn.pixabay.com/video/2018/03/12/14955-260176883_medium.jpg",
+  "tags": [
+   "sky",
+   "night",
+   "stars",
+   "calm"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px258130": {
+  "file": "raw/clips/px258130.mp4",
+  "duration": 15.0,
+  "source": "Pixabay",
+  "pixabay_id": 258130,
+  "title": "moon, night, dark, night sky, astronomy, satellite, clouds",
+  "page": "https://pixabay.com/videos/id-258130/",
+  "license": "Pixabay Content License",
+  "artist": "19168820",
+  "thumb": "https://cdn.pixabay.com/video/2025/02/13/258130_medium.jpg",
+  "tags": [
+   "sky",
+   "night",
+   "moon",
+   "calm"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px227185": {
+  "file": "raw/clips/px227185.mp4",
+  "duration": 10.0,
+  "source": "Pixabay",
+  "pixabay_id": 227185,
+  "title": "crescent moon, moon, night sky, cloud, cloudy sky, twilight, dusk, evening, celestial, astronomy, lunar, crescent, darkness, blue, cloudscape, moonlight, minimalism, serene, sky, night",
+  "page": "https://pixabay.com/videos/id-227185/",
+  "license": "Pixabay Content License",
+  "artist": "19168820",
+  "thumb": "https://cdn.pixabay.com/video/2024/08/18/227185_medium.jpg",
+  "tags": [
+   "sky",
+   "night",
+   "moon",
+   "calm"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px42422": {
+  "file": "raw/clips/px42422.mp4",
+  "duration": 50.0,
+  "source": "Pixabay",
+  "pixabay_id": 42422,
+  "title": "moon, clouds, night, heaven, full moon, moonlight, nature, universe, beautiful wallpaper, mood, night sky, dark, astronomy, background",
+  "page": "https://pixabay.com/videos/id-42422/",
+  "license": "Pixabay Content License",
+  "artist": "Relaxing_Guru",
+  "thumb": "https://cdn.pixabay.com/video/2020/06/18/42422-431738698_large.jpg",
+  "tags": [
+   "sky",
+   "night",
+   "moon",
    "calm"
   ],
   "reviewed": true,

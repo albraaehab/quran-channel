@@ -116,13 +116,22 @@ def ensure_file(lib, name):
     if dest.exists():
         return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dest.with_suffix(".dl")
+    import os
+    tmp = dest.with_suffix(f".{os.getpid()}.dl")   # per-process names + atomic rename: two builds never share a half file
     if c["source"] == "Pixabay":
         q = f"https://pixabay.com/api/videos/?key={_pixabay_key()}&id={c['pixabay_id']}"
         h = json.loads(subprocess.check_output(["curl", "-sS", "--max-time", "40", q]))["hits"][0]
         v = next(h["videos"][k] for k in ("large", "medium") if h["videos"].get(k, {}).get("url")
                  and 1920 <= h["videos"][k]["width"] <= 2560)
-        subprocess.run(["curl", "-sS", "--max-time", "300", "-o", str(tmp), v["url"]], check=True)
+        for i in range(6):   # the CDN answers "Rate limit exceeded" when asked too fast: wait and retry
+            code = subprocess.run(["curl", "-sS", "--max-time", "300", "-o", str(tmp), "-w", "%{http_code}", v["url"]],
+                                  capture_output=True, text=True).stdout
+            if code == "200" and tmp.stat().st_size > 100_000:
+                break
+            print(f"   … Pixabay {code}، مستني {20 * (i + 1)}ث", flush=True)
+            time.sleep(20 * (i + 1))
+        else:
+            raise SystemExit(f"❌ ما قدرتش أنزّل المشهد {name} من Pixabay")
     else:   # Wikimedia Commons: the 1080p (or 720p) transcode, polite retries on rate limits
         t = c["title"].removeprefix("File:").replace(" ", "_")
         m = hashlib.md5(t.encode()).hexdigest()
@@ -140,8 +149,9 @@ def ensure_file(lib, name):
             raise SystemExit(f"❌ ما قدرتش أنزّل المشهد {name} من ويكيميديا")
     # normalize: 1080p h264, keyframe every second, no audio — seeking anywhere starts on a clean frame
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-an", "-vf", "scale=1920:-2,fps=30", "-c:v", "libx264",
-                    "-crf", "18", "-preset", "medium", "-g", "30", "-pix_fmt", "yuv420p", "-f", "mp4", str(dest)], check=True)
+                    "-crf", "18", "-preset", "medium", "-g", "30", "-pix_fmt", "yuv420p", "-f", "mp4", str(tmp) + ".mp4"], check=True)
     tmp.unlink()
+    os.replace(str(tmp) + ".mp4", dest)
     print(f"   ⬇ نزّلت المشهد {name}")
     return dest
 

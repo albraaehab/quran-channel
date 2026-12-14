@@ -284,15 +284,29 @@ def load_timings(ep):
 
 
 def find_pause(ep, raw, a):
-    """The real pause between ayah a and a+1. The word timings can be off by a few hundred ms, so this is the
-    center of the quietest 240ms between the end of a's last word and shortly after a+1's first word."""
+    """The real pause between ayah a and a+1. The word timings can drift by a few hundred ms either way, so look
+    around the timed boundary and take the center of the LONGEST quiet stretch (the breath between two ayat is
+    longer than any gap inside a word). The caller then checks the cut point is silent."""
     import numpy as np
     words = lambda k: [w for w in raw[k]["segments"] if len(w) >= 3]
-    lo, hi = words(a)[-1][2] / 1000 - 0.1, words(a + 1)[0][1] / 1000 + 0.8
+    lo, hi = words(a)[-1][2] / 1000 - 0.6, words(a + 1)[0][1] / 1000 + 0.8
     x = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-ss", f"{lo:.3f}", "-t", f"{hi - lo:.3f}",
                       "-i", str(ROOT / ep["audio"]), "-ac", "1", "-ar", "8000", "-f", "f32le", "-"]), dtype=np.float32)
-    e = [float(np.sqrt(np.mean(x[k:k + 1920] ** 2))) for k in range(0, max(1, len(x) - 1920), 160)]
-    return lo + (int(np.argmin(e)) * 160 + 960) / 8000
+    hop = 160   # 20 ms frames
+    e = np.array([float(np.sqrt(np.mean(x[k:k + hop] ** 2))) for k in range(0, len(x) - hop, hop)])
+    thr = max(0.012, float(np.percentile(e, 20)) * 1.5)
+    best, run = (0, 0), None
+    for k, q in enumerate(list(e < thr) + [False]):
+        if q and run is None:
+            run = k
+        elif not q and run is not None:
+            if k - run > best[1] - best[0]:
+                best = (run, k)
+            run = None
+    if best[1] - best[0] < 5:   # no quiet stretch of 100 ms: fall back to the quietest point (then checked)
+        k = int(np.argmin(e))
+        return lo + (k + 0.5) * hop / 8000
+    return lo + (best[0] + best[1]) / 2 * hop / 8000
 
 
 def rms_at(audio, t):

@@ -1,0 +1,155 @@
+{
+ "id": "khatma_juz01_husary",
+ "base": {
+  "style": "khatma",
+  "series_label": "الختمة المرتلة · الجزء الأول",
+  "reciter_id": 6,
+  "reciter_name": "محمود خليل الحصري",
+  "intro_seconds": 4.0,
+  "outro_seconds": 3.0,
+  "crossfade": 1.5,
+  "bg_brightness": -0.1,
+  "blur": 7,
+  "group_chars": 230,
+  "meanings_source": "التفسير الميسر",
+  "meanings": {}
+ },
+ "parts": [
+  {
+   "surah": 1,
+   "surah_name": "الفاتحة",
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 7,
+     "tags": [
+      "dawn"
+     ],
+     "why": "فاتحة الكتاب: فجر جديد"
+    }
+   ]
+  },
+  {
+   "surah": 2,
+   "surah_name": "البقرة",
+   "ayah_from": 1,
+   "ayah_to": 141,
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 5,
+     "tags": [
+      "sky",
+      "clouds"
+     ],
+     "why": "هدى للمتقين"
+    },
+    {
+     "from_ayah": 6,
+     "to_ayah": 16,
+     "tags": [
+      "fog"
+     ],
+     "why": "الكافرون والمنافقون: ضباب"
+    },
+    {
+     "from_ayah": 17,
+     "to_ayah": 20,
+     "tags": [
+      "storm"
+     ],
+     "why": "مثل النار والصيب فيه ظلمات ورعد وبرق"
+    },
+    {
+     "from_ayah": 21,
+     "to_ayah": 22,
+     "tags": [
+      "rain"
+     ],
+     "why": "الأرض فراشًا والسماء بناءً وأنزل من السماء ماء"
+    },
+    {
+     "from_ayah": 23,
+     "to_ayah": 29,
+     "tags": [
+      "river"
+     ],
+     "why": "جنات تجري من تحتها الأنهار"
+    },
+    {
+     "from_ayah": 30,
+     "to_ayah": 39,
+     "tags": [
+      "mountain"
+     ],
+     "why": "قصة آدم"
+    },
+    {
+     "from_ayah": 40,
+     "to_ayah": 48,
+     "tags": [
+      "desert"
+     ],
+     "why": "يا بني إسرائيل"
+    },
+    {
+     "from_ayah": 49,
+     "to_ayah": 57,
+     "tags": [
+      "sea"
+     ],
+     "why": "فرقنا بكم البحر وظللنا عليكم الغمام"
+    },
+    {
+     "from_ayah": 58,
+     "to_ayah": 61,
+     "tags": [
+      "waterfall"
+     ],
+     "why": "فانفجرت منه اثنتا عشرة عينًا"
+    },
+    {
+     "from_ayah": 62,
+     "to_ayah": 74,
+     "tags": [
+      "field"
+     ],
+     "why": "قصة البقرة"
+    },
+    {
+     "from_ayah": 75,
+     "to_ayah": 86,
+     "tags": [
+      "desert"
+     ],
+     "why": "قسوة القلوب"
+    },
+    {
+     "from_ayah": 87,
+     "to_ayah": 103,
+     "tags": [
+      "mountain",
+      "snow"
+     ],
+     "why": "الرسل والميثاق"
+    },
+    {
+     "from_ayah": 104,
+     "to_ayah": 121,
+     "tags": [
+      "lake"
+     ],
+     "why": "النسخ والهداية"
+    },
+    {
+     "from_ayah": 122,
+     "to_ayah": 141,
+     "tags": [
+      "dawn"
+     ],
+     "why": "إبراهيم وبناء البيت"
+    }
+   ]
+  }
+ ]
+}
