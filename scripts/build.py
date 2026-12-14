@@ -547,6 +547,8 @@ def main():
         import library as L
         L.record(L.load(), ep["id"], ep["_uses"])
         print(f"✅ المكتبة: اتسجل استخدام {len(ep['_uses'])} مشهد للفيديو ده، ومش هيتكرروا في فيديو تاني")
+    if "--final" in sys.argv and "__p" not in ep["id"]:   # parts of a long video get the mark once, after joining
+        subprocess.run([sys.executable, str(ROOT / "scripts/watermark.py"), str(out)], check=True)
     report = {"id": ep["id"], "video": str(out), "sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
               "scenes": ep["scenes"], "text_source": "Tanzil Uthmani (verified vs Quran.com)",
               "meanings_source": ep.get("meanings_source")}

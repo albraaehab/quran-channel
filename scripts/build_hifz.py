@@ -213,6 +213,7 @@ def main():
     if "--final" in sys.argv:
         L.record(lib, ep["id"], [(name, ep.get("clip_start", 0), lib[name]["duration"])])
         print("✅ المكتبة: اتسجل استخدام المشهد للفيديو ده")
+        subprocess.run([sys.executable, str(ROOT / "scripts/watermark.py"), str(out)], check=True)
     (build / "report.json").write_text(json.dumps({"id": ep["id"], "video": str(out),
         "sha256": hashlib.sha256(out.read_bytes()).hexdigest(), "repeat": N, "placements": [(str(a), round(s, 3)) for a, s in place]},
         ensure_ascii=False, indent=2), encoding="utf-8")
