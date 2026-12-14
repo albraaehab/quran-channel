@@ -2,6 +2,7 @@ build/
 raw/clips/*
 !raw/clips/library.json
 !raw/clips/licenses.json
+!raw/clips/rejected.json
 raw/frames/
 raw/*.mp3
 fonts/package/

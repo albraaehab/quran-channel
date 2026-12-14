@@ -378,6 +378,7 @@ def compose(ep, ref, ov, out, wav, ts):
             s["clip"], s["clip_start"] = lib[name]["file"], round(st, 2)
             print(f"   مشهد {s['from_ayah']}–{s['to_ayah']}: {name} من {st:.0f}ث (وسوم {','.join(s['tags'])})")
         name = Path(s["clip"]).stem
+        L.ensure_file(lib, name)   # downloaded only now, when this video needs it
         if name in taken:
             die(f"المشهد {name} متكرر في نفس الفيديو")
         L.check_scene(lib, name, s["clip_start"], seg, ep["id"])

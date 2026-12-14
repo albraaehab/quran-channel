@@ -187,6 +187,7 @@ def main():
         name, st = L.pick(lib, ep["tags"], total, set(), ep["id"])
         ep["clip"], ep["clip_start"] = lib[name]["file"], st
     name = Path(ep["clip"]).stem
+    L.ensure_file(lib, name)
     L.check_scene(lib, name, ep.get("clip_start", 0), total, ep["id"])
     bgclip = B.pingpong(ROOT / ep["clip"], ep.get("clip_start", 0), total)
     vargs = ["ffmpeg", "-v", "error", "-y", "-t", f"{total:.3f}", "-i", str(bgclip)]

@@ -37,3 +37,15 @@ Scenes in a spec may give `"tags": [...]` instead of a clip: the least-used clip
 Builds with `--final` record the stretches used; a final video can never reuse a stretch another final video used,
 a clip never appears twice in one video, and a clip is used in at most 3 videos. `python3 scripts/library.py` shows the table.
 Series dropped by the user: Quran stories.
+
+Only the catalog is kept (raw/clips/library.json + rejected.json); clip files are downloaded when a video needs them
+(`library.ensure_file`) and normalized to 1080p h264. New Pixabay clips: `scripts/pixabay_fetch.py "<query>" tags` adds
+them to the catalog unreviewed; `scripts/review_sheet.py DIR` shows thumbnails; `library.review()` approves/rejects.
+Pixabay key: ~/.config/quran/pixabay_key (outside the repo).
+
+## Daily schedule (agreed)
+- 07:00 khatma: one juz a day (khatma style)
+- afternoon: one short
+- 21:00 sleep video (~1h, rotating surahs)
+- twice a week: tahfiz
+- Friday: Al-Kahf in the TV (majd arch) style

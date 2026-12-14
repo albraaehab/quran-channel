@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "raw/clips/library.json"
 MAX_VIDEOS = 3
-FREE = ("CC0", "Public domain", "CC BY")
+FREE = ("CC0", "Public domain", "CC BY", "Pixabay Content License")
 
 
 def load():
@@ -58,7 +58,7 @@ def pick(lib, tags, need, taken, ep_id, pingpong_ok=True):
     A stretch shorter than `need` is fine when ping-pong looping is allowed (the stretch is then reused back and forth)."""
     best = None
     for name, c in lib.items():
-        if name in taken or not set(tags) <= set(c["tags"]) or len(videos_of(c, ep_id)) >= MAX_VIDEOS:
+        if name in taken or not c.get("reviewed", True) or not set(tags) <= set(c["tags"]) or len(videos_of(c, ep_id)) >= MAX_VIDEOS:
             continue
         for s, e in free_stretches(c, ep_id):
             span = e - s
@@ -100,3 +100,63 @@ if __name__ == "__main__":
         used = sum(u["end"] - u["start"] for u in c.get("used", []))
         print(f"{n:12s} {c['duration']:6.1f}ث  مستخدم {used:5.1f}ث في {len(videos_of(c))} فيديو  "
               f"{c['license']:14s} {','.join(c['tags'])}")
+
+
+# ---------------------------------------------------------------- files on demand
+# Only the catalog (this json) is kept; a clip file is downloaded when a video needs it, and can be deleted after.
+def _pixabay_key():
+    return (Path.home() / ".config/quran/pixabay_key").read_text().strip()
+
+
+def ensure_file(lib, name):
+    """Make sure the clip's file is on disk (download it if not). Returns its path."""
+    import hashlib, time
+    c = lib[name]
+    dest = ROOT / c["file"]
+    if dest.exists():
+        return dest
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(".dl")
+    if c["source"] == "Pixabay":
+        q = f"https://pixabay.com/api/videos/?key={_pixabay_key()}&id={c['pixabay_id']}"
+        h = json.loads(subprocess.check_output(["curl", "-sS", "--max-time", "40", q]))["hits"][0]
+        v = next(h["videos"][k] for k in ("large", "medium") if h["videos"].get(k, {}).get("url")
+                 and 1920 <= h["videos"][k]["width"] <= 2560)
+        subprocess.run(["curl", "-sS", "--max-time", "300", "-o", str(tmp), v["url"]], check=True)
+    else:   # Wikimedia Commons: the 1080p (or 720p) transcode, polite retries on rate limits
+        t = c["title"].removeprefix("File:").replace(" ", "_")
+        m = hashlib.md5(t.encode()).hexdigest()
+        for res in ("1080p", "720p"):
+            url = f"https://upload.wikimedia.org/wikipedia/commons/transcoded/{m[0]}/{m[:2]}/{t}/{t}.{res}.vp9.webm"
+            for i in range(5):
+                code = subprocess.run(["curl", "-sS", "-A", "QuranVideoPipeline/0.1", "--max-time", "300", "-o", str(tmp),
+                                       "-w", "%{http_code}", url], capture_output=True, text=True).stdout
+                if code == "200" or code == "404":
+                    break
+                time.sleep(30 * (i + 1))
+            if code == "200":
+                break
+        else:
+            raise SystemExit(f"❌ ما قدرتش أنزّل المشهد {name} من ويكيميديا")
+    # normalize: 1080p h264, keyframe every second, no audio — seeking anywhere starts on a clean frame
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-an", "-vf", "scale=1920:-2,fps=30", "-c:v", "libx264",
+                    "-crf", "18", "-preset", "medium", "-g", "30", "-pix_fmt", "yuv420p", "-f", "mp4", str(dest)], check=True)
+    tmp.unlink()
+    print(f"   ⬇ نزّلت المشهد {name}")
+    return dest
+
+
+def review(lib, approve=(), reject=None):
+    """Record review decisions: approved clips become usable; rejected ones are dropped and never fetched again."""
+    rj = ROOT / "raw/clips/rejected.json"
+    rejected = json.loads(rj.read_text(encoding="utf-8")) if rj.exists() else {}
+    for n in approve:
+        lib[n]["reviewed"] = True
+    for n, why in (reject or {}).items():
+        c = lib.pop(n)
+        rejected[str(c.get("pixabay_id", n))] = why
+        f = ROOT / c["file"]
+        if f.exists():
+            f.unlink()
+    rj.write_text(json.dumps(rejected, ensure_ascii=False, indent=1), encoding="utf-8")
+    save(lib)
