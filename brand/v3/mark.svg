@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" style="width:100%;height:100%;display:block">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a8"/>
+<stop offset=".55" stop-color="#e0ad4f"/><stop offset="1" stop-color="#b07a24"/></linearGradient>
+<mask id="cres"><circle cx="256" cy="256" r="220" fill="#fff"/><circle cx="334" cy="196" r="196" fill="#000"/></mask>
+<clipPath id="disc"><circle cx="256" cy="256" r="220"/></clipPath>
+<mask id="gap"><rect width="512" height="512" fill="#fff"/>
+ <path d="M70,410 L150,330 Q160,322 170,330 L196,352 L252,262 Q262,248 272,262 L300,300 L318,284 Q326,276 334,284 L376,330 L396,318 Q404,312 412,320 L470,410 Z" fill="none" stroke="#000" stroke-width="22" stroke-linejoin="round"/></mask></defs>
+<g fill="url(#g)">
+ <g mask="url(#gap)"><rect width="512" height="512" mask="url(#cres)"/></g>
+ <g clip-path="url(#disc)"><path d="M70,410 L150,330 Q160,322 170,330 L196,352 L252,262 Q262,248 272,262 L300,300 L318,284 Q326,276 334,284 L376,330 L396,318 Q404,312 412,320 L470,410 Z"/></g>
+ <polygon points="332.00,116.00 341.96,125.96 356.04,125.96 356.04,140.04 366.00,150.00 356.04,159.96 356.04,174.04 341.96,174.04 332.00,184.00 322.04,174.04 307.96,174.04 307.96,159.96 298.00,150.00 307.96,140.04 307.96,125.96 322.04,125.96"/>
+</g></svg>
