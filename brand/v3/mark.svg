@@ -1,12 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" style="width:100%;height:100%;display:block">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a8"/>
-<stop offset=".55" stop-color="#e0ad4f"/><stop offset="1" stop-color="#b07a24"/></linearGradient>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/>
+<stop offset=".28" stop-color="#f0c66a"/><stop offset=".5" stop-color="#c8913a"/><stop offset=".72" stop-color="#f3d488"/>
+<stop offset="1" stop-color="#9c6a1f"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c37a"/><stop offset="1" stop-color="#8d6020"/></linearGradient>
+<linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ac55" stop-opacity=".85"/>
+<stop offset="1" stop-color="#d9ac55" stop-opacity=".15"/></linearGradient>
 <mask id="cres"><circle cx="256" cy="256" r="220" fill="#fff"/><circle cx="334" cy="196" r="196" fill="#000"/></mask>
 <clipPath id="disc"><circle cx="256" cy="256" r="220"/></clipPath>
 <mask id="gap"><rect width="512" height="512" fill="#fff"/>
- <path d="M70,410 L150,330 Q160,322 170,330 L196,352 L252,262 Q262,248 272,262 L300,300 L318,284 Q326,276 334,284 L376,330 L396,318 Q404,312 412,320 L470,410 Z" fill="none" stroke="#000" stroke-width="22" stroke-linejoin="round"/></mask></defs>
-<g fill="url(#g)">
- <g mask="url(#gap)"><rect width="512" height="512" mask="url(#cres)"/></g>
- <g clip-path="url(#disc)"><path d="M70,410 L150,330 Q160,322 170,330 L196,352 L252,262 Q262,248 272,262 L300,300 L318,284 Q326,276 334,284 L376,330 L396,318 Q404,312 412,320 L470,410 Z"/></g>
- <polygon points="332.00,116.00 341.96,125.96 356.04,125.96 356.04,140.04 366.00,150.00 356.04,159.96 356.04,174.04 341.96,174.04 332.00,184.00 322.04,174.04 307.96,174.04 307.96,159.96 298.00,150.00 307.96,140.04 307.96,125.96 322.04,125.96"/>
-</g></svg>
+ <path d="M70,410 L150,330 Q160,322 170,330 L196,352 L252,262 Q262,248 272,262 L300,300 L318,284 Q326,276 334,284 L376,330 L396,318 Q404,312 412,320 L470,410 Z" fill="none" stroke="#000" stroke-width="22" stroke-linejoin="round"/>
+ <rect x="0" y="404" width="512" height="120" fill="#000"/></mask>
+<clipPath id="water"><rect x="0" y="420" width="512" height="100"/></clipPath>
+<mask id="ripple"><rect width="512" height="512" fill="#fff"/>
+ <rect x="0" y="432" width="512" height="5" fill="#000"/><rect x="0" y="452" width="512" height="6" fill="#000"/><rect x="0" y="470" width="512" height="7" fill="#000"/><rect x="0" y="486" width="512" height="8" fill="#000"/></mask>
+<filter id="st" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#ffe7a0" flood-opacity="0.8"/></filter>
+</defs>
+<g mask="url(#gap)"><rect width="512" height="512" fill="url(#g)" mask="url(#cres)"/><circle cx="256" cy="256" r="206" fill="none" stroke="#7a5216" stroke-width="3" opacity=".55" mask="url(#cres)"/></g>
+<g clip-path="url(#disc)">
+ <path d="M60,410 L120,360 L160,378 L214,318 L250,346 L300,300 L350,336 L392,300 L446,356 L480,410 Z" fill="url(#g2)" opacity="0.55"/>
+ <path d="M70,410 L150,330 Q160,322 170,330 L196,352 L252,262 Q262,248 272,262 L300,300 L318,284 Q326,276 334,284 L376,330 L396,318 Q404,312 412,320 L470,410 Z" fill="url(#g)"/><path d="M252,262 Q262,248 272,262 L284,280 L272,276 L263,290 L254,278 L242,284 Z M318,284 Q326,276 334,284 L344,296 L334,294 L326,302 L318,294 L310,298 Z" fill="#fff8e0" opacity=".9"/>
+ <g mask="url(#ripple)"><g transform="translate(0,420) scale(1,-0.52) translate(0,-410)"><path d="M70,410 L150,330 Q160,322 170,330 L196,352 L252,262 Q262,248 272,262 L300,300 L318,284 Q326,276 334,284 L376,330 L396,318 Q404,312 412,320 L470,410 Z" fill="url(#gw)" opacity="1"/></g></g>
+</g>
+<g clip-path="url(#water)"><circle cx="256" cy="256" r="217" fill="none" stroke="url(#g)" stroke-width="6"/></g>
+<g filter="url(#st)"><polygon points="332.00,116.00 341.96,125.96 356.04,125.96 356.04,140.04 366.00,150.00 356.04,159.96 356.04,174.04 341.96,174.04 332.00,184.00 322.04,174.04 307.96,174.04 307.96,159.96 298.00,150.00 307.96,140.04 307.96,125.96 322.04,125.96" fill="url(#g)"/>
+ <circle cx="332" cy="150" r="9" fill="#fff6d8"/></g>
+</svg>

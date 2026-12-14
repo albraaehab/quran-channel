@@ -21,21 +21,47 @@ def star(cx, cy, R):
 
 RIDGE = ("M70,410 L150,330 Q160,322 170,330 L196,352 L252,262 Q262,248 272,262 L300,300 L318,284 Q326,276 334,284 "
          "L376,330 L396,318 Q404,312 412,320 L470,410 Z")
+BACK = "M60,410 L120,360 L160,378 L214,318 L250,346 L300,300 L350,336 L392,300 L446,356 L480,410 Z"
+SNOW = ("M252,262 Q262,248 272,262 L284,280 L272,276 L263,290 L254,278 L242,284 Z "
+        "M318,284 Q326,276 334,284 L344,296 L334,294 L326,302 L318,294 L310,298 Z")
+METAL = """<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/>
+<stop offset=".28" stop-color="#f0c66a"/><stop offset=".5" stop-color="#c8913a"/><stop offset=".72" stop-color="#f3d488"/>
+<stop offset="1" stop-color="#9c6a1f"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c37a"/><stop offset="1" stop-color="#8d6020"/></linearGradient>
+<linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ac55" stop-opacity=".85"/>
+<stop offset="1" stop-color="#d9ac55" stop-opacity=".15"/></linearGradient>"""
 
 
 def mark(fill="url(#g)", size=512, defs=True):
-    # crescent = big disc minus a shifted disc; mountains sit in the hollow, clipped by the big disc
+    """The crescent holds the mountains and their reflection in still water: reflection is what «يتفكرون» asks.
+    defs=False gives the flat one-colour version (watermark, print)."""
+    flat = not defs
+    f2 = fill if flat else "url(#g2)"
+    fw = fill if flat else "url(#gw)"
+    snow = "" if flat else f'<path d="{SNOW}" fill="#fff8e0" opacity=".9"/>'
+    engrave = "" if flat else ('<circle cx="256" cy="256" r="206" fill="none" stroke="#7a5216" stroke-width="3" opacity=".55" mask="url(#cres)"/>')
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 512 512" style="width:100%;height:100%;display:block">
-<defs>{GOLD if defs else ""}
+<defs>{METAL if defs else ""}
 <mask id="cres"><circle cx="256" cy="256" r="220" fill="#fff"/><circle cx="334" cy="196" r="196" fill="#000"/></mask>
 <clipPath id="disc"><circle cx="256" cy="256" r="220"/></clipPath>
 <mask id="gap"><rect width="512" height="512" fill="#fff"/>
- <path d="{RIDGE}" fill="none" stroke="#000" stroke-width="22" stroke-linejoin="round"/></mask></defs>
-<g fill="{fill}">
- <g mask="url(#gap)"><rect width="512" height="512" mask="url(#cres)"/></g>
- <g clip-path="url(#disc)"><path d="{RIDGE}"/></g>
- <polygon points="{star(332, 150, 34)}"/>
-</g></svg>"""
+ <path d="{RIDGE}" fill="none" stroke="#000" stroke-width="22" stroke-linejoin="round"/>
+ <rect x="0" y="404" width="512" height="120" fill="#000"/></mask>
+<clipPath id="water"><rect x="0" y="420" width="512" height="100"/></clipPath>
+<mask id="ripple"><rect width="512" height="512" fill="#fff"/>
+ {"".join(f'<rect x="0" y="{y}" width="512" height="{h}" fill="#000"/>' for y, h in ((432, 5), (452, 6), (470, 7), (486, 8)))}</mask>
+<filter id="st" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="{0 if flat else 6}" flood-color="#ffe7a0" flood-opacity="{0 if flat else .8}"/></filter>
+</defs>
+<g mask="url(#gap)"><rect width="512" height="512" fill="{fill}" mask="url(#cres)"/>{engrave}</g>
+<g clip-path="url(#disc)">
+ <path d="{BACK}" fill="{f2}" opacity="{1 if flat else .55}"/>
+ <path d="{RIDGE}" fill="{fill}"/>{snow}
+ <g mask="url(#ripple)"><g transform="translate(0,420) scale(1,-0.52) translate(0,-410)"><path d="{RIDGE}" fill="{fw}" opacity="{.7 if flat else 1}"/></g></g>
+</g>
+<g clip-path="url(#water)"><circle cx="256" cy="256" r="217" fill="none" stroke="{fill}" stroke-width="6"/></g>
+<g filter="url(#st)"><polygon points="{star(332, 150, 34)}" fill="{fill}"/>
+ <circle cx="332" cy="150" r="{0 if flat else 9}" fill="#fff6d8"/></g>
+</svg>"""
 
 
 CSS = (f"@font-face {{ font-family: R; src: url('file://{F}/display/ArefRuqaa-Bold.woff2'); }}"
@@ -63,8 +89,8 @@ def profile():
  <radialGradient id="bg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#173a57"/><stop offset="1" stop-color="#060f1c"/></radialGradient></defs>
  <rect width="800" height="800" fill="url(#bg)"/></svg>
  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
- <div style="width:340px;height:340px;margin-top:-30px">{mark()}</div>
- <div style="font-family:R;font-size:112px;color:#fff;line-height:1.15;margin-top:22px">أفلا يتفكرون</div></div>""")
+ <div style="width:420px;height:420px;margin-top:-40px">{mark()}</div>
+ <div style="font-family:R;font-size:104px;color:#fff;line-height:1.1;margin-top:6px">أفلا يتفكرون</div></div>""")
 
 
 def watermark():
