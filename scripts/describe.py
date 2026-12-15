@@ -96,7 +96,8 @@ def main():
             whole = {"surah": p0["surah"], "surah_name": p0["surah_name"], "ayah_from": spec["parts"][0].get("ayah_from", 1),
                      "ayah_to": spec["parts"][-1].get("ayah_to")}
             parts_txt = rng(whole)
-            chapters = [f"{c.split(' ', 1)[0]} الآيات {p.get('ayah_from', 1)}–{p.get('ayah_to')}".translate(AR)
+            # timestamps stay in Western digits: YouTube only reads those as chapters
+            chapters = [c.split(" ", 1)[0] + " " + f"الآيات {p.get('ayah_from', 1)}–{p.get('ayah_to')}".translate(AR)
                         for c, p in zip(chapters, spec["parts"])]
         else:
             parts_txt = "، ".join(c.split(" ", 1)[1] for c in chapters)
