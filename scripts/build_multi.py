@@ -49,8 +49,6 @@ def main():
                                               str(f)])) for f in files)
     if abs(dur - want) > 1.0:
         sys.exit(f"❌ طول الفيديو بعد الدمج ({dur:.1f}ث) مختلف عن مجموع الأجزاء ({want:.1f}ث)")
-    if final:
-        subprocess.run([sys.executable, str(ROOT / "scripts/watermark.py"), str(out)], check=True)
     print(f"✅ الفيديو الطويل: {out} ({dur / 60:.1f} دقيقة، {len(files)} أجزاء، كل جزء اتفحص لوحده)")
 
 

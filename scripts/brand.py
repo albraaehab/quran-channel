@@ -46,7 +46,7 @@ def render(fn, out):
     page = ROOT / "brand/_page.html"
     page.write_text(f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body dir='rtl'>{body}</body></html>", encoding="utf-8")
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium")
+        b = p.chromium.launch(**({"executable_path": "/opt/pw-browsers/chromium"} if __import__("os").path.exists("/opt/pw-browsers/chromium") else {}))
         pg = b.new_page(viewport={"width": w, "height": h})
         pg.goto(page.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
         pg.screenshot(path=str(out))

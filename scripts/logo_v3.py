@@ -103,7 +103,7 @@ def render(items):
     from playwright.sync_api import sync_playwright
     OUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium")
+        b = p.chromium.launch(**({"executable_path": "/opt/pw-browsers/chromium"} if __import__("os").path.exists("/opt/pw-browsers/chromium") else {}))
         for name, (w, h, body) in items.items():
             pg = b.new_page(viewport={"width": w, "height": h})
             f = OUT / "_p.html"

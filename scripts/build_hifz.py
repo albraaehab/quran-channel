@@ -77,7 +77,7 @@ def render(ep, ref, outdir):
     outdir.mkdir(parents=True, exist_ok=True)
     css = CSS.replace("{fonts}", str(ROOT / "fonts"))
     with sync_playwright() as p:
-        br = p.chromium.launch(executable_path="/opt/pw-browsers/chromium")
+        br = p.chromium.launch(**({"executable_path": "/opt/pw-browsers/chromium"} if __import__("os").path.exists("/opt/pw-browsers/chromium") else {}))
         pg = br.new_page(viewport={"width": W, "height": H})
         for name, body in pages_for(ep, ref).items():
             f = outdir / "_page.html"

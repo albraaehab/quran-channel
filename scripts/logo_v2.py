@@ -86,7 +86,7 @@ def render(svgs, outdir):
     css = (f"@font-face {{ font-family: K; src: url('file://{F}/display/ReemKufi-Bold.woff2'); }}"
            f"@font-face {{ font-family: R; src: url('file://{F}/display/ArefRuqaa-Bold.woff2'); }} html,body{{margin:0}}")
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium")
+        b = p.chromium.launch(**({"executable_path": "/opt/pw-browsers/chromium"} if __import__("os").path.exists("/opt/pw-browsers/chromium") else {}))
         pg = b.new_page(viewport={"width": 800, "height": 800})
         for name, svg in svgs.items():
             f = outdir / "_p.html"

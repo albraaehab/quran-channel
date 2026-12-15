@@ -482,9 +482,22 @@ def compose(ep, ref, ov, out, wav, ts):
     args += ["-i", str(wav)]
     ms = int(intro * 1000)
     filt.append(f"[{ai}:a]adelay={ms}|{ms},apad=whole_dur={total:.3f}[aud]")
+    # channel mark with the name under it: small and soft in a corner, drawn in the same pass (no second encode)
+    wm = ROOT / "brand/watermark_video.png"
+    if ep.get("watermark", True) and wm.exists():
+        if H > W:   # short: top-left, clear of YouTube's buttons
+            mw, alpha, x, y = int(W * 0.10), 0.65, int(W * 0.035), int(H * 0.03)
+        else:       # landscape: bottom-left
+            mw, alpha, x = int(H * 0.10), 0.6, int(W * 0.016)
+            y = H - int(mw * 470 / 420) - int(H * 0.03)
+        args += ["-loop", "1", "-t", f"{total:.3f}", "-i", str(wm)]
+        filt.append(f"[{ai + 1}:v]scale={mw}:-1,format=rgba,colorchannelmixer=aa={alpha},"
+                    f"fade=t=in:st=1:d=1:alpha=1,fade=t=out:st={max(1.0, total - 2):.3f}:d=1.5:alpha=1[wm];"
+                    f"[{cur}][wm]overlay={x}:{y}[wmo]")
+        cur = "wmo"
     args += ["-filter_complex", ";".join(filt), "-map", f"[{cur}]", "-map", "[aud]",
-             "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
+             "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", ep.get("preset", "medium"), "-crf", str(ep.get("crf", 20)),
+             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
     subprocess.run(args, check=True)
     return total, audio_dur, ms
 
@@ -549,8 +562,7 @@ def main():
         import library as L
         L.record(L.load(), ep["id"], ep["_uses"])
         print(f"✅ المكتبة: اتسجل استخدام {len(ep['_uses'])} مشهد للفيديو ده، ومش هيتكرروا في فيديو تاني")
-    if "--final" in sys.argv and "__p" not in ep["id"]:   # parts of a long video get the mark once, after joining
-        subprocess.run([sys.executable, str(ROOT / "scripts/watermark.py"), str(out)], check=True)
+
     report = {"id": ep["id"], "video": str(out), "sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
               "scenes": ep["scenes"], "text_source": "Tanzil Uthmani (verified vs Quran.com)",
               "meanings_source": ep.get("meanings_source")}

@@ -1,0 +1,54 @@
+name: render
+# Builds one episode on GitHub's servers: fetch data, render, verify (text, audio, scenes), record scene usage.
+# Start it from the Actions tab (Run workflow) or by API with the spec path.
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Episode spec, e.g. episodes/sleep_01_rifai.json"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: scene-library        # one render at a time: the scene usage log is shared
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q playwright numpy fonttools brotli
+          python -m playwright install --with-deps chromium
+      - name: Keys
+        env:
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+        run: mkdir -p ~/.config/quran && printf '%s' "$PIXABAY_KEY" > ~/.config/quran/pixabay_key
+      - name: Data
+        run: python scripts/prepare.py "${{ inputs.spec }}"
+      - name: Render and verify
+        run: python scripts/render.py "${{ inputs.spec }}"
+      - name: Video
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            build/*/*.mp4
+            !build/*__p*/*.mp4
+            !build/_cache/**
+          retention-days: 5
+          compression-level: 0
+      - name: Save scene usage
+        run: |
+          git config user.name "albraaehab"
+          git config user.email "albraaehab@users.noreply.github.com"
+          git add raw/clips/library.json raw/clips/rejected.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Scene usage: ${{ inputs.spec }}"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done

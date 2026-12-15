@@ -11,7 +11,9 @@
   "bg_saturation": 0.75,
   "overlay_fade": 0.9,
   "meanings_source": "التفسير الميسر",
-  "meanings": {}
+  "meanings": {},
+  "preset": "veryfast",
+  "crf": 22
  },
  "parts": [
   {

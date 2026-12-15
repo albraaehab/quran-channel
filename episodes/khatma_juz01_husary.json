@@ -12,7 +12,9 @@
   "blur": 7,
   "group_chars": 230,
   "meanings_source": "التفسير الميسر",
-  "meanings": {}
+  "meanings": {},
+  "preset": "veryfast",
+  "crf": 22
  },
  "parts": [
   {
