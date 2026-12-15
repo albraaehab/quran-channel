@@ -15,7 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "raw/clips/library.json"
 MAX_VIDEOS = 3
-FREE = ("CC0", "Public domain", "CC BY", "Pixabay Content License")
+# Only licenses that need no credit line: the user wants descriptions without source credits, and CC BY requires one.
+FREE = ("CC0", "Public domain", "Pixabay Content License")
 
 
 def load():
@@ -49,7 +50,7 @@ def videos_of(clip, exclude_ep=None):
 
 def check_license(name, clip):
     lic = clip.get("license", "")
-    if not any(k in lic for k in FREE) or "NC" in lic or "ND" in lic or not clip.get("page"):
+    if not any(lic.startswith(k) for k in FREE) or "NC" in lic or "ND" in lic or not clip.get("page"):
         raise SystemExit(f"❌ المشهد {name} من غير رخصة حرة مسجلة أو من غير مصدر")
 
 
@@ -58,7 +59,7 @@ def pick(lib, tags, need, taken, ep_id, pingpong_ok=True):
     A stretch shorter than `need` is fine when ping-pong looping is allowed (the stretch is then reused back and forth)."""
     best = None
     for name, c in lib.items():
-        if name in taken or not c.get("reviewed", True) or not set(tags) <= set(c["tags"]) or len(videos_of(c, ep_id)) >= MAX_VIDEOS:
+        if name in taken or not any(c["license"].startswith(k) for k in FREE) or not c.get("reviewed", True) or not set(tags) <= set(c["tags"]) or len(videos_of(c, ep_id)) >= MAX_VIDEOS:
             continue
         for s, e in free_stretches(c, ep_id):
             span = e - s

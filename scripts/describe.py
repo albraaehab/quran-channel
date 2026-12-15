@@ -97,35 +97,39 @@ def main():
             used = [s.get("clip", "").split("/")[-1].rsplit(".", 1)[0] for s in json.load(open(rep))["scenes"]]
         parts_txt = rng(spec)
 
-    if style == "sleep" and "parts" in spec and spec.get("kind") == "before_sleep":
-        title = f"ما يُقرأ قبل النوم: آية الكرسي، خواتيم البقرة، السجدة، الملك، يس والمعوذات | {rec}"
+    # title: reciter | surah | kind of video | channel  (the order the user chose)
+    CH = "أفلا يتفكرون"
+    if style == "sleep" and spec.get("kind") == "before_sleep":
+        title = f"{rec} | ما يُقرأ قبل النوم: آية الكرسي، خواتيم البقرة، الملك، يس والمعوذات | {CH}"
         intro = "ما يُستحب قراءته قبل النوم، بتلاوة هادئة ومشاهد ليل ساكنة، بإضاءة خافتة تناسب الغرفة المظلمة."
     elif style == "sleep":
-        title = f"{parts_txt} | تلاوة هادئة قبل النوم | {rec}"
+        title = f"{rec} | {parts_txt} | تلاوة هادئة قبل النوم | {CH}"
         intro = "تلاوة هادئة قبل النوم بمشاهد ليل ساكنة وإضاءة خافتة تناسب الغرفة المظلمة."
     elif style == "khatma":
-        juz = base.get("series_label", "الختمة المرتلة")
-        title = f"{juz} | {parts_txt} | {rec}"
-        intro = "الختمة المرتلة: جزء كل يوم، الآيات على الشاشة كصفحات المصحف مع رقم الجزء والصفحة، لتقرأ مع القارئ."
+        title = f"{rec} | {base.get('series_label', 'الختمة المرتلة')} | {CH}"
+        intro = f"الختمة المرتلة: جزء كل يوم. في هذا الجزء: {parts_txt}. الآيات على الشاشة كصفحات المصحف مع رقم الجزء والصفحة."
+    elif "repeat" in spec:
+        title = f"{rec} | حفظ {parts_txt} | كل آية {str(spec['repeat']).translate(AR)} مرات | {CH}"
+        intro = "حفظ بالتكرار: كل آية تُتلى عدة مرات بصوت القارئ، ثم مراجعة الآيات معًا."
     elif vertical:
-        title = f"{parts_txt} | {rec} #shorts"
+        title = f"{rec} | {parts_txt} | {CH} #shorts"
         intro = "مقطع قصير مع مشاهد حقيقية من خلق الله تتغير مع معاني الآيات."
+    elif base.get("kahf"):
+        title = f"{rec} | {parts_txt} | يوم الجمعة | {CH}"
+        intro = "سورة الكهف يوم الجمعة."
     else:
-        title = f"{parts_txt} | {rec} | تلاوة مع مشاهد من خلق الله"
+        title = f"{rec} | {parts_txt} | تلاوة وتأمّل | {CH}"
         intro = "تلاوة مع مشاهد حقيقية من الطبيعة تتغير مع معاني الآيات، ومعاني الكلمات الصعبة على الشاشة."
     title = title[:100]
 
     desc = [title.replace(" #shorts", ""), "", intro, ""]
     if chapters:
         desc += ["الفهرس:"] + chapters + [""]
-    desc += [f"﴿{ayah(13, 3)}﴾ [الرعد: ٣]", "",   # quoted from the reference text, never typed
-             f"التلاوة: {rec}",
+    desc += [f"التلاوة: {rec}",
              "النص: مصحف المدينة برواية حفص، ويُطابَق آليًا حرفًا بحرف مع مصدرين موثوقين قبل النشر.",
              "معاني الكلمات: التفسير الميسر." if base.get("meanings") or not style else None,
              "المشاهد: تصوير حقيقي للطبيعة، بلا أي مشاهد مولّدة.", "", SCHEDULE]
-    cr = credits(dict.fromkeys(used))
-    if cr:
-        desc += ["", "مصادر بعض المشاهد (رخصة CC BY):"] + cr
+    # no credit lines: only scenes whose license needs none are used (library.FREE)
     names = [p["surah_name"] for p in spec.get("parts", [spec])]
     first = "قبل_النوم" if style == "sleep" else "الختمة_المرتلة" if style == "khatma" else f"سورة_{names[0]}"
     tags = ["#القرآن_الكريم", "#" + first.replace(" ", "_"), tag(rec.split()[-1])]
