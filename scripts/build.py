@@ -361,9 +361,11 @@ def pingpong(clip, start, need):
     reps = int(need // (2 * one)) + 1
     f = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},split[a][b];"
          f"[b]reverse[r];[a][r]concat=n=2:v=1:a=0,loop=loop={reps - 1}:size=32767[v]")
+    tmp = out.with_suffix(".part.mp4")   # written aside and renamed: a restart mid-way never leaves a broken cache file
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-i", str(clip), "-an", "-filter_complex", f,
-                    "-map", "[v]", "-t", f"{need + 1:.2f}", "-c:v", "libx264", "-crf", "16", "-preset", "fast", str(out)],
+                    "-map", "[v]", "-t", f"{need + 1:.2f}", "-c:v", "libx264", "-crf", "16", "-preset", "fast", str(tmp)],
                    check=True)
+    tmp.replace(out)
     return out
 
 
