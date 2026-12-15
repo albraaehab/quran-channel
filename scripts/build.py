@@ -351,20 +351,18 @@ def prepare_audio(ep, ref, build):
     return wav, ts
 
 
-def pingpong(clip, start, need):
-    """Forward+reverse loop of a clip (from `start`), repeated until it covers `need` seconds. Cached."""
-    out = ROOT / "build/_cache" / f"{clip.stem}_pp_{start}_{int(need) + 1}_{W}x{H}.mp4"
+def pingpong(clip, start, need=None):
+    """One forward+reverse cycle of a clip (from `start`), cached. The caller loops it seamlessly with -stream_loop,
+    so a one-hour scene costs one short encode instead of an hour-long one."""
+    out = ROOT / "build/_cache" / f"{clip.stem}_cycle_{start}_{W}x{H}.mp4"
     if out.exists():
         return out
     out.parent.mkdir(parents=True, exist_ok=True)
-    one = probe_duration(clip) - start
-    reps = int(need // (2 * one)) + 1
     f = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},split[a][b];"
-         f"[b]reverse[r];[a][r]concat=n=2:v=1:a=0,loop=loop={reps - 1}:size=32767[v]")
+         f"[b]reverse[r];[a][r]concat=n=2:v=1:a=0[v]")
     tmp = out.with_suffix(".part.mp4")   # written aside and renamed: a restart mid-way never leaves a broken cache file
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-i", str(clip), "-an", "-filter_complex", f,
-                    "-map", "[v]", "-t", f"{need + 1:.2f}", "-c:v", "libx264", "-crf", "16", "-preset", "fast", str(tmp)],
-                   check=True)
+                    "-map", "[v]", "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-g", str(FPS), str(tmp)], check=True)
     tmp.replace(out)
     return out
 
@@ -408,10 +406,8 @@ def compose(ep, ref, ov, out, wav, ts):
         clip = ROOT / s["clip"]
         if s["clip_start"] + seg > probe_duration(clip) + 0.01:
             # short clip: play forward then backward (ping-pong) so the motion stays continuous, never a hard jump
-            clip = pingpong(clip, s["clip_start"], seg)
-            if probe_duration(clip) + 0.01 < seg:
-                die(f"المشهد {s['clip']} أقصر من المطلوب حتى بعد التكرار ({seg:.1f}ث)")
-            args += ["-t", f"{seg:.3f}", "-i", str(clip)]
+            clip = pingpong(clip, s["clip_start"])
+            args += ["-stream_loop", "-1", "-t", f"{seg:.3f}", "-i", str(clip)]
         else:
             args += ["-ss", str(s["clip_start"]), "-t", f"{seg:.3f}", "-i", str(clip)]
         if ep.get("style") == "majd":   # scene plays inside the frame's window

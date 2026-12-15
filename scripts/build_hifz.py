@@ -190,7 +190,7 @@ def main():
     L.ensure_file(lib, name)
     L.check_scene(lib, name, ep.get("clip_start", 0), total, ep["id"])
     bgclip = B.pingpong(ROOT / ep["clip"], ep.get("clip_start", 0), total)
-    vargs = ["ffmpeg", "-v", "error", "-y", "-t", f"{total:.3f}", "-i", str(bgclip)]
+    vargs = ["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-t", f"{total:.3f}", "-i", str(bgclip)]
     vf = [f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
           f"gblur=sigma={ep.get('blur', 18)},eq=brightness={ep.get('bg_brightness', -0.22)}:saturation={ep.get('bg_saturation', 0.8)},"
           f"vignette=PI/6,format=yuv420p,fade=t=in:st=0:d=1,fade=t=out:st={total - 1.5:.3f}:d=1.5[bg]"]
