@@ -19,72 +19,15 @@
   {
    "surah": 12,
    "surah_name": "يوسف",
-   "ayah_from": 1,
-   "ayah_to": 30,
-   "intro_seconds": 4.0,
    "scenes": [
     {
      "from_ayah": 1,
-     "to_ayah": 30,
-     "tags": [
-      "night",
-      "stars"
-     ],
-     "why": "تلاوة قبل النوم: مشهد ليل هادئ"
-    }
-   ]
-  },
-  {
-   "surah": 12,
-   "surah_name": "يوسف",
-   "ayah_from": 31,
-   "ayah_to": 57,
-   "intro_seconds": 0.5,
-   "scenes": [
-    {
-     "from_ayah": 31,
-     "to_ayah": 57,
-     "tags": [
-      "night",
-      "moon"
-     ],
-     "why": "تلاوة قبل النوم: مشهد ليل هادئ"
-    }
-   ]
-  },
-  {
-   "surah": 12,
-   "surah_name": "يوسف",
-   "ayah_from": 58,
-   "ayah_to": 87,
-   "intro_seconds": 0.5,
-   "scenes": [
-    {
-     "from_ayah": 58,
-     "to_ayah": 87,
-     "tags": [
-      "night",
-      "calm"
-     ],
-     "why": "تلاوة قبل النوم: مشهد ليل هادئ"
-    }
-   ]
-  },
-  {
-   "surah": 12,
-   "surah_name": "يوسف",
-   "ayah_from": 88,
-   "ayah_to": 111,
-   "intro_seconds": 0.5,
-   "scenes": [
-    {
-     "from_ayah": 88,
      "to_ayah": 111,
      "tags": [
       "night",
       "stars"
      ],
-     "why": "تلاوة قبل النوم: مشهد ليل هادئ"
+     "why": "تلاوة قبل النوم: مشهد ليل هادئ واحد طول الفيديو"
     }
    ]
   }
