@@ -1,4 +1,5 @@
 name: render
+run-name: render ${{ inputs.spec }}
 # Builds one episode on GitHub's servers: fetch data, render, verify (text, audio, scenes), record scene usage.
 # Start it from the Actions tab (Run workflow) or by API with the spec path.
 on:
