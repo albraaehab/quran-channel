@@ -1,0 +1,141 @@
+"""Title + description (+ chapters, hashtags, scene credits) for a built episode, ready to paste or upload.
+
+Usage: python3 scripts/describe.py episodes/x.json  -> build/<id>/title.txt, description.txt (also printed)
+Rules: Quran text quoted in descriptions is copied from the reference text (never typed); scenes under CC BY are
+credited (title, author, license, link) as their license requires; chapters are added for multi-part videos."""
+import json, re, subprocess, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import library as L
+
+ROOT = Path(__file__).resolve().parent.parent
+AR = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+SCHEDULE = "كل يوم على القناة: ٧ص الختمة المرتلة · ١ظ تلاوة وتأمّل · ٩م تلاوة قبل النوم"
+
+
+def ayah(s, a):
+    for line in open(ROOT / "raw/tanzil_uthmani.txt", encoding="utf-8"):
+        if line.startswith(f"{s}|{a}|"):
+            return line.rstrip("\n").split("|", 2)[2]
+
+
+def total_ayat(s):
+    return len(json.load(open(ROOT / f"raw/text_{s}.json", encoding="utf-8"))["verses"])
+
+
+def dur(p):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]))
+
+
+def part_len(ep):
+    """Length of a part that is not on disk: intro + recitation between the same cut points build.py uses + outro."""
+    import build as B
+    from fetch_surah import NAMES
+    rec = ep["reciter_id"]
+    ep.setdefault("audio", f"raw/{NAMES.get(rec, rec)}_{ep['surah']}.mp3")
+    ep.setdefault("timings", f"raw/rec_{rec}_{ep['surah']}.json")
+    raw = B.load_timings(ep)
+    a0, a1 = ep.get("ayah_from", 1), ep.get("ayah_to") or total_ayat(ep["surah"])
+    c0 = 0.0 if a0 == 1 else B.find_pause(ep, raw, a0 - 1)
+    c1 = B.probe_duration(ROOT / ep["audio"]) if a1 + 1 not in raw else B.find_pause(ep, raw, a1)
+    return ep["intro_seconds"] + (c1 - c0) + ep["outro_seconds"]
+
+
+def ts(sec):
+    sec = int(sec)
+    return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}" if sec >= 3600 else f"{sec // 60:02d}:{sec % 60:02d}"
+
+
+def rng(part):
+    s, a0, a1 = part["surah"], part.get("ayah_from", 1), part.get("ayah_to")
+    a1 = a1 or total_ayat(s)
+    if a0 == 1 and a1 == total_ayat(s):
+        return f"سورة {part['surah_name']} كاملة"
+    return f"سورة {part['surah_name']} {a0}–{a1}".translate(AR) if a0 != a1 else f"سورة {part['surah_name']} آية {a0}".translate(AR)
+
+
+def credits(ids):
+    lib = L.load()
+    out = []
+    for n in ids:
+        c = lib.get(n)
+        if c and "CC BY" in c["license"]:
+            artist = re.sub("<[^>]+>", "", c.get("artist", "")).strip() or "—"
+            out.append(f"• {c['title'].removeprefix('File:')} — {artist} — {c['license']} — {c['page']}")
+    return out
+
+
+def tag(s):
+    return "#" + s.replace(" ", "_")
+
+
+def main():
+    spec = json.load(open(sys.argv[1], encoding="utf-8"))
+    base = spec.get("base", spec)
+    rec = base["reciter_name"]
+    out_dir = ROOT / "build" / spec["id"]
+    style, vertical = base.get("style"), base.get("format") == "vertical"
+    used = []
+    chapters = []
+    if "parts" in spec:
+        t = 0.0
+        for i, p in enumerate(spec["parts"]):
+            pid = f"{spec['id']}__p{i + 1:02d}"
+            label = {255: "آية الكرسي"}.get(p.get("ayah_from")) if p["surah"] == 2 and p.get("ayah_from") == p.get("ayah_to") else None
+            if p["surah"] == 2 and p.get("ayah_from") == 285:
+                label = "خواتيم سورة البقرة"
+            chapters.append(f"{ts(t)} {label or rng(p)}")
+            f = ROOT / "build" / pid / f"{pid}.mp4"
+            t += dur(f) if f.exists() else part_len(base | p)
+            rep = ROOT / "build" / pid / "report.json"
+            if rep.exists():
+                used += [s.get("clip", "").split("/")[-1].rsplit(".", 1)[0] for s in json.load(open(rep))["scenes"]]
+        parts_txt = "، ".join(c.split(" ", 1)[1] for c in chapters)
+    else:
+        rep = out_dir / "report.json"
+        if rep.exists():
+            used = [s.get("clip", "").split("/")[-1].rsplit(".", 1)[0] for s in json.load(open(rep))["scenes"]]
+        parts_txt = rng(spec)
+
+    if style == "sleep" and "parts" in spec and spec.get("kind") == "before_sleep":
+        title = f"ما يُقرأ قبل النوم: آية الكرسي، خواتيم البقرة، السجدة، الملك، يس والمعوذات | {rec}"
+        intro = "ما يُستحب قراءته قبل النوم، بتلاوة هادئة ومشاهد ليل ساكنة، بإضاءة خافتة تناسب الغرفة المظلمة."
+    elif style == "sleep":
+        title = f"{parts_txt} | تلاوة هادئة قبل النوم | {rec}"
+        intro = "تلاوة هادئة قبل النوم بمشاهد ليل ساكنة وإضاءة خافتة تناسب الغرفة المظلمة."
+    elif style == "khatma":
+        juz = base.get("series_label", "الختمة المرتلة")
+        title = f"{juz} | {parts_txt} | {rec}"
+        intro = "الختمة المرتلة: جزء كل يوم، الآيات على الشاشة كصفحات المصحف مع رقم الجزء والصفحة، لتقرأ مع القارئ."
+    elif vertical:
+        title = f"{parts_txt} | {rec} #shorts"
+        intro = "مقطع قصير مع مشاهد حقيقية من خلق الله تتغير مع معاني الآيات."
+    else:
+        title = f"{parts_txt} | {rec} | تلاوة مع مشاهد من خلق الله"
+        intro = "تلاوة مع مشاهد حقيقية من الطبيعة تتغير مع معاني الآيات، ومعاني الكلمات الصعبة على الشاشة."
+    title = title[:100]
+
+    desc = [title.replace(" #shorts", ""), "", intro, ""]
+    if chapters:
+        desc += ["الفهرس:"] + chapters + [""]
+    desc += [f"﴿{ayah(13, 3)}﴾ [الرعد: ٣]", "",   # quoted from the reference text, never typed
+             f"التلاوة: {rec}",
+             "النص: مصحف المدينة برواية حفص، ويُطابَق آليًا حرفًا بحرف مع مصدرين موثوقين قبل النشر.",
+             "معاني الكلمات: التفسير الميسر." if base.get("meanings") or not style else None,
+             "المشاهد: تصوير حقيقي للطبيعة، بلا أي مشاهد مولّدة.", "", SCHEDULE]
+    cr = credits(dict.fromkeys(used))
+    if cr:
+        desc += ["", "مصادر بعض المشاهد (رخصة CC BY):"] + cr
+    names = [p["surah_name"] for p in spec.get("parts", [spec])]
+    first = "قبل_النوم" if style == "sleep" else "الختمة_المرتلة" if style == "khatma" else f"سورة_{names[0]}"
+    tags = ["#القرآن_الكريم", "#" + first.replace(" ", "_"), tag(rec.split()[-1])]
+    desc += ["", " ".join(tags)]
+    desc = "\n".join(x for x in desc if x is not None)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "title.txt").write_text(title, encoding="utf-8")
+    (out_dir / "description.txt").write_text(desc, encoding="utf-8")
+    print(title + "\n" + "-" * 40 + "\n" + desc)
+
+
+if __name__ == "__main__":
+    main()

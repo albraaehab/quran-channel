@@ -170,5 +170,6 @@
     }
    ]
   }
- ]
+ ],
+ "kind": "before_sleep"
 }

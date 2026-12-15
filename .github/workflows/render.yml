@@ -34,12 +34,16 @@ jobs:
         run: python scripts/prepare.py "${{ inputs.spec }}"
       - name: Render and verify
         run: python scripts/render.py "${{ inputs.spec }}"
+      - name: Title and description
+        run: python scripts/describe.py "${{ inputs.spec }}"
       - name: Video
         uses: actions/upload-artifact@v4
         with:
           name: video
           path: |
             build/*/*.mp4
+            build/*/title.txt
+            build/*/description.txt
             !build/*__p*/*.mp4
             !build/_cache/**
           retention-days: 5
