@@ -464,15 +464,34 @@ def compose(ep, ref, ov, out, wav, ts):
         args += ["-loop", "1", "-t", f"{total:.3f}", "-i", str(ov / "frame.png")]
         filt.append(f"[{n}:v]format=rgba[fr];[bg][fr]overlay=0:0[bgf]")
         cur, n = "bgf", n + 1
+    # Text layers: the pages are laid end to end on a few transparent tracks (pages that never overlap share a track),
+    # so the picture goes through 1-3 overlays instead of one per ayah. Timing is in whole frames, so hundreds of
+    # pages never drift; each page keeps its own fade in/out.
+    tracks = []   # [(last_end_frame, [(j, start_frame, n_frames, fade_frames)])]
     for j, (name, st, en, fd) in enumerate(spans):
-        idx = n + j
-        d = en - st
-        args += ["-loop", "1", "-t", f"{d:.3f}", "-i", str(ov / f"{name}.png")]
-        fd = min(fd, d / 4)
-        filt.append(f"[{idx}:v]format=rgba,fade=t=in:st=0:d={fd:.2f}:alpha=1,"
-                    f"fade=t=out:st={d - fd:.3f}:d={fd:.2f}:alpha=1,setpts=PTS-STARTPTS+{st:.3f}/TB[o{j}]")
-        filt.append(f"[{cur}][o{j}]overlay=0:0:eof_action=pass[v{j}]")
-        cur = f"v{j}"
+        f0, f1 = round(st * FPS), round(en * FPS)
+        nf = max(1, f1 - f0)
+        fdn = max(0, min(round(fd * FPS), nf // 4))
+        args += ["-framerate", str(FPS), "-loop", "1", "-i", str(ov / f"{name}.png")]
+        for t in tracks:
+            if f0 >= t[0]:
+                t[1].append((j, f0, nf, fdn)); t[0] = f0 + nf
+                break
+        else:
+            tracks.append([f0 + nf, [(j, f0, nf, fdn)]])
+    for k, (_, segs) in enumerate(tracks):
+        labels, pos = [], 0
+        for q, (j, f0, nf, fdn) in enumerate(segs):
+            if f0 > pos:   # transparent gap before this page
+                filt.append(f"color=c=black@0.0:s={W}x{H}:r={FPS},format=rgba,trim=end_frame={f0 - pos},setsar=1[g{k}_{q}]")
+                labels.append(f"[g{k}_{q}]")
+            fades = (f",fade=t=in:s=0:n={fdn}:alpha=1,fade=t=out:s={nf - fdn}:n={fdn}:alpha=1" if fdn else "")
+            filt.append(f"[{n + j}:v]format=rgba,trim=end_frame={nf},setpts=N/{FPS}/TB,setsar=1{fades}[p{k}_{q}]")
+            labels.append(f"[p{k}_{q}]")
+            pos = f0 + nf
+        filt.append(f"{''.join(labels)}concat=n={len(labels)}:v=1:a=0,setpts=N/{FPS}/TB[trk{k}]")
+        filt.append(f"[{cur}][trk{k}]overlay=0:0:eof_action=pass[t{k}]")
+        cur = f"t{k}"
 
     if majd:
         filt.append(f"[{cur}]{fades}[fin]")
