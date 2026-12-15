@@ -44,8 +44,14 @@ def free_stretches(clip, exclude_ep=None):
     return out
 
 
+def video_of(ep_id):
+    """Parts of one long video (<id>__p01, __p02 ...) are the same video."""
+    return ep_id.split("__p")[0]
+
+
 def videos_of(clip, exclude_ep=None):
-    return {u["episode"] for u in clip.get("used", []) if u["episode"] != exclude_ep}
+    ex = video_of(exclude_ep) if exclude_ep else None
+    return {video_of(u["episode"]) for u in clip.get("used", []) if video_of(u["episode"]) != ex}
 
 
 def check_license(name, clip):
@@ -80,7 +86,7 @@ def check_scene(lib, name, start, length, ep_id):
     check_license(name, c)
     end = min(c["duration"], start + length)
     for u in c.get("used", []):
-        if u["episode"] != ep_id and _overlap(start, end, u["start"], u["end"]):
+        if video_of(u["episode"]) != video_of(ep_id) and _overlap(start, end, u["start"], u["end"]):
             raise SystemExit(f"❌ المشهد {name} من {start:.0f} لـ {end:.0f}ث اتستخدم قبل كده في {u['episode']}")
     if len(videos_of(c, ep_id)) >= MAX_VIDEOS:
         raise SystemExit(f"❌ المشهد {name} اتستخدم في {MAX_VIDEOS} فيديوهات خلاص")

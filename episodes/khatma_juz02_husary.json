@@ -1,0 +1,129 @@
+{
+ "id": "khatma_juz02_husary",
+ "base": {
+  "style": "khatma",
+  "series_label": "الختمة المرتلة · الجزء الثاني",
+  "reciter_id": 6,
+  "reciter_name": "محمود خليل الحصري",
+  "intro_seconds": 4.0,
+  "outro_seconds": 3.0,
+  "crossfade": 1.5,
+  "bg_brightness": -0.1,
+  "blur": 7,
+  "group_chars": 230,
+  "preset": "veryfast",
+  "crf": 22,
+  "meanings_source": "التفسير الميسر",
+  "meanings": {}
+ },
+ "parts": [
+  {
+   "surah": 2,
+   "surah_name": "البقرة",
+   "ayah_from": 142,
+   "ayah_to": 252,
+   "scenes": [
+    {
+     "from_ayah": 142,
+     "to_ayah": 152,
+     "tags": [
+      "dawn"
+     ],
+     "why": "تحويل القبلة"
+    },
+    {
+     "from_ayah": 153,
+     "to_ayah": 157,
+     "tags": [
+      "mountain"
+     ],
+     "why": "الصبر والابتلاء"
+    },
+    {
+     "from_ayah": 158,
+     "to_ayah": 163,
+     "tags": [
+      "desert"
+     ],
+     "why": "الصفا والمروة"
+    },
+    {
+     "from_ayah": 164,
+     "to_ayah": 164,
+     "tags": [
+      "sky",
+      "clouds"
+     ],
+     "why": "آيات في السماوات والأرض والسحاب المسخر"
+    },
+    {
+     "from_ayah": 165,
+     "to_ayah": 176,
+     "tags": [
+      "fog"
+     ],
+     "why": "اتباع الهوى"
+    },
+    {
+     "from_ayah": 177,
+     "to_ayah": 182,
+     "tags": [
+      "field"
+     ],
+     "why": "البر"
+    },
+    {
+     "from_ayah": 183,
+     "to_ayah": 188,
+     "tags": [
+      "night",
+      "moon"
+     ],
+     "why": "الصيام"
+    },
+    {
+     "from_ayah": 189,
+     "to_ayah": 203,
+     "tags": [
+      "night",
+      "stars"
+     ],
+     "why": "الأهلة والحج"
+    },
+    {
+     "from_ayah": 204,
+     "to_ayah": 214,
+     "tags": [
+      "storm"
+     ],
+     "why": "يهلك الحرث والنسل"
+    },
+    {
+     "from_ayah": 215,
+     "to_ayah": 232,
+     "tags": [
+      "river"
+     ],
+     "why": "أحكام الأسرة"
+    },
+    {
+     "from_ayah": 233,
+     "to_ayah": 242,
+     "tags": [
+      "lake"
+     ],
+     "why": "الرضاعة والعدة"
+    },
+    {
+     "from_ayah": 243,
+     "to_ayah": 252,
+     "tags": [
+      "mountain",
+      "snow"
+     ],
+     "why": "طالوت وجالوت"
+    }
+   ]
+  }
+ ]
+}

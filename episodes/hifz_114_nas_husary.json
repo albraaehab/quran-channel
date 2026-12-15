@@ -1,0 +1,36 @@
+{
+ "id": "hifz_114_nas_husary",
+ "surah": 114,
+ "surah_name": "الناس",
+ "reciter_id": 12,
+ "reciter_name": "محمود خليل الحصري (المعلم)",
+ "audio": "raw/12_114.mp3",
+ "timings": "raw/rec_12_114.json",
+ "repeat": 3,
+ "gap_seconds": 1.5,
+ "review": true,
+ "intro_seconds": 4.0,
+ "outro_seconds": 2.5,
+ "tags": [
+  "sky",
+  "calm"
+ ],
+ "blur": 18,
+ "meanings_source": "التفسير الميسر",
+ "meanings": {
+  "4": [
+   [
+    [
+     3
+    ],
+    "الذي يوسوس عند الغفلة"
+   ],
+   [
+    [
+     4
+    ],
+    "ويختفي عند ذكر الله"
+   ]
+  ]
+ }
+}

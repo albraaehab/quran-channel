@@ -1,0 +1,66 @@
+{
+ "id": "short_076_11-16_abdulbasit",
+ "surah": 76,
+ "surah_name": "الإنسان",
+ "reciter_id": 2,
+ "reciter_name": "عبد الباسط عبد الصمد",
+ "audio": "raw/abdulbasit_76.mp3",
+ "timings": "raw/rec_2_76.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 11,
+ "ayah_to": 16,
+ "scenes": [
+  {
+   "from_ayah": 11,
+   "to_ayah": 12,
+   "tags": [
+    "flowers"
+   ],
+   "why": "نضرة وسرورًا"
+  },
+  {
+   "from_ayah": 13,
+   "to_ayah": 14,
+   "tags": [
+    "forest"
+   ],
+   "why": "ظلالها دانية"
+  },
+  {
+   "from_ayah": 15,
+   "to_ayah": 16,
+   "tags": [
+    "river"
+   ],
+   "why": "آنية من فضة"
+  }
+ ],
+ "meanings": {
+  "13": [
+   [
+    [
+     4
+    ],
+    "الأسرَّة المزينة"
+   ],
+   [
+    [
+     11
+    ],
+    "شدة برد"
+   ]
+  ],
+  "16": [
+   [
+    [
+     4
+    ],
+    "قدَّرها السقاة على مقدار ما يشتهي الشاربون"
+   ]
+  ]
+ }
+}

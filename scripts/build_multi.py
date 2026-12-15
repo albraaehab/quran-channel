@@ -25,6 +25,11 @@ def main():
     for i, part in enumerate(spec["parts"]):
         ep = dict(spec["base"]) | part
         ep["id"] = f"{spec['id']}__p{i + 1:02d}"
+        if spec["base"].get("one_scene") and i > 0:   # one background for the whole video: reuse part 1's scene
+            first = json.load(open(ROOT / "build" / f"{spec['id']}__p01" / "report.json"))["scenes"][0]
+            ep["scenes"] = [{"from_ayah": part.get("ayah_from", 1), "to_ayah": part.get("ayah_to") or len(json.load(open(
+                ROOT / f"raw/text_{part['surah']}.json"))["verses"]), "clip": first["clip"], "clip_start": first["clip_start"],
+                "why": "نفس مشهد الجزء الأول: خلفية واحدة طول الفيديو"}]
         ep.setdefault("audio", f"raw/{NAMES.get(rec, rec)}_{part['surah']}.mp3")
         ep.setdefault("timings", f"raw/rec_{rec}_{part['surah']}.json")
         pf = out_dir / f"part{i + 1:02d}.json"
