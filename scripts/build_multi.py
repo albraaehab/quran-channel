@@ -30,6 +30,11 @@ def main():
         pf = out_dir / f"part{i + 1:02d}.json"
         pf.write_text(json.dumps(ep, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"── الجزء {i + 1}/{len(spec['parts'])}: سورة {part['surah_name']}", flush=True)
+        done = ROOT / "build" / ep["id"] / "report.json"
+        if final and done.exists():   # resume: a part that finished and passed every check is not built again
+            print("   خلص قبل كده واتفحص — هكمل من بعده", flush=True)
+            files.append(ROOT / "build" / ep["id"] / f"{ep['id']}.mp4")
+            continue
         r = subprocess.run([sys.executable, str(ROOT / "scripts/build.py"), str(pf)] + (["--final"] if final else []))
         if r.returncode:
             sys.exit(f"❌ الجزء {i + 1} فشل — الفيديو الطويل ما اتعملش")
