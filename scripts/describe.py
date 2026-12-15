@@ -134,6 +134,9 @@ def main():
     first = "قبل_النوم" if style == "sleep" else "الختمة_المرتلة" if style == "khatma" else f"سورة_{names[0]}"
     tags = ["#القرآن_الكريم", "#" + first.replace(" ", "_"), tag(rec.split()[-1])]
     desc += ["", " ".join(tags)]
+    cr = credits(dict.fromkeys(used))   # only older videos still hold CC BY scenes; their credit goes at the very bottom
+    if cr:
+        desc += ["", "", "—", "مصادر بعض المشاهد:"] + cr
     desc = "\n".join(x for x in desc if x is not None)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "title.txt").write_text(title, encoding="utf-8")
