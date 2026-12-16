@@ -294,7 +294,13 @@
    "drops"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "short_020_53-55_minshawi",
+    "start": 0.0,
+    "end": 23.34
+   }
+  ]
  },
  "px22526": {
   "file": "raw/clips/px22526.mp4",
@@ -553,6 +559,11 @@
     "episode": "078_naba_minshawi",
     "start": 0.0,
     "end": 16.36
+   },
+   {
+    "episode": "short_020_53-55_minshawi",
+    "start": 16.36,
+    "end": 27.33
    }
   ]
  },
@@ -869,6 +880,11 @@
     "episode": "short_078_6-16_minshawi",
     "start": 0.0,
     "end": 7.79
+   },
+   {
+    "episode": "short_020_53-55_minshawi",
+    "start": 7.79,
+    "end": 19.76
    }
   ]
  },

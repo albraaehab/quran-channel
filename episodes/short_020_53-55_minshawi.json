@@ -1,0 +1,87 @@
+{
+ "id": "short_020_53-55_minshawi",
+ "surah": 20,
+ "surah_name": "طه",
+ "reciter_id": 9,
+ "reciter_name": "محمد صديق المنشاوي",
+ "audio": "raw/minshawi_20.mp3",
+ "timings": "raw/rec_9_20.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 53,
+ "ayah_to": 55,
+ "scenes": [
+  {
+   "from_ayah": 53,
+   "to_ayah": 53,
+   "tags": [
+    "rain"
+   ],
+   "why": "وأنزل من السماء ماءً",
+   "clip": "raw/clips/px119064.mp4",
+   "clip_start": 0.0
+  },
+  {
+   "from_ayah": 54,
+   "to_ayah": 54,
+   "tags": [
+    "field"
+   ],
+   "why": "كلوا وارعوا أنعامكم: مراعٍ خضراء",
+   "clip": "raw/clips/px16685.mp4",
+   "clip_start": 7.79
+  },
+  {
+   "from_ayah": 55,
+   "to_ayah": 55,
+   "tags": [
+    "desert"
+   ],
+   "why": "منها خلقناكم: الأرض",
+   "clip": "raw/clips/px284577.mp4",
+   "clip_start": 16.36
+  }
+ ],
+ "meanings": {
+  "53": [
+   [
+    [
+     5
+    ],
+    "ميسَّرة للانتفاع بها"
+   ],
+   [
+    [
+     9
+    ],
+    "طرقًا كثيرة"
+   ],
+   [
+    [
+     16
+    ],
+    "أنواعًا مختلفة"
+   ]
+  ],
+  "54": [
+   [
+    [
+     10
+    ],
+    "لذوي العقول السليمة"
+   ]
+  ],
+  "55": [
+   [
+    [
+     8,
+     9
+    ],
+    "مرة أخرى"
+   ]
+  ]
+ }
+}
