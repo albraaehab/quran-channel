@@ -230,7 +230,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "088_ghashiya_minshawi",
+    "start": 0.0,
+    "end": 29.48
+   }
+  ]
  },
  "px365737": {
   "file": "raw/clips/px365737.mp4",
@@ -2112,7 +2118,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "088_ghashiya_minshawi",
+    "start": 0.0,
+    "end": 30.0
+   }
+  ]
  },
  "px287510": {
   "file": "raw/clips/px287510.mp4",
@@ -2265,7 +2277,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "short_088_17-22_minshawi",
+    "start": 0.0,
+    "end": 9.68
+   }
+  ]
  },
  "px257593": {
   "file": "raw/clips/px257593.mp4",
@@ -2297,7 +2315,13 @@
    "fire"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "088_ghashiya_minshawi",
+    "start": 0.0,
+    "end": 43.66
+   }
+  ]
  },
  "px190776": {
   "file": "raw/clips/px190776.mp4",
@@ -2458,7 +2482,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "short_088_17-22_minshawi",
+    "start": 0.0,
+    "end": 7.3
+   }
+  ]
  },
  "px325636": {
   "file": "raw/clips/px325636.mp4",
@@ -2700,7 +2730,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "088_ghashiya_minshawi",
+    "start": 0.0,
+    "end": 9.05
+   }
+  ]
  },
  "px70576": {
   "file": "raw/clips/px70576.mp4",
@@ -2717,7 +2753,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "short_088_17-22_minshawi",
+    "start": 0.0,
+    "end": 5.96
+   }
+  ]
  },
  "px186405": {
   "file": "raw/clips/px186405.mp4",
@@ -2840,7 +2882,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "short_088_17-22_minshawi",
+    "start": 0.0,
+    "end": 6.07
+   }
+  ]
  },
  "px304330": {
   "file": "raw/clips/px304330.mp4",
@@ -2910,7 +2958,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "088_ghashiya_minshawi",
+    "start": 0.0,
+    "end": 7.3
+   }
+  ]
  },
  "px14205": {
   "file": "raw/clips/px14205.mp4",
@@ -2982,7 +3036,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "088_ghashiya_minshawi",
+    "start": 0.0,
+    "end": 6.07
+   }
+  ]
  },
  "px221948": {
   "file": "raw/clips/px221948.mp4",
@@ -3072,7 +3132,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "088_ghashiya_minshawi",
+    "start": 0.0,
+    "end": 5.96
+   }
+  ]
  },
  "px41284": {
   "file": "raw/clips/px41284.mp4",
@@ -3160,7 +3226,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "short_088_17-22_minshawi",
+    "start": 0.0,
+    "end": 15.15
+   }
+  ]
  },
  "px8451": {
   "file": "raw/clips/px8451.mp4",
