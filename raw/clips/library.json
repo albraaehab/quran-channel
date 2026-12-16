@@ -115,6 +115,11 @@
     "episode": "078_naba_minshawi",
     "start": 0.0,
     "end": 5.81
+   },
+   {
+    "episode": "076_insan_abdulbasit",
+    "start": 5.81,
+    "end": 15.59
    }
   ]
  },
@@ -359,7 +364,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "076_insan_abdulbasit",
+    "start": 0.0,
+    "end": 18.26
+   }
+  ]
  },
  "px16163": {
   "file": "raw/clips/px16163.mp4",
@@ -446,7 +457,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "076_insan_abdulbasit",
+    "start": 0.0,
+    "end": 15.4
+   }
+  ]
  },
  "px16139": {
   "file": "raw/clips/px16139.mp4",
@@ -606,7 +623,13 @@
    "river"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "076_insan_abdulbasit",
+    "start": 0.0,
+    "end": 18.59
+   }
+  ]
  },
  "px364783": {
   "file": "raw/clips/px364783.mp4",
@@ -657,7 +680,13 @@
    "day"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "076_insan_abdulbasit",
+    "start": 0.0,
+    "end": 35.07
+   }
+  ]
  },
  "px382582": {
   "file": "raw/clips/px382582.mp4",
@@ -720,7 +749,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "076_insan_abdulbasit",
+    "start": 0.0,
+    "end": 11.86
+   }
+  ]
  },
  "px17285": {
   "file": "raw/clips/px17285.mp4",
@@ -807,7 +842,13 @@
    "day"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "076_insan_abdulbasit",
+    "start": 0.0,
+    "end": 20.16
+   }
+  ]
  },
  "px72763": {
   "file": "raw/clips/px72763.mp4",
@@ -825,7 +866,13 @@
    "day"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "076_insan_abdulbasit",
+    "start": 0.0,
+    "end": 21.32
+   }
+  ]
  },
  "px384550": {
   "file": "raw/clips/px384550.mp4",
@@ -1000,6 +1047,11 @@
     "episode": "078_naba_minshawi",
     "start": 0.0,
     "end": 11.65
+   },
+   {
+    "episode": "076_insan_abdulbasit",
+    "start": 11.65,
+    "end": 40.88
    }
   ]
  },
@@ -1185,7 +1237,13 @@
    "dark"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "076_insan_abdulbasit",
+    "start": 0.0,
+    "end": 11.17
+   }
+  ]
  },
  "px283737": {
   "file": "raw/clips/px283737.mp4",
@@ -1287,7 +1345,13 @@
    "dark"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "076_insan_abdulbasit",
+    "start": 0.0,
+    "end": 13.13
+   }
+  ]
  },
  "px152085": {
   "file": "raw/clips/px152085.mp4",
@@ -1410,7 +1474,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "076_insan_abdulbasit",
+    "start": 0.0,
+    "end": 36.0
+   }
+  ]
  },
  "px6435": {
   "file": "raw/clips/px6435.mp4",
@@ -1467,7 +1537,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "076_insan_abdulbasit",
+    "start": 0.0,
+    "end": 22.0
+   }
+  ]
  },
  "px14955": {
   "file": "raw/clips/px14955.mp4",
