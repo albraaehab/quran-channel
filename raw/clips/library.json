@@ -2013,7 +2013,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p02",
+    "start": 0.0,
+    "end": 60.0
+   }
+  ],
   "main": "palm"
  },
  "px152855": {
@@ -2267,7 +2273,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p02",
+    "start": 0.0,
+    "end": 20.0
+   }
+  ],
   "main": "waterfall"
  },
  "px240320": {
@@ -2331,7 +2343,13 @@
    "trees"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p01",
+    "start": 0.0,
+    "end": 35.0
+   }
+  ],
   "main": "lake"
  },
  "px139697": {
@@ -2414,7 +2432,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p01",
+    "start": 0.0,
+    "end": 12.0
+   }
+  ],
   "main": "moon"
  },
  "px291398": {
@@ -2555,7 +2579,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p02",
+    "start": 0.0,
+    "end": 20.0
+   }
+  ],
   "main": "sun"
  },
  "px199856": {
@@ -2631,7 +2661,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p01",
+    "start": 0.0,
+    "end": 25.0
+   }
+  ],
   "main": "sun"
  },
  "px111508": {
@@ -2669,7 +2705,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p02",
+    "start": 0.0,
+    "end": 46.0
+   }
+  ],
   "main": "cloud_sea"
  },
  "px325636": {
@@ -2937,7 +2979,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p02",
+    "start": 0.0,
+    "end": 16.0
+   }
+  ],
   "main": "desert"
  },
  "px130431": {
@@ -2955,7 +3003,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p01",
+    "start": 0.0,
+    "end": 29.0
+   }
+  ],
   "main": "barren"
  },
  "px70576": {
@@ -3055,7 +3109,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p02",
+    "start": 0.0,
+    "end": 27.0
+   }
+  ],
   "main": "lake"
  },
  "px34608": {
@@ -3233,7 +3293,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p02",
+    "start": 0.0,
+    "end": 20.0
+   }
+  ],
   "main": "mountain"
  },
  "px294664": {
@@ -3315,7 +3381,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p01",
+    "start": 0.0,
+    "end": 23.0
+   }
+  ],
   "main": "sun"
  },
  "px121876": {
@@ -3397,7 +3469,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p01",
+    "start": 0.0,
+    "end": 26.0
+   }
+  ],
   "main": "crops"
  },
  "px226529": {
@@ -3459,7 +3537,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p01",
+    "start": 0.0,
+    "end": 20.0
+   }
+  ],
   "main": "sky"
  },
  "px62249": {
@@ -3519,7 +3603,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p01",
+    "start": 0.0,
+    "end": 20.0
+   }
+  ],
   "main": "sky"
  },
  "px21175": {
@@ -3537,7 +3627,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p02",
+    "start": 0.0,
+    "end": 13.0
+   }
+  ],
   "main": "sea"
  },
  "px209898": {
@@ -4064,7 +4160,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p01",
+    "start": 0.0,
+    "end": 30.0
+   }
+  ],
   "main": "rain"
  },
  "px113710": {
@@ -4126,7 +4228,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p01",
+    "start": 0.0,
+    "end": 58.0
+   }
+  ],
   "main": "flowers"
  },
  "px186706": {
@@ -4384,7 +4492,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz03_husary__p01",
+    "start": 0.0,
+    "end": 64.0
+   }
+  ],
   "main": "storm_sky"
  },
  "px220762": {
