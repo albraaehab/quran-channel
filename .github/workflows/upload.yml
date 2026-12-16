@@ -38,8 +38,11 @@ jobs:
             d=$(dirname "$t"); id=$(basename "$d")
             v="$d/$id.mp4"
             [ -f "$v" ] || { echo "no video for $id"; exit 1; }
+            # corrected text kept in the repo wins over the one made at render time
+            [ -f "publish/$id/title.txt" ] && t="publish/$id/title.txt"
+            desc="$d/description.txt"; [ -f "publish/$id/description.txt" ] && desc="publish/$id/description.txt"
             extra=()
             [ -n "${{ inputs.publish_at }}" ] && extra+=(--publish-at "${{ inputs.publish_at }}")
-            python scripts/yt_upload.py "$v" --title-file "$t" --desc-file "$d/description.txt" \
+            python scripts/yt_upload.py "$v" --title-file "$t" --desc-file "$desc" \
               --thumb "publish/$id/thumb.jpg" --privacy "${{ inputs.privacy }}" "${extra[@]}"
           done
