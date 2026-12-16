@@ -1,0 +1,76 @@
+{
+ "id": "short_055_19-25_sudais",
+ "surah": 55,
+ "surah_name": "الرحمن",
+ "reciter_id": 3,
+ "reciter_name": "عبد الرحمن السديس",
+ "audio": "raw/sudais_55.mp3",
+ "timings": "raw/rec_3_55.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 19,
+ "ayah_to": 25,
+ "scenes": [
+  {
+   "from_ayah": 19,
+   "to_ayah": 21,
+   "tags": [
+    "sea"
+   ],
+   "why": "مرج البحرين"
+  },
+  {
+   "from_ayah": 22,
+   "to_ayah": 23,
+   "tags": [
+    "beach"
+   ],
+   "why": "اللؤلؤ والمرجان"
+  },
+  {
+   "from_ayah": 24,
+   "to_ayah": 25,
+   "tags": [
+    "sea",
+    "water"
+   ],
+   "why": "الجوار في البحر كالأعلام"
+  }
+ ],
+ "meanings": {
+  "19": [
+   [
+    [
+     1
+    ],
+    "خلط"
+   ]
+  ],
+  "20": [
+   [
+    [
+     2
+    ],
+    "حاجز"
+   ]
+  ],
+  "24": [
+   [
+    [
+     2,
+     3
+    ],
+    "السفن الضخمة"
+   ],
+   [
+    [
+     6
+    ],
+    "كالجبال"
+   ]
+  ]
+ }
+}

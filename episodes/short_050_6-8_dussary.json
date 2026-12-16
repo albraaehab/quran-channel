@@ -1,0 +1,75 @@
+{
+ "id": "short_050_6-8_dussary",
+ "surah": 50,
+ "surah_name": "ق",
+ "reciter_id": 97,
+ "reciter_name": "ياسر الدوسري",
+ "audio": "raw/dussary_50.mp3",
+ "timings": "raw/rec_97_50.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 6,
+ "ayah_to": 8,
+ "scenes": [
+  {
+   "from_ayah": 6,
+   "to_ayah": 6,
+   "tags": [
+    "night",
+    "stars"
+   ],
+   "why": "السماء وزيناها"
+  },
+  {
+   "from_ayah": 7,
+   "to_ayah": 7,
+   "tags": [
+    "green"
+   ],
+   "why": "رواسي وزوج بهيج"
+  },
+  {
+   "from_ayah": 8,
+   "to_ayah": 8,
+   "tags": [
+    "dawn"
+   ],
+   "why": "تبصرة وذكرى"
+  }
+ ],
+ "meanings": {
+  "6": [
+   [
+    [
+     12
+    ],
+    "شقوق وفتوق"
+   ]
+  ],
+  "7": [
+   [
+    [
+     5
+    ],
+    "جبالا ثوابت"
+   ],
+   [
+    [
+     11
+    ],
+    "حسن المنظر"
+   ]
+  ],
+  "8": [
+   [
+    [
+     5
+    ],
+    "رجَّاع إلى الله"
+   ]
+  ]
+ }
+}

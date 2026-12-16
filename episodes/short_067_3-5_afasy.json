@@ -1,0 +1,83 @@
+{
+ "id": "short_067_3-5_afasy",
+ "surah": 67,
+ "surah_name": "الملك",
+ "reciter_id": 7,
+ "reciter_name": "مشاري راشد العفاسي",
+ "audio": "raw/afasy_67.mp3",
+ "timings": "raw/rec_7_67.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 3,
+ "ayah_to": 5,
+ "scenes": [
+  {
+   "from_ayah": 3,
+   "to_ayah": 3,
+   "tags": [
+    "sky",
+    "clouds"
+   ],
+   "why": "سبع سماوات طباقًا"
+  },
+  {
+   "from_ayah": 4,
+   "to_ayah": 4,
+   "tags": [
+    "sky",
+    "day"
+   ],
+   "why": "ارجع البصر كرتين"
+  },
+  {
+   "from_ayah": 5,
+   "to_ayah": 5,
+   "tags": [
+    "night",
+    "stars"
+   ],
+   "why": "زينا السماء بمصابيح"
+  }
+ ],
+ "meanings": {
+  "3": [
+   [
+    [
+     5
+    ],
+    "بعضها فوق بعض"
+   ],
+   [
+    [
+     20
+    ],
+    "شقوق أو صدوع"
+   ]
+  ],
+  "4": [
+   [
+    [
+     8
+    ],
+    "ذليلا صاغرًا"
+   ],
+   [
+    [
+     10
+    ],
+    "متعب كليل"
+   ]
+  ],
+  "5": [
+   [
+    [
+     5
+    ],
+    "بنجوم عظيمة مضيئة"
+   ]
+  ]
+ }
+}
