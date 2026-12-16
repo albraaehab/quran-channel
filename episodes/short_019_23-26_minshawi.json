@@ -1,0 +1,102 @@
+{
+ "id": "short_019_23-26_minshawi",
+ "surah": 19,
+ "surah_name": "مريم",
+ "reciter_id": 9,
+ "reciter_name": "محمد صديق المنشاوي",
+ "audio": "raw/minshawi_19.mp3",
+ "timings": "raw/rec_9_19.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 23,
+ "ayah_to": 26,
+ "scenes": [
+  {
+   "from_ayah": 23,
+   "to_ayah": 23,
+   "tags": [
+    "palm"
+   ],
+   "clip": "raw/clips/px44400.mp4",
+   "clip_start": 0,
+   "why": "جذع النخلة"
+  },
+  {
+   "from_ayah": 24,
+   "to_ayah": 24,
+   "tags": [
+    "stream"
+   ],
+   "why": "سريًّا: جدول ماء"
+  },
+  {
+   "from_ayah": 25,
+   "to_ayah": 25,
+   "tags": [
+    "palm"
+   ],
+   "clip": "raw/clips/px136384.mp4",
+   "clip_start": 0,
+   "why": "رطبًا جنيًّا"
+  },
+  {
+   "from_ayah": 26,
+   "to_ayah": 26,
+   "tags": [
+    "river"
+   ],
+   "why": "كلي واشربي وقري عينًا: ماء هادئ"
+  }
+ ],
+ "meanings": {
+  "23": [
+   [
+    [
+     2
+    ],
+    "طَلْقُ الحمل"
+   ],
+   [
+    [
+     12,
+     13
+    ],
+    "شيئًا لا يُعْرَف، ولا يُذْكَر"
+   ]
+  ],
+  "24": [
+   [
+    [
+     10
+    ],
+    "جَدْول ماء"
+   ]
+  ],
+  "25": [
+   [
+    [
+     8
+    ],
+    "غَضًّا جُنِيَ مِن ساعته"
+   ]
+  ],
+  "26": [
+   [
+    [
+     3,
+     4
+    ],
+    "طيبي نفسًا بالمولود"
+   ],
+   [
+    [
+     15
+    ],
+    "سكوتًا"
+   ]
+  ]
+ }
+}

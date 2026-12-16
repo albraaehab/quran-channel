@@ -1,0 +1,45 @@
+{
+ "id": "short_009_36_husary",
+ "surah": 9,
+ "surah_name": "التوبة",
+ "reciter_id": 6,
+ "reciter_name": "محمود خليل الحصري",
+ "audio": "raw/husary_9.mp3",
+ "timings": "raw/rec_6_9.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 36,
+ "ayah_to": 36,
+ "scenes": [
+  {
+   "from_ayah": 36,
+   "to_ayah": 36,
+   "tags": [
+    "sky",
+    "clouds"
+   ],
+   "clip": "raw/clips/px157730.mp4",
+   "clip_start": 0,
+   "why": "يوم خلق السموات والأرض: سماء وسحاب"
+  }
+ ],
+ "meanings": {
+  "36": [
+   [
+    [
+     18
+    ],
+    "حرَّم الله فيهنَّ القتال"
+   ],
+   [
+    [
+     22
+    ],
+    "المستقيم"
+   ]
+  ]
+ }
+}

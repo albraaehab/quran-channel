@@ -1767,5 +1767,445 @@
     "end": 50.0
    }
   ]
+ },
+ "px6399": {
+  "file": "raw/clips/px6399.mp4",
+  "duration": 11.0,
+  "source": "Pixabay",
+  "pixabay_id": 6399,
+  "title": "aerial view, drone, beach, white sand, coastline, turquoise water, ocean, sea, shoreline, tropical, coastal vegetation, palm tree, wave, horizon, blue sky, cloud, landscape, nature, seascape, sunny",
+  "page": "https://pixabay.com/videos/id-6399/",
+  "license": "Pixabay Content License",
+  "artist": "Coverr-Free-Footage",
+  "thumb": "https://cdn.pixabay.com/video/2016/11/15/6399-191636228_large.jpg",
+  "tags": [
+   "palm",
+   "trees",
+   "beach",
+   "sea",
+   "green"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px41897": {
+  "file": "raw/clips/px41897.mp4",
+  "duration": 19.0,
+  "source": "Pixabay",
+  "pixabay_id": 41897,
+  "title": "palm tree, coconut palm, beach, ocean, sea, turquoise water, white sand, tropical, island, coastline, palm grove, shade, sunlight, summer, vacation, travel, paradise, nature, landscape, blue sky, shoreline, tropical island",
+  "page": "https://pixabay.com/videos/id-41897/",
+  "license": "Pixabay Content License",
+  "artist": "Relaxing_Guru",
+  "thumb": "https://cdn.pixabay.com/video/2020/06/13/41897-431406779_large.jpg",
+  "tags": [
+   "palm",
+   "trees",
+   "green"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px135540": {
+  "file": "raw/clips/px135540.mp4",
+  "duration": 15.0,
+  "source": "Pixabay",
+  "pixabay_id": 135540,
+  "title": "ocean, wave, beach, coastline, palm tree, tropical, aerial view, drone, turquoise water, shoreline, coconut palm, coastal landscape, seascape, nature, tranquil, horizon, green, sunlit, palm grove, sea",
+  "page": "https://pixabay.com/videos/id-135540/",
+  "license": "Pixabay Content License",
+  "artist": "Natures_Embrace",
+  "thumb": "https://cdn.pixabay.com/video/2022/10/18/135540-762117564_medium.jpg",
+  "tags": [
+   "palm",
+   "trees",
+   "beach",
+   "sea",
+   "green"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px122448": {
+  "file": "raw/clips/px122448.mp4",
+  "duration": 60.0,
+  "source": "Pixabay",
+  "pixabay_id": 122448,
+  "title": "palm tree, palm, tropical, tree, palm frond, leaf, wind, breeze, swaying, blue sky, sunny, nature, outdoors, foliage, tropical vegetation, summer, sunlight, canopy, upward view, greenery",
+  "page": "https://pixabay.com/videos/id-122448/",
+  "license": "Pixabay Content License",
+  "artist": "Engin_Akyurt",
+  "thumb": "https://cdn.pixabay.com/video/2022/06/29/122448-725502747_medium.jpg",
+  "tags": [
+   "palm",
+   "trees",
+   "green"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px152855": {
+  "file": "raw/clips/px152855.mp4",
+  "duration": 30.0,
+  "source": "Pixabay",
+  "pixabay_id": 152855,
+  "title": "palm tree, date palm, palm frond, tree, palm grove, tropical, blue sky, breeze, wind, leaf, foliage, green, nature, outdoor, low angle, upward view, sunlight, serene, botanical, landscape",
+  "page": "https://pixabay.com/videos/id-152855/",
+  "license": "Pixabay Content License",
+  "artist": "Engin_Akyurt",
+  "thumb": "https://cdn.pixabay.com/video/2023/03/02/152855-804130776_medium.jpg",
+  "tags": [
+   "palm",
+   "trees",
+   "green"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px42894": {
+  "file": "raw/clips/px42894.mp4",
+  "duration": 38.0,
+  "source": "Pixabay",
+  "pixabay_id": 42894,
+  "title": "beach, ocean, sea, shoreline, wave, palm tree, tropical, coast, sand, aerial view, drone, turquoise water, coastline, coconut palm, nature, summer, travel, paradise, island, surf, bay, sunny",
+  "page": "https://pixabay.com/videos/id-42894/",
+  "license": "Pixabay Content License",
+  "artist": "Relaxing_Guru",
+  "thumb": "https://cdn.pixabay.com/video/2020/06/22/42894-431802301_large.jpg",
+  "tags": [
+   "palm",
+   "trees",
+   "beach",
+   "sea",
+   "green"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px136384": {
+  "file": "raw/clips/px136384.mp4",
+  "duration": 23.0,
+  "source": "Pixabay",
+  "pixabay_id": 136384,
+  "title": "date palm, palm tree, date fruit, date cluster, palm frond, blue sky, tropical, nature, tree, foliage, fruit, ripe, red, green, sunlight, summer, outdoor, botanical, agriculture, breeze",
+  "page": "https://pixabay.com/videos/id-136384/",
+  "license": "Pixabay Content License",
+  "artist": "Engin_Akyurt",
+  "thumb": "https://cdn.pixabay.com/video/2022/10/25/136384-764387967_medium.jpg",
+  "tags": [
+   "palm",
+   "trees"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px157730": {
+  "file": "raw/clips/px157730.mp4",
+  "duration": 59.0,
+  "source": "Pixabay",
+  "pixabay_id": 157730,
+  "title": "palm, palm tree, date palm, tree, palm frond, leaf, trunk, sky, cloud, cumulus cloud, blue sky, tropical, nature, outdoors, wind, breeze, swaying, low angle, upward view, foliage, landscape",
+  "page": "https://pixabay.com/videos/id-157730/",
+  "license": "Pixabay Content License",
+  "artist": "Engin_Akyurt",
+  "thumb": "https://cdn.pixabay.com/video/2023/04/06/157730-815500369_medium.jpg",
+  "tags": [
+   "palm",
+   "trees"
+  ],
+  "reviewed": true,
+  "used": [
+   {
+    "episode": "short_009_36_husary",
+    "start": 0,
+    "end": 59.0
+   }
+  ]
+ },
+ "px7446": {
+  "file": "raw/clips/px7446.mp4",
+  "duration": 11.0,
+  "source": "Pixabay",
+  "pixabay_id": 7446,
+  "title": "date palm, palm tree, date, date cluster, ripe, palm frond, tree trunk, blue sky, sunlight, low angle, upward view, tropical, arid climate, desert, nature, vegetation, agriculture, summer, exotic, outdoors",
+  "page": "https://pixabay.com/videos/id-7446/",
+  "license": "Pixabay Content License",
+  "artist": "Espace-Aventures",
+  "thumb": "https://cdn.pixabay.com/video/2017/01/20/7446-200336762_large.jpg",
+  "tags": [
+   "palm",
+   "trees"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px84570": {
+  "file": "raw/clips/px84570.mp4",
+  "duration": 55.0,
+  "source": "Pixabay",
+  "pixabay_id": 84570,
+  "title": "palm tree, date palm, palm frond, leaf, tree, tropical, blue sky, clear sky, nature, breeze, swaying, low angle, upward view, foliage, green, garden, daylight, outdoor, botanical, summer, calm",
+  "page": "https://pixabay.com/videos/id-84570/",
+  "license": "Pixabay Content License",
+  "artist": "Engin_Akyurt",
+  "thumb": "https://cdn.pixabay.com/video/2021/08/10/84570-590762035_medium.jpg",
+  "tags": [
+   "palm",
+   "trees"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px336427": {
+  "file": "raw/clips/px336427.mp4",
+  "duration": 12.0,
+  "source": "Pixabay",
+  "pixabay_id": 336427,
+  "title": "date-palm, palm-tree, palm-grove, aerial-view, drone-footage, tropical, oasis, plantation, green, landscape, nature, arid, dry-soil, foliage, canopy, overhead, agriculture, rural, forest, sunlight",
+  "page": "https://pixabay.com/videos/id-336427/",
+  "license": "Pixabay Content License",
+  "artist": "Hardip_dankhara",
+  "thumb": "https://cdn.pixabay.com/video/2026/02/24/336427_medium.jpg",
+  "tags": [
+   "palm",
+   "trees"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px44400": {
+  "file": "raw/clips/px44400.mp4",
+  "duration": 43.0,
+  "source": "Pixabay",
+  "pixabay_id": 44400,
+  "title": "palm tree, date palm, tree, palm frond, trunk, tropical, blue sky, sunlight, summer, nature, foliage, landscape, outdoors, low angle, canopy, green, sunny, tall, breeze, paradise",
+  "page": "https://pixabay.com/videos/id-44400/",
+  "license": "Pixabay Content License",
+  "artist": "Engin_Akyurt",
+  "thumb": "https://cdn.pixabay.com/video/2020/07/11/44400-438662209_medium.jpg",
+  "tags": [
+   "palm",
+   "trees"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px356398": {
+  "file": "raw/clips/px356398.mp4",
+  "duration": 59.0,
+  "source": "Pixabay",
+  "pixabay_id": 356398,
+  "title": "waterfall, turquoise water, forest pool, river, forest, stream, cascade, woodland, tree, foliage, rock, sunlight, reflection, nature, tranquility, landscape, wilderness, summer, scenic, clear water, travel",
+  "page": "https://pixabay.com/videos/id-356398/",
+  "license": "Pixabay Content License",
+  "artist": "Engin_Akyurt",
+  "thumb": "https://cdn.pixabay.com/video/2026/06/03/356398_medium.jpg",
+  "tags": [
+   "stream",
+   "river",
+   "water"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px174860": {
+  "file": "raw/clips/px174860.mp4",
+  "duration": 28.0,
+  "source": "Pixabay",
+  "pixabay_id": 174860,
+  "title": "river, stream, cascade, forest, tree, rock, moss, nature, landscape, freshwater, flowing water, forest creek, rapid, pool, woodland, green, tranquil, wilderness, rocky creek, lush vegetation, natural scenery, water current",
+  "page": "https://pixabay.com/videos/id-174860/",
+  "license": "Pixabay Content License",
+  "artist": "Alex_Sochi7777",
+  "thumb": "https://cdn.pixabay.com/video/2023/08/06/174860-852215326_medium.jpg",
+  "tags": [
+   "stream",
+   "river",
+   "water"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px47213": {
+  "file": "raw/clips/px47213.mp4",
+  "duration": 30.0,
+  "source": "Pixabay",
+  "pixabay_id": 47213,
+  "title": "waterfall, river, gorge, rapids, turquoise-water, rock, moss, forest, canyon, stream, cascade, nature, wilderness, landscape, freshwater, current, flowing-water, cliff, vegetation, scenic",
+  "page": "https://pixabay.com/videos/id-47213/",
+  "license": "Pixabay Content License",
+  "artist": "Ambient_Nature_Atmosphere",
+  "thumb": "https://cdn.pixabay.com/video/2020/08/14/47213-451041047_medium.jpg",
+  "tags": [
+   "stream",
+   "river",
+   "water"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px37088": {
+  "file": "raw/clips/px37088.mp4",
+  "duration": 20.0,
+  "source": "Pixabay",
+  "pixabay_id": 37088,
+  "title": "waterfall, water, river, nature, landscape, cascade, aerial, drone, forest, jungle, cliff, rock, stream, plunge-pool, flow, mist, green, tropical, scenic, outdoors",
+  "page": "https://pixabay.com/videos/id-37088/",
+  "license": "Pixabay Content License",
+  "artist": "Ronin_Studio_Munich",
+  "thumb": "https://cdn.pixabay.com/video/2020/04/24/37088-413229662_medium.jpg",
+  "tags": [
+   "stream",
+   "river",
+   "water"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px240320": {
+  "file": "raw/clips/px240320.mp4",
+  "duration": 30.0,
+  "source": "Pixabay",
+  "pixabay_id": 240320,
+  "title": "maple leaf, autumn, yellow, golden, leaf, branch, tree, stream, river, water, flowing water, current, ripple, whitewater, rock, nature, forest, fall foliage, close-up, tranquility",
+  "page": "https://pixabay.com/videos/id-240320/",
+  "license": "Pixabay Content License",
+  "artist": "McPix22",
+  "thumb": "https://cdn.pixabay.com/video/2024/11/07/240320_medium.jpg",
+  "tags": [
+   "stream",
+   "river",
+   "water"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px287510": {
+  "file": "raw/clips/px287510.mp4",
+  "duration": 16.0,
+  "source": "Pixabay",
+  "pixabay_id": 287510,
+  "title": "forest, stream, flowing-water, tree, woodland, sunlight, sunbeam, mist, reflection, moss, fern, foliage, canopy, tranquil, nature, landscape, freshwater, current, green, creek",
+  "page": "https://pixabay.com/videos/id-287510/",
+  "license": "Pixabay Content License",
+  "artist": "Thamnguyen_TBVN",
+  "thumb": "https://cdn.pixabay.com/video/2025/06/24/287510_medium.jpg",
+  "tags": [
+   "stream",
+   "river",
+   "water"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px165255": {
+  "file": "raw/clips/px165255.mp4",
+  "duration": 35.0,
+  "source": "Pixabay",
+  "pixabay_id": 165255,
+  "title": "lake, island, rock, tree, forest, reflection, autumn, night, star, starry-sky, landscape, nature, wilderness, shoreline, calm-water, dusk, twilight, timelapse, mirror-image, conifer, forest-island",
+  "page": "https://pixabay.com/videos/id-165255/",
+  "license": "Pixabay Content License",
+  "artist": "AndersonCampos",
+  "thumb": "https://cdn.pixabay.com/video/2023/05/31/165255-832460075_large.jpg",
+  "tags": [
+   "lake",
+   "water",
+   "calm",
+   "trees"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px139697": {
+  "file": "raw/clips/px139697.mp4",
+  "duration": 10.0,
+  "source": "Pixabay",
+  "pixabay_id": 139697,
+  "title": "snow-capped mountain, mountain range, night sky, star, night, sky, cloud, timelapse, landscape, nature, alpine, mountain summit, snow, blue, white, starry sky, high altitude, wilderness, astronomy, serene, scenic",
+  "page": "https://pixabay.com/videos/id-139697/",
+  "license": "Pixabay Content License",
+  "artist": "gabelitoxdd",
+  "thumb": "https://cdn.pixabay.com/video/2022/11/19/139697-773444100_large.jpg",
+  "tags": [
+   "night",
+   "stars",
+   "sky",
+   "calm"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px2145": {
+  "file": "raw/clips/px2145.mp4",
+  "duration": 25.0,
+  "source": "Pixabay",
+  "pixabay_id": 2145,
+  "title": "moon, cloud, night, sky, moonlight, lunar, darkness, glow, celestial, cloudscape, drifting, moving cloud, atmosphere, mystery, nature, astronomy, black sky, bright moon, night sky, moonbeam",
+  "page": "https://pixabay.com/videos/id-2145/",
+  "license": "Pixabay Content License",
+  "artist": "FindingFootage",
+  "thumb": "https://cdn.pixabay.com/video/2016/02/13/2145-155246345_large.jpg",
+  "tags": [
+   "night",
+   "moon",
+   "clouds"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px174891": {
+  "file": "raw/clips/px174891.mp4",
+  "duration": 10.0,
+  "source": "Pixabay",
+  "pixabay_id": 174891,
+  "title": "moon, full moon, night, night sky, cloud, cloudy sky, moonlight, lunar, celestial, astronomy, nature, outdoors, darkness, moving cloud, cloud cover, lunar surface, crater, atmospheric, sky, nocturnal",
+  "page": "https://pixabay.com/videos/id-174891/",
+  "license": "Pixabay Content License",
+  "artist": "AndyWolares",
+  "thumb": "https://cdn.pixabay.com/video/2023/08/06/174891-852215342_large.jpg",
+  "tags": [
+   "night",
+   "moon",
+   "clouds"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px2144": {
+  "file": "raw/clips/px2144.mp4",
+  "duration": 12.0,
+  "source": "Pixabay",
+  "pixabay_id": 2144,
+  "title": "full moon, moon, night, hyper lapse, fast, dark, mystery, light, cloud, midnight, fantasy, moonlight, time lapse, magic, mysterious, glowing, moonlit, lunar, dreamy, calm",
+  "page": "https://pixabay.com/videos/id-2144/",
+  "license": "Pixabay Content License",
+  "artist": "FindingFootage",
+  "thumb": "https://cdn.pixabay.com/video/2016/02/13/2144-155246341_large.jpg",
+  "tags": [
+   "night",
+   "moon",
+   "clouds"
+  ],
+  "reviewed": true,
+  "used": []
+ },
+ "px291398": {
+  "file": "raw/clips/px291398.mp4",
+  "duration": 21.0,
+  "source": "Pixabay",
+  "pixabay_id": 291398,
+  "title": "moon, clouds, zoom, night sky, satellite",
+  "page": "https://pixabay.com/videos/id-291398/",
+  "license": "Pixabay Content License",
+  "artist": "19168820",
+  "thumb": "https://cdn.pixabay.com/video/2025/07/14/291398_medium.jpg",
+  "tags": [
+   "night",
+   "moon",
+   "sky"
+  ],
+  "reviewed": true,
+  "used": []
  }
 }

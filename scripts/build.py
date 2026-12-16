@@ -4,7 +4,7 @@
 Steps: verify text -> render ayah overlays (Chromium) -> compose with ffmpeg -> verify output.
 Usage: python3 scripts/build.py episodes/093_duha_test.json
 """
-import json, re, subprocess, sys, html, hashlib, unicodedata
+import json, shutil, re, subprocess, sys, html, hashlib, unicodedata
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from pathlib import Path
 
@@ -242,11 +242,18 @@ def render_overlays(ep, ref, outdir):
                 drawn = pg.eval_on_selector("[data-quran]", "e => e.textContent")
                 if drawn != ref[int(name[1:])]:
                     die(f"النص المرسوم للآية {int(name[1:])} مختلف عن المرجع")
-                box = pg.eval_on_selector(".wrap", "e => { const r = [...e.querySelectorAll('.ayah,.mean')].map(x => x.getBoundingClientRect()); return [Math.min(...r.map(b => b.top)), Math.max(...r.map(b => b.bottom))]; }")
+                measure = "e => { const r = [...e.querySelectorAll('.ayah,.mean')].map(x => x.getBoundingClientRect()); return [Math.min(...r.map(b => b.top)), Math.max(...r.map(b => b.bottom))]; }"
+                box = pg.eval_on_selector(".wrap", measure)
                 hb = pg.eval_on_selector(".head", "e => e.getBoundingClientRect().bottom") if vertical else 0
                 lo, hi = (SM.LAYOUTS[ep.get("layout", "arch")]["text"][0] - 1, SM.LAYOUTS[ep.get("layout", "arch")]["text"][1] + 1) if majd else (hb + 10, H - (480 if vertical else 100))
-                if box[0] < lo or box[1] > hi:
-                    die(f"نص الآية {int(name[1:])} طالع برّه المساحة الآمنة ({box[0]:.0f}–{box[1]:.0f})")
+                if vertical:   # a long ayah on a short: smaller text until it fits between the header and the bottom
+                    fs = 80
+                    while (box[0] < lo - 1 or box[1] > hi) and fs > 46:
+                        fs -= 4
+                        pg.evaluate(f"document.querySelectorAll('.ayah').forEach(e => e.style.fontSize = '{fs}px')")
+                        box = pg.eval_on_selector(".wrap", measure)
+                if box[0] < lo - 1 or box[1] > hi:
+                    die(f"نص الآية {int(name[1:])} طالع برّه المساحة الآمنة ({box[0]:.0f}–{box[1]:.0f}، المسموح {lo:.0f}–{hi:.0f})")
                 fam = pg.evaluate("document.fonts.check('92px Q')")
                 if not fam:
                     die("الخط القرآني ما اتحملش")
@@ -358,11 +365,25 @@ def pingpong(clip, start, need=None):
     if out.exists():
         return out
     out.parent.mkdir(parents=True, exist_ok=True)
-    f = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},split[a][b];"
-         f"[b]reverse[r];[a][r]concat=n=2:v=1:a=0[v]")
+    # the reverse filter holds every frame in memory, so the backward half is made in short pieces
+    work = out.parent / f"{out.stem}_work"
+    work.mkdir(exist_ok=True)
+    enc = ["-c:v", "libx264", "-crf", "16", "-preset", "fast", "-g", str(FPS), "-pix_fmt", "yuv420p"]
+    fwd = work / "fwd.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-i", str(clip), "-an", "-vf",
+                    f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}"] + enc + [str(fwd)], check=True)
+    d = probe_duration(fwd)
+    piece, parts, k = 4.0, [], 0
+    while k * piece < d - 0.01:
+        rp = work / f"rev{k:03d}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{k * piece:.3f}", "-t", f"{piece:.3f}", "-i", str(fwd),
+                        "-an", "-vf", "reverse"] + enc + [str(rp)], check=True)
+        parts.append(rp); k += 1
+    lst = work / "list.txt"
+    lst.write_text("".join(f"file '{x}'\n" for x in [fwd] + parts[::-1]))
     tmp = out.with_suffix(".part.mp4")   # written aside and renamed: a restart mid-way never leaves a broken cache file
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-i", str(clip), "-an", "-filter_complex", f,
-                    "-map", "[v]", "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-g", str(FPS), str(tmp)], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst)] + enc + [str(tmp)], check=True)
+    shutil.rmtree(work, ignore_errors=True)
     tmp.replace(out)
     return out
 
