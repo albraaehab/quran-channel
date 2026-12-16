@@ -914,7 +914,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "sleep_01_rifai__p05",
+    "start": 0.0,
+    "end": 30.08
+   }
+  ]
  },
  "px7215": {
   "file": "raw/clips/px7215.mp4",
@@ -1454,6 +1460,11 @@
     "episode": "short_078_6-16_minshawi",
     "start": 0.0,
     "end": 5.81
+   },
+   {
+    "episode": "sleep_01_rifai__p07",
+    "start": 5.81,
+    "end": 13.0
    }
   ]
  },
@@ -1499,7 +1510,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "sleep_01_rifai__p09",
+    "start": 0.0,
+    "end": 10.0
+   }
+  ]
  },
  "px264488": {
   "file": "raw/clips/px264488.mp4",
@@ -1518,7 +1535,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "sleep_01_rifai__p06",
+    "start": 0.0,
+    "end": 17.0
+   }
+  ]
  },
  "px176989": {
   "file": "raw/clips/px176989.mp4",
@@ -1587,7 +1610,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "sleep_01_rifai__p08",
+    "start": 0.0,
+    "end": 15.0
+   }
+  ]
  },
  "px227185": {
   "file": "raw/clips/px227185.mp4",
@@ -1606,7 +1635,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "sleep_01_rifai__p10",
+    "start": 0.0,
+    "end": 10.0
+   }
+  ]
  },
  "px42422": {
   "file": "raw/clips/px42422.mp4",
