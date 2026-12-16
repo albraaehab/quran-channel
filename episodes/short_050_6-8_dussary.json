@@ -23,9 +23,10 @@
    ],
    "why": "السماء وزيناها",
    "main": [
-    "night_sky",
-    "moon"
-   ]
+    "night_sky"
+   ],
+   "clip": "raw/clips/px42396.mp4",
+   "clip_start": 0
   },
   {
    "from_ayah": 7,

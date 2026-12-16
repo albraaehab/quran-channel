@@ -241,13 +241,7 @@
    "calm"
   ],
   "reviewed": true,
-  "used": [
-   {
-    "episode": "088_ghashiya_minshawi",
-    "start": 0.0,
-    "end": 29.48
-   }
-  ],
+  "used": [],
   "main": "sun"
  },
  "px365737": {
@@ -1550,7 +1544,13 @@
    "dark"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "088_ghashiya_minshawi",
+    "start": 0.0,
+    "end": 15.0
+   }
+  ],
   "main": "volcano"
  },
  "px262905": {
@@ -2276,13 +2276,7 @@
    "calm"
   ],
   "reviewed": true,
-  "used": [
-   {
-    "episode": "short_067_3-5_afasy",
-    "start": 0.0,
-    "end": 10.0
-   }
-  ],
+  "used": [],
   "main": "mountain"
  },
  "px2145": {
@@ -2388,7 +2382,7 @@
    {
     "episode": "short_088_17-22_minshawi",
     "start": 0.0,
-    "end": 9.68
+    "end": 5.96
    }
   ],
   "main": "plain"
@@ -2424,13 +2418,7 @@
    "fire"
   ],
   "reviewed": true,
-  "used": [
-   {
-    "episode": "088_ghashiya_minshawi",
-    "start": 0.0,
-    "end": 43.66
-   }
-  ],
+  "used": [],
   "main": "fire"
  },
  "px190776": {
@@ -2600,13 +2588,7 @@
    "calm"
   ],
   "reviewed": true,
-  "used": [
-   {
-    "episode": "short_088_17-22_minshawi",
-    "start": 0.0,
-    "end": 7.3
-   }
-  ],
+  "used": [],
   "main": "cloud_sea"
  },
  "px325636": {
@@ -2732,7 +2714,13 @@
    "mountain"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_055_17-24_sudais",
+    "start": 0.0,
+    "end": 12.37
+   }
+  ],
   "main": "sun"
  },
  "px284561": {
@@ -2751,7 +2739,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "088_ghashiya_minshawi",
+    "start": 0.0,
+    "end": 9.05
+   }
+  ],
   "main": "desert"
  },
  "px70875": {
@@ -2770,7 +2764,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "088_ghashiya_minshawi",
+    "start": 0.0,
+    "end": 5.96
+   }
+  ],
   "main": "plain"
  },
  "px284557": {
@@ -2789,7 +2789,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_088_17-22_minshawi",
+    "start": 0.0,
+    "end": 9.68
+   }
+  ],
   "main": "desert"
  },
  "px189392": {
@@ -2862,13 +2868,7 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [
-   {
-    "episode": "088_ghashiya_minshawi",
-    "start": 0.0,
-    "end": 9.05
-   }
-  ],
+  "used": [],
   "main": "barren"
  },
  "px70576": {
@@ -2890,7 +2890,7 @@
    {
     "episode": "short_088_17-22_minshawi",
     "start": 0.0,
-    "end": 5.96
+    "end": 6.07
    }
   ],
   "main": "mountain"
@@ -3004,7 +3004,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_050_6-8_dussary",
+    "start": 0.0,
+    "end": 18.32
+   }
+  ],
   "main": "mountain"
  },
  "px9584": {
@@ -3022,13 +3028,7 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [
-   {
-    "episode": "short_088_17-22_minshawi",
-    "start": 0.0,
-    "end": 6.07
-   }
-  ],
+  "used": [],
   "main": "fog"
  },
  "px304330": {
@@ -3106,7 +3106,7 @@
    {
     "episode": "088_ghashiya_minshawi",
     "start": 0.0,
-    "end": 7.3
+    "end": 6.07
    }
   ],
   "main": "mountain"
@@ -3186,9 +3186,9 @@
   "reviewed": true,
   "used": [
    {
-    "episode": "088_ghashiya_minshawi",
+    "episode": "short_067_3-5_afasy",
     "start": 0.0,
-    "end": 6.07
+    "end": 20.97
    }
   ],
   "main": "sky"
@@ -3209,13 +3209,7 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [
-   {
-    "episode": "short_067_3-5_afasy",
-    "start": 0.0,
-    "end": 20.97
-   }
-  ],
+  "used": [],
   "main": "fog"
  },
  "px245681": {
@@ -3291,13 +3285,7 @@
    "green"
   ],
   "reviewed": true,
-  "used": [
-   {
-    "episode": "088_ghashiya_minshawi",
-    "start": 0.0,
-    "end": 5.96
-   }
-  ],
+  "used": [],
   "main": "flowers"
  },
  "px41284": {
@@ -3394,7 +3382,7 @@
    {
     "episode": "short_088_17-22_minshawi",
     "start": 0.0,
-    "end": 15.15
+    "end": 7.3
    }
   ],
   "main": "sky"
@@ -3507,13 +3495,7 @@
    "day"
   ],
   "reviewed": true,
-  "used": [
-   {
-    "episode": "short_067_3-5_afasy",
-    "start": 0.0,
-    "end": 13.9
-   }
-  ],
+  "used": [],
   "main": "storm_sky"
  },
  "px133254": {
@@ -3719,7 +3701,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_055_17-24_sudais",
+    "start": 0.0,
+    "end": 10.83
+   }
+  ],
   "main": "beach"
  },
  "px31377": {
@@ -3755,7 +3743,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_055_17-24_sudais",
+    "start": 0.0,
+    "end": 14.53
+   }
+  ],
   "main": "sea"
  },
  "px28268": {
@@ -3791,7 +3785,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_055_17-24_sudais",
+    "start": 0.0,
+    "end": 7.84
+   }
+  ],
   "main": "rough_sea"
  },
  "px192649": {
@@ -3905,7 +3905,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_067_3-5_afasy",
+    "start": 0.0,
+    "end": 13.9
+   }
+  ],
   "main": "sky"
  },
  "px335679": {
@@ -4092,7 +4098,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_050_6-8_dussary",
+    "start": 0.0,
+    "end": 8.24
+   }
+  ],
   "main": "sun"
  },
  "px383541": {
@@ -4130,7 +4142,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "088_ghashiya_minshawi",
+    "start": 0.0,
+    "end": 41.64
+   }
+  ],
   "main": "sun"
  },
  "px364088": {
@@ -4168,7 +4186,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_088_17-22_minshawi",
+    "start": 0.0,
+    "end": 15.15
+   }
+  ],
   "main": "sun"
  },
  "px4753": {
@@ -4187,7 +4211,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "088_ghashiya_minshawi",
+    "start": 0.0,
+    "end": 7.3
+   }
+  ],
   "main": "sky"
  },
  "px264468": {
@@ -4265,5 +4295,55 @@
   "reviewed": true,
   "used": [],
   "main": "storm_sky"
+ },
+ "px42396": {
+  "file": "raw/clips/px42396.mp4",
+  "duration": 10.0,
+  "source": "Pixabay",
+  "pixabay_id": 42396,
+  "title": "clouds, mountains, nature, sky, landscape, trees, night, dark, stars, scenery, wilderness, outdoors, mountain, forest, scenic",
+  "page": "https://pixabay.com/videos/id-42396/",
+  "license": "Pixabay Content License",
+  "artist": "peterperhac",
+  "thumb": "https://cdn.pixabay.com/video/2020/06/17/42396-431511598_large.jpg",
+  "tags": [
+   "night",
+   "stars",
+   "mountain"
+  ],
+  "reviewed": true,
+  "used": [
+   {
+    "episode": "short_050_6-8_dussary",
+    "start": 0,
+    "end": 10.0
+   }
+  ],
+  "main": "night_sky"
+ },
+ "px133150": {
+  "file": "raw/clips/px133150.mp4",
+  "duration": 27.0,
+  "source": "Pixabay",
+  "pixabay_id": 133150,
+  "title": "alien-planet, planetary-surface, rocky-terrain, mountain, valley, extraterrestrial, outer-space, night-sky, star, nebula, science-fiction, 3D-render, digital-landscape, camera-pan, horizon, orange-glow, blue-light, exoplanet, desolate, cosmic, mountain-ridge, space-exploration",
+  "page": "https://pixabay.com/videos/id-133150/",
+  "license": "Pixabay Content License",
+  "artist": "AiVreaSaStii",
+  "thumb": "https://cdn.pixabay.com/video/2022/10/01/133150-756023074_large.jpg",
+  "tags": [
+   "night",
+   "stars",
+   "mountain"
+  ],
+  "reviewed": true,
+  "used": [
+   {
+    "episode": "short_067_3-5_afasy",
+    "start": 0.0,
+    "end": 21.11
+   }
+  ],
+  "main": "night_sky"
  }
 }
