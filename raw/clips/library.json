@@ -252,7 +252,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "018_kahf_minshawi",
+    "start": 0.0,
+    "end": 27.86
+   }
+  ],
   "main": "sun"
  },
  "px365737": {
@@ -2211,7 +2217,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "018_kahf_minshawi",
+    "start": 0.0,
+    "end": 28.0
+   }
+  ],
   "main": "stream"
  },
  "px47213": {
@@ -2358,7 +2370,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "018_kahf_minshawi",
+    "start": 0.0,
+    "end": 25.0
+   }
+  ],
   "main": "moon"
  },
  "px174891": {
@@ -2705,7 +2723,13 @@
    "mountain"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "018_kahf_minshawi",
+    "start": 0.0,
+    "end": 20.0
+   }
+  ],
   "main": "mountain"
  },
  "px205345": {
@@ -3348,7 +3372,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "018_kahf_minshawi",
+    "start": 0.0,
+    "end": 59.0
+   }
+  ],
   "main": "flowers"
  },
  "px41284": {
@@ -3405,7 +3435,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "018_kahf_minshawi",
+    "start": 0.0,
+    "end": 50.0
+   }
+  ],
   "main": "crops"
  },
  "px8016": {
@@ -3596,7 +3632,13 @@
    "day"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "018_kahf_minshawi",
+    "start": 0.0,
+    "end": 25.0
+   }
+  ],
   "main": "sky"
  },
  "px215347": {
@@ -3634,7 +3676,13 @@
    "cold"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "018_kahf_minshawi",
+    "start": 0.0,
+    "end": 33.0
+   }
+  ],
   "main": "mountain"
  },
  "px160472": {
@@ -3728,7 +3776,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "018_kahf_minshawi",
+    "start": 0.0,
+    "end": 16.0
+   }
+  ],
   "main": "sea"
  },
  "px160767": {
@@ -4028,7 +4082,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "018_kahf_minshawi",
+    "start": 0.0,
+    "end": 53.09
+   }
+  ],
   "main": "rain"
  },
  "px58461": {
@@ -4230,7 +4290,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "018_kahf_minshawi",
+    "start": 0.0,
+    "end": 30.0
+   }
+  ],
   "main": "sun"
  },
  "px246237": {
