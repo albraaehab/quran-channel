@@ -1,0 +1,192 @@
+{
+ "id": "khatma_juz03_husary",
+ "base": {
+  "style": "khatma",
+  "series_label": "الختمة المرتلة · الجزء الثالث",
+  "reciter_id": 6,
+  "reciter_name": "محمود خليل الحصري",
+  "intro_seconds": 4.0,
+  "outro_seconds": 3.0,
+  "crossfade": 1.5,
+  "bg_brightness": -0.1,
+  "blur": 7,
+  "group_chars": 230,
+  "preset": "veryfast",
+  "crf": 22,
+  "meanings_source": "التفسير الميسر",
+  "meanings": {}
+ },
+ "parts": [
+  {
+   "surah": 2,
+   "surah_name": "البقرة",
+   "ayah_from": 253,
+   "ayah_to": 286,
+   "scenes": [
+    {
+     "from_ayah": 253,
+     "to_ayah": 254,
+     "tags": [
+      "sky",
+      "clouds"
+     ],
+     "why": "تفضيل الرسل"
+    },
+    {
+     "from_ayah": 255,
+     "to_ayah": 255,
+     "tags": [
+      "night",
+      "stars"
+     ],
+     "why": "آية الكرسي"
+    },
+    {
+     "from_ayah": 256,
+     "to_ayah": 257,
+     "tags": [
+      "dawn"
+     ],
+     "why": "من الظلمات إلى النور"
+    },
+    {
+     "from_ayah": 258,
+     "to_ayah": 258,
+     "tags": [
+      "sunset"
+     ],
+     "why": "يأتي بالشمس من المشرق"
+    },
+    {
+     "from_ayah": 259,
+     "to_ayah": 260,
+     "tags": [
+      "desert"
+     ],
+     "why": "قرية خاوية وإحياء الموتى"
+    },
+    {
+     "from_ayah": 261,
+     "to_ayah": 264,
+     "tags": [
+      "crops"
+     ],
+     "why": "حبة أنبتت سبع سنابل"
+    },
+    {
+     "from_ayah": 265,
+     "to_ayah": 266,
+     "tags": [
+      "rain"
+     ],
+     "why": "جنة بربوة أصابها وابل"
+    },
+    {
+     "from_ayah": 267,
+     "to_ayah": 274,
+     "tags": [
+      "field"
+     ],
+     "why": "الإنفاق"
+    },
+    {
+     "from_ayah": 275,
+     "to_ayah": 281,
+     "tags": [
+      "storm"
+     ],
+     "why": "الربا"
+    },
+    {
+     "from_ayah": 282,
+     "to_ayah": 283,
+     "tags": [
+      "lake"
+     ],
+     "why": "آية الدين"
+    },
+    {
+     "from_ayah": 284,
+     "to_ayah": 286,
+     "tags": [
+      "sky",
+      "calm"
+     ],
+     "why": "خواتيم البقرة"
+    }
+   ]
+  },
+  {
+   "surah": 3,
+   "surah_name": "آل عمران",
+   "ayah_from": 1,
+   "ayah_to": 92,
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 9,
+     "tags": [
+      "mountain"
+     ],
+     "why": "الحي القيوم، المحكم والمتشابه"
+    },
+    {
+     "from_ayah": 10,
+     "to_ayah": 20,
+     "tags": [
+      "desert"
+     ],
+     "why": "زينة الدنيا"
+    },
+    {
+     "from_ayah": 21,
+     "to_ayah": 32,
+     "tags": [
+      "clouds"
+     ],
+     "why": "مالك الملك"
+    },
+    {
+     "from_ayah": 33,
+     "to_ayah": 41,
+     "tags": [
+      "palm"
+     ],
+     "why": "امرأة عمران وزكريا"
+    },
+    {
+     "from_ayah": 42,
+     "to_ayah": 51,
+     "tags": [
+      "river"
+     ],
+     "why": "بشارة مريم بعيسى"
+    },
+    {
+     "from_ayah": 52,
+     "to_ayah": 63,
+     "tags": [
+      "dawn"
+     ],
+     "why": "الحواريون"
+    },
+    {
+     "from_ayah": 64,
+     "to_ayah": 80,
+     "tags": [
+      "lake"
+     ],
+     "why": "كلمة سواء"
+    },
+    {
+     "from_ayah": 81,
+     "to_ayah": 92,
+     "tags": [
+      "sea"
+     ],
+     "why": "ميثاق النبيين، لن تنالوا البر"
+    }
+   ]
+  }
+ ]
+}

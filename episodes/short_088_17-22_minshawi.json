@@ -1,0 +1,84 @@
+{
+ "id": "short_088_17-22_minshawi",
+ "surah": 88,
+ "surah_name": "الغاشية",
+ "reciter_id": 9,
+ "reciter_name": "محمد صديق المنشاوي",
+ "audio": "raw/minshawi_88.mp3",
+ "timings": "raw/rec_9_88.json",
+ "meanings_source": "التفسير الميسر",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "format": "vertical",
+ "ayah_from": 17,
+ "ayah_to": 22,
+ "scenes": [
+  {
+   "from_ayah": 17,
+   "to_ayah": 17,
+   "tags": [
+    "desert"
+   ],
+   "why": "الإبل"
+  },
+  {
+   "from_ayah": 18,
+   "to_ayah": 18,
+   "tags": [
+    "sky"
+   ],
+   "why": "السماء"
+  },
+  {
+   "from_ayah": 19,
+   "to_ayah": 19,
+   "tags": [
+    "mountain"
+   ],
+   "why": "الجبال"
+  },
+  {
+   "from_ayah": 20,
+   "to_ayah": 20,
+   "tags": [
+    "earth"
+   ],
+   "why": "الأرض"
+  },
+  {
+   "from_ayah": 21,
+   "to_ayah": 22,
+   "tags": [
+    "sunset"
+   ],
+   "why": "فذكر"
+  }
+ ],
+ "meanings": {
+  "19": [
+   [
+    [
+     4
+    ],
+    "نُصبت"
+   ]
+  ],
+  "20": [
+   [
+    [
+     4
+    ],
+    "بُسِطت ومُهِّدت"
+   ]
+  ],
+  "22": [
+   [
+    [
+     3
+    ],
+    "ليس عليك إكراههم على الإيمان"
+   ]
+  ]
+ }
+}

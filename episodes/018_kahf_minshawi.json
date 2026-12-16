@@ -1,0 +1,112 @@
+{
+ "id": "018_kahf_minshawi",
+ "surah": 18,
+ "surah_name": "الكهف",
+ "reciter_id": 9,
+ "reciter_name": "محمد صديق المنشاوي",
+ "audio": "raw/minshawi_18.mp3",
+ "timings": "raw/rec_9_18.json",
+ "intro_seconds": 4.0,
+ "outro_seconds": 3.0,
+ "crossfade": 1.5,
+ "meanings_source": "التفسير الميسر",
+ "style": "majd",
+ "layout": "arch",
+ "kahf": true,
+ "preset": "veryfast",
+ "crf": 22,
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 8,
+   "tags": [
+    "green"
+   ],
+   "why": "زينة الأرض"
+  },
+  {
+   "from_ayah": 9,
+   "to_ayah": 26,
+   "tags": [
+    "night",
+    "stars"
+   ],
+   "why": "أصحاب الكهف ونومهم"
+  },
+  {
+   "from_ayah": 27,
+   "to_ayah": 31,
+   "tags": [
+    "river"
+   ],
+   "why": "جنات تجري من تحتها الأنهار"
+  },
+  {
+   "from_ayah": 32,
+   "to_ayah": 44,
+   "tags": [
+    "crops"
+   ],
+   "why": "صاحب الجنتين"
+  },
+  {
+   "from_ayah": 45,
+   "to_ayah": 46,
+   "tags": [
+    "rain"
+   ],
+   "why": "مثل الحياة الدنيا كماء أنزلناه"
+  },
+  {
+   "from_ayah": 47,
+   "to_ayah": 59,
+   "tags": [
+    "mountain"
+   ],
+   "why": "ويوم نسير الجبال"
+  },
+  {
+   "from_ayah": 60,
+   "to_ayah": 82,
+   "tags": [
+    "sea"
+   ],
+   "why": "موسى والخضر عند مجمع البحرين"
+  },
+  {
+   "from_ayah": 83,
+   "to_ayah": 89,
+   "tags": [
+    "sunset"
+   ],
+   "why": "ذو القرنين ومغرب الشمس"
+  },
+  {
+   "from_ayah": 90,
+   "to_ayah": 92,
+   "tags": [
+    "dawn"
+   ],
+   "why": "مطلع الشمس"
+  },
+  {
+   "from_ayah": 93,
+   "to_ayah": 98,
+   "tags": [
+    "mountain",
+    "snow"
+   ],
+   "why": "السد بين الجبلين"
+  },
+  {
+   "from_ayah": 99,
+   "to_ayah": 110,
+   "tags": [
+    "sky",
+    "clouds"
+   ],
+   "why": "خاتمة السورة"
+  }
+ ],
+ "meanings": {}
+}
