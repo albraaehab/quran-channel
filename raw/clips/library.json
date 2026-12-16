@@ -1920,13 +1920,7 @@
    "trees"
   ],
   "reviewed": true,
-  "used": [
-   {
-    "episode": "short_009_36_husary",
-    "start": 0,
-    "end": 59.0
-   }
-  ]
+  "used": []
  },
  "px7446": {
   "file": "raw/clips/px7446.mp4",
@@ -2230,6 +2224,12 @@
    "sky"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "short_009_36_husary",
+    "start": 0,
+    "end": 21.0
+   }
+  ]
  }
 }
