@@ -1,5 +1,5 @@
 {
- "id": "short_055_19-25_sudais",
+ "id": "short_055_17-24_sudais",
  "surah": 55,
  "surah_name": "الرحمن",
  "reciter_id": 3,
@@ -11,16 +11,30 @@
  "crossfade": 1.0,
  "meanings_source": "التفسير الميسر",
  "format": "vertical",
- "ayah_from": 19,
- "ayah_to": 25,
+ "ayah_from": 17,
+ "ayah_to": 24,
  "scenes": [
+  {
+   "from_ayah": 17,
+   "to_ayah": 18,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun"
+   ],
+   "why": "رب المشرقين ورب المغربين"
+  },
   {
    "from_ayah": 19,
    "to_ayah": 21,
    "tags": [
     "sea"
    ],
-   "why": "مرج البحرين"
+   "why": "مرج البحرين",
+   "main": [
+    "sea"
+   ]
   },
   {
    "from_ayah": 22,
@@ -28,16 +42,23 @@
    "tags": [
     "beach"
    ],
-   "why": "اللؤلؤ والمرجان"
+   "why": "اللؤلؤ والمرجان",
+   "main": [
+    "beach"
+   ]
   },
   {
    "from_ayah": 24,
-   "to_ayah": 25,
+   "to_ayah": 24,
    "tags": [
     "sea",
     "water"
    ],
-   "why": "الجوار في البحر كالأعلام"
+   "why": "الجوار في البحر كالأعلام",
+   "main": [
+    "sea",
+    "rough_sea"
+   ]
   }
  ],
  "meanings": {

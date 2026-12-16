@@ -60,12 +60,12 @@ def check_license(name, clip):
         raise SystemExit(f"❌ المشهد {name} من غير رخصة حرة مسجلة أو من غير مصدر")
 
 
-def pick(lib, tags, need, taken, ep_id, pingpong_ok=True):
-    """Least-used clip that has all `tags`, not already in this video, with a free stretch; returns (name, start).
+def pick(lib, tags, need, taken, ep_id, pingpong_ok=True, main=None):
+    """Least-used clip whose main subject (set by eye at review) is one of `main`, or, without `main`, that has all `tags`, not already in this video, with a free stretch; returns (name, start).
     A stretch shorter than `need` is fine when ping-pong looping is allowed (the stretch is then reused back and forth)."""
     best = None
     for name, c in lib.items():
-        if name in taken or not any(c["license"].startswith(k) for k in FREE) or not c.get("reviewed", True) or not set(tags) <= set(c["tags"]) or len(videos_of(c, ep_id)) >= MAX_VIDEOS:
+        if name in taken or not any(c["license"].startswith(k) for k in FREE) or not c.get("reviewed", True) or (c.get("main") not in main if main else not set(tags) <= set(c["tags"])) or len(videos_of(c, ep_id)) >= MAX_VIDEOS:
             continue
         for s, e in free_stretches(c, ep_id):
             span = e - s
@@ -75,7 +75,7 @@ def pick(lib, tags, need, taken, ep_id, pingpong_ok=True):
                     best = (score, name, s)
                 break
     if not best:
-        raise SystemExit(f"❌ مفيش مشهد فاضي في المكتبة بالوسوم {tags} لمدة {need:.0f}ث — محتاجين مشاهد جديدة")
+        raise SystemExit(f"❌ مفيش مشهد فاضي في المكتبة {'موضوعه ' + str(main) if main else 'بالوسوم ' + str(tags)} لمدة {need:.0f}ث — محتاجين مشاهد جديدة")
     return best[1], best[2]
 
 

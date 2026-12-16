@@ -21,7 +21,11 @@
     "night",
     "stars"
    ],
-   "why": "السماء وزيناها"
+   "why": "السماء وزيناها",
+   "main": [
+    "night_sky",
+    "moon"
+   ]
   },
   {
    "from_ayah": 7,
@@ -29,7 +33,10 @@
    "tags": [
     "green"
    ],
-   "why": "رواسي وزوج بهيج"
+   "why": "رواسي وزوج بهيج",
+   "main": [
+    "mountain"
+   ]
   },
   {
    "from_ayah": 8,
@@ -37,7 +44,10 @@
    "tags": [
     "dawn"
    ],
-   "why": "تبصرة وذكرى"
+   "why": "تبصرة وذكرى",
+   "main": [
+    "sun"
+   ]
   }
  ],
  "meanings": {

@@ -409,9 +409,9 @@ def compose(ep, ref, ov, out, wav, ts):
     for i, (s, (a, b)) in enumerate(zip(ep["scenes"], bounds)):
         seg = (b - a) + (xf if i < len(bounds) - 1 else 0)
         if "clip" not in s:
-            name, st = L.pick(lib, s["tags"], seg, taken, ep["id"])
+            name, st = L.pick(lib, s["tags"], seg, taken, ep["id"], main=s.get("main"))
             s["clip"], s["clip_start"] = lib[name]["file"], round(st, 2)
-            print(f"   مشهد {s['from_ayah']}–{s['to_ayah']}: {name} من {st:.0f}ث (وسوم {','.join(s['tags'])})")
+            print(f"   مشهد {s['from_ayah']}–{s['to_ayah']}: {name} من {st:.0f}ث (موضوعه {lib[name].get('main')})")
         name = Path(s["clip"]).stem
         L.ensure_file(lib, name)   # downloaded only now, when this video needs it
         if name in taken:

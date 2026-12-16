@@ -20,7 +20,10 @@
    "tags": [
     "desert"
    ],
-   "why": "الإبل"
+   "why": "الإبل",
+   "main": [
+    "desert"
+   ]
   },
   {
    "from_ayah": 18,
@@ -28,7 +31,10 @@
    "tags": [
     "sky"
    ],
-   "why": "السماء"
+   "why": "السماء",
+   "main": [
+    "sky"
+   ]
   },
   {
    "from_ayah": 19,
@@ -36,7 +42,10 @@
    "tags": [
     "mountain"
    ],
-   "why": "الجبال"
+   "why": "الجبال",
+   "main": [
+    "mountain"
+   ]
   },
   {
    "from_ayah": 20,
@@ -44,7 +53,10 @@
    "tags": [
     "earth"
    ],
-   "why": "الأرض"
+   "why": "الأرض",
+   "main": [
+    "plain"
+   ]
   },
   {
    "from_ayah": 21,
@@ -52,7 +64,10 @@
    "tags": [
     "sunset"
    ],
-   "why": "فذكر"
+   "why": "فذكر",
+   "main": [
+    "sun"
+   ]
   }
  ],
  "meanings": {
