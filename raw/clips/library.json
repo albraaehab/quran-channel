@@ -154,7 +154,13 @@
    "day"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "khatma_juz01_husary__p02",
+    "start": 0.0,
+    "end": 40.07
+   }
+  ]
  },
  "px24216": {
   "file": "raw/clips/px24216.mp4",
@@ -265,7 +271,13 @@
    "drops"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "khatma_juz01_husary__p02",
+    "start": 0.0,
+    "end": 27.8
+   }
+  ]
  },
  "px119064": {
   "file": "raw/clips/px119064.mp4",
@@ -439,6 +451,11 @@
     "episode": "short_078_6-16_minshawi",
     "start": 0.0,
     "end": 6.56
+   },
+   {
+    "episode": "khatma_juz01_husary__p02",
+    "start": 6.56,
+    "end": 54.96
    }
   ]
  },
@@ -508,6 +525,11 @@
     "episode": "078_naba_minshawi",
     "start": 0.0,
     "end": 6.41
+   },
+   {
+    "episode": "khatma_juz01_husary__p02",
+    "start": 6.41,
+    "end": 72.81
    }
   ]
  },
@@ -566,7 +588,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "khatma_juz01_husary__p02",
+    "start": 0.0,
+    "end": 19.77
+   }
+  ]
  },
  "px246856": {
   "file": "raw/clips/px246856.mp4",
@@ -606,7 +634,13 @@
    "river"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "khatma_juz01_husary__p02",
+    "start": 0.0,
+    "end": 9.79
+   }
+  ]
  },
  "px178732": {
   "file": "raw/clips/px178732.mp4",
@@ -663,7 +697,13 @@
    "day"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "khatma_juz01_husary__p02",
+    "start": 0.0,
+    "end": 27.03
+   }
+  ]
  },
  "px358693": {
   "file": "raw/clips/px358693.mp4",
@@ -799,7 +839,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "khatma_juz01_husary__p02",
+    "start": 0.0,
+    "end": 20.04
+   }
+  ]
  },
  "px16685": {
   "file": "raw/clips/px16685.mp4",
@@ -985,7 +1031,13 @@
    "cold"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "khatma_juz01_husary__p02",
+    "start": 0.0,
+    "end": 18.17
+   }
+  ]
  },
  "px29314": {
   "file": "raw/clips/px29314.mp4",
@@ -1081,6 +1133,11 @@
     "episode": "short_078_6-16_minshawi",
     "start": 0.0,
     "end": 11.65
+   },
+   {
+    "episode": "khatma_juz01_husary__p02",
+    "start": 11.65,
+    "end": 25.09
    }
   ]
  },
@@ -1099,7 +1156,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "khatma_juz01_husary__p02",
+    "start": 0.0,
+    "end": 20.03
+   }
+  ]
  },
  "px188595": {
   "file": "raw/clips/px188595.mp4",
@@ -1146,6 +1209,11 @@
     "episode": "078_naba_minshawi",
     "start": 0.0,
     "end": 29.09
+   },
+   {
+    "episode": "khatma_juz01_husary__p02",
+    "start": 29.09,
+    "end": 58.0
    }
   ]
  },
@@ -1291,7 +1359,13 @@
    "dark"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "khatma_juz01_husary__p02",
+    "start": 0.0,
+    "end": 29.0
+   }
+  ]
  },
  "px223270": {
   "file": "raw/clips/px223270.mp4",
@@ -1332,6 +1406,11 @@
     "episode": "078_naba_minshawi",
     "start": 0.0,
     "end": 7.27
+   },
+   {
+    "episode": "khatma_juz01_husary__p01",
+    "start": 7.27,
+    "end": 59.0
    }
   ]
  },
@@ -1411,7 +1490,13 @@
    "desert"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "khatma_juz01_husary__p02",
+    "start": 0.0,
+    "end": 15.0
+   }
+  ]
  },
  "px22555": {
   "file": "raw/clips/px22555.mp4",
