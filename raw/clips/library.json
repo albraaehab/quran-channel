@@ -52,7 +52,13 @@
    "river",
    "day"
   ],
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz02_husary__p01",
+    "start": 0.0,
+    "end": 22.89
+   }
+  ],
   "main": "stream"
  },
  "clouds": {
@@ -74,6 +80,11 @@
     "episode": "short_078_6-16_minshawi",
     "start": 0.0,
     "end": 8.13
+   },
+   {
+    "episode": "khatma_juz02_husary__p01",
+    "start": 8.13,
+    "end": 30.0
    }
   ],
   "main": "sky"
@@ -380,6 +391,11 @@
     "episode": "078_naba_minshawi",
     "start": 0.0,
     "end": 15.42
+   },
+   {
+    "episode": "khatma_juz02_husary__p01",
+    "start": 15.42,
+    "end": 22.52
    }
   ],
   "main": "cloud_sea"
@@ -430,6 +446,11 @@
     "episode": "078_naba_minshawi",
     "start": 0.0,
     "end": 8.13
+   },
+   {
+    "episode": "khatma_juz02_husary__p01",
+    "start": 8.13,
+    "end": 32.36
    }
   ],
   "main": "sky"
@@ -454,6 +475,11 @@
     "episode": "short_078_6-16_minshawi",
     "start": 0.0,
     "end": 7.27
+   },
+   {
+    "episode": "khatma_juz02_husary__p01",
+    "start": 7.27,
+    "end": 19.02
    }
   ],
   "main": "sun"
@@ -531,6 +557,11 @@
     "episode": "short_078_6-16_minshawi",
     "start": 0.0,
     "end": 6.9
+   },
+   {
+    "episode": "khatma_juz02_husary__p01",
+    "start": 6.9,
+    "end": 24.13
    }
   ],
   "main": "desert"
@@ -608,7 +639,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz02_husary__p01",
+    "start": 0.0,
+    "end": 18.2
+   }
+  ],
   "main": "mountain"
  },
  "px22512": {
@@ -867,6 +904,11 @@
     "episode": "078_naba_minshawi",
     "start": 0.0,
     "end": 7.79
+   },
+   {
+    "episode": "khatma_juz02_husary__p01",
+    "start": 7.79,
+    "end": 28.23
    }
   ],
   "main": "crops"
@@ -1132,6 +1174,11 @@
     "episode": "078_naba_minshawi",
     "start": 0.0,
     "end": 5.05
+   },
+   {
+    "episode": "khatma_juz02_husary__p01",
+    "start": 5.05,
+    "end": 50.01
    }
   ],
   "main": "snow"
@@ -1262,6 +1309,11 @@
     "episode": "078_naba_minshawi",
     "start": 0.0,
     "end": 10.77
+   },
+   {
+    "episode": "khatma_juz02_husary__p01",
+    "start": 10.77,
+    "end": 21.44
    }
   ],
   "main": "lake"
@@ -1357,7 +1409,13 @@
    "dark"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz02_husary__p01",
+    "start": 0.0,
+    "end": 15.0
+   }
+  ],
   "main": "storm_sky"
  },
  "px38125": {
@@ -1425,6 +1483,11 @@
     "episode": "078_naba_minshawi",
     "start": 0.0,
     "end": 38.28
+   },
+   {
+    "episode": "khatma_juz02_husary__p01",
+    "start": 38.28,
+    "end": 53.0
    }
   ],
   "main": "storm_sky"
