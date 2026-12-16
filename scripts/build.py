@@ -460,40 +460,54 @@ def compose(ep, ref, ov, out, wav, ts):
         args += ["-loop", "1", "-t", f"{total:.3f}", "-i", str(ov / "frame.png")]
         filt.append(f"[{n}:v]format=rgba[fr];[bg][fr]overlay=0:0[bgf]")
         cur, n = "bgf", n + 1
-    # Text layers: the pages are laid end to end on a few transparent tracks (pages that never overlap share a track),
-    # so the picture goes through 1-3 overlays instead of one per ayah. Timing is in whole frames, so hundreds of
-    # pages never drift; each page keeps its own fade in/out.
-    tracks = []   # [(last_end_frame, [(j, start_frame, n_frames, fade_frames)])]
-    for j, (name, st, en, fd) in enumerate(spans):
+    # Text layers: pages that never overlap share a track. Each track is made beforehand as ONE transparent video
+    # (every page encoded on its own with its fades, then joined without re-encoding), so the main render reads
+    # 1-3 plain streams instead of one per ayah: memory stays flat even for an 80-minute khatma. Timing is in whole
+    # frames, so hundreds of pages never drift.
+    tracks = []   # [last_end_frame, [(name, start_frame, n_frames, fade_frames)]]
+    for name, st, en, fd in spans:
         f0, f1 = round(st * FPS), round(en * FPS)
         nf = max(1, f1 - f0)
         fdn = max(0, min(round(fd * FPS), nf // 4))
-        args += ["-framerate", str(FPS), "-loop", "1", "-i", str(ov / f"{name}.png")]
         for t in tracks:
             if f0 >= t[0]:
-                t[1].append((j, f0, nf, fdn)); t[0] = f0 + nf
+                t[1].append((name, f0, nf, fdn)); t[0] = f0 + nf
                 break
         else:
-            tracks.append([f0 + nf, [(j, f0, nf, fdn)]])
+            tracks.append([f0 + nf, [(name, f0, nf, fdn)]])
+    segdir = ov / "_track"
+    segdir.mkdir(exist_ok=True)
+    enc = ["-c:v", "qtrle", "-pix_fmt", "argb", "-r", str(FPS), "-f", "mov"]
+
+    def seg(src, nframes, fades, path):
+        subprocess.run(["ffmpeg", "-v", "error", "-y"] + src + ["-frames:v", str(nframes), "-vf",
+                        f"format=rgba,setsar=1{fades}"] + enc + [str(path)], check=True)
     for k, (_, segs) in enumerate(tracks):
-        labels, pos = [], 0
-        for q, (j, f0, nf, fdn) in enumerate(segs):
+        parts, pos = [], 0
+        for q, (name, f0, nf, fdn) in enumerate(segs):
             if f0 > pos:   # transparent gap before this page
-                filt.append(f"color=c=black@0.0:s={W}x{H}:r={FPS},format=rgba,trim=end_frame={f0 - pos},setsar=1[g{k}_{q}]")
-                labels.append(f"[g{k}_{q}]")
-            fades = (f",fade=t=in:s=0:n={fdn}:alpha=1,fade=t=out:s={nf - fdn}:n={fdn}:alpha=1" if fdn else "")
-            filt.append(f"[{n + j}:v]format=rgba,trim=end_frame={nf},setpts=N/{FPS}/TB,setsar=1{fades}[p{k}_{q}]")
-            labels.append(f"[p{k}_{q}]")
+                g = segdir / f"t{k}_{q}_gap.mov"
+                seg(["-f", "lavfi", "-i", f"color=c=black@0.0:s={W}x{H}:r={FPS},format=rgba"], f0 - pos, "", g)
+                parts.append(g)
+            fades = f",fade=t=in:s=0:n={fdn}:alpha=1,fade=t=out:s={nf - fdn}:n={fdn}:alpha=1" if fdn else ""
+            pg = segdir / f"t{k}_{q}.mov"
+            seg(["-framerate", str(FPS), "-loop", "1", "-i", str(ov / f"{name}.png")], nf, fades, pg)
+            parts.append(pg)
             pos = f0 + nf
-        filt.append(f"{''.join(labels)}concat=n={len(labels)}:v=1:a=0,setpts=N/{FPS}/TB[trk{k}]")
-        filt.append(f"[{cur}][trk{k}]overlay=0:0:eof_action=pass[t{k}]")
+        lst = segdir / f"t{k}.txt"
+        lst.write_text("".join(f"file '{x}'\n" for x in parts), encoding="utf-8")
+        trk = segdir / f"t{k}.mov"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(trk)],
+                       check=True)
+        args += ["-i", str(trk)]
+        filt.append(f"[{n + k}:v]format=rgba[trk{k}];[{cur}][trk{k}]overlay=0:0:eof_action=pass[t{k}]")
         cur = f"t{k}"
 
     if majd:
         filt.append(f"[{cur}]{fades}[fin]")
         cur = "fin"
     # audio: recitation untouched, only silence padded before and after
-    ai = n + len(spans)
+    ai = n + len(tracks)
     args += ["-i", str(wav)]
     ms = int(intro * 1000)
     filt.append(f"[{ai}:a]adelay={ms}|{ms},apad=whole_dur={total:.3f}[aud]")
