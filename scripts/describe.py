@@ -133,7 +133,7 @@ def main():
     title = title[:100]
 
     desc = [title.replace(" #shorts", ""), "", intro, ""]
-    if chapters:
+    if len(chapters) >= 2:   # a one-part video has no chapter list
         desc += ["الفهرس:"] + chapters + [""]
     desc += [f"التلاوة: {rec}",
              "النص: مصحف المدينة برواية حفص، ويُطابَق آليًا حرفًا بحرف مع مصدرين موثوقين قبل النشر.",

@@ -14,6 +14,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("out"); ap.add_argument("clip"); ap.add_argument("at", type=float)
 ap.add_argument("name"); ap.add_argument("reciter")
 ap.add_argument("--tagline", default=""); ap.add_argument("--font", default="reem")
+ap.add_argument("--label", default="سورة", help="small word above the name")
 ap.add_argument("--sfont", default=None, help="font for the small word سورة (default: same as --font)")
 ap.add_argument("--no-band", dest="band", action="store_false"); ap.add_argument("--duration", default="")
 ap.add_argument("--video", default="", help="video file: duration label is computed from it")
@@ -71,7 +72,7 @@ html,body{{margin:0;width:1280px;height:720px;overflow:hidden;direction:rtl}}
 .dur{{position:absolute;top:28px;right:30px;font-family:A;font-weight:700;font-size:40px;color:#fff;
      background:rgba(0,0,0,.55);padding:2px 24px 10px;border-radius:10px;border-bottom:3px solid #d9ae55}}
 </style></head><body><div class="bg"></div><div class="shade"></div>{band}{dur}
-<canvas id="c" width="1280" height="720" style="position:absolute;inset:0"></canvas><div class="box"><div class="sub">{sub}</div></div><script>const NAME={json.dumps(a.name)};</script>
+<canvas id="c" width="1280" height="720" style="position:absolute;inset:0"></canvas><div class="box"><div class="sub">{sub}</div></div><script>const NAME={json.dumps(a.name)}, LABEL={json.dumps(a.label)};</script>
 </body></html>"""
 pf = out.with_suffix(".html"); pf.write_text(page, encoding="utf-8")
 from playwright.sync_api import sync_playwright
@@ -80,18 +81,18 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width": 1280, "height": 720})
     pg.goto(pf.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
     gap = pg.evaluate("""async () => {
-      await document.fonts.load('178px T', NAME); await document.fonts.load('60px S', 'سورة');
-      if (!document.fonts.check('178px T', NAME) || !document.fonts.check('60px S', 'سورة')) return -999;
+      await document.fonts.load('178px T', NAME); await document.fonts.load('60px S', LABEL);
+      if (!document.fonts.check('178px T', NAME) || !document.fonts.check('60px S', LABEL)) return -999;
       const c = document.getElementById('c'), x = c.getContext('2d');
       x.direction = 'rtl'; x.textAlign = 'center';
       const base = 572;                       // baseline of the big name (sub line sits below)
       x.font = '178px T'; const mn = x.measureText(NAME);
-      x.font = '60px S';  const ms = x.measureText('سورة');
+      x.font = '60px S';  const ms = x.measureText(LABEL);
       const gap = 26;
       const sBase = base - mn.actualBoundingBoxAscent - gap - ms.actualBoundingBoxDescent;
       x.shadowColor = 'rgba(0,0,0,.8)'; x.shadowBlur = 24; x.shadowOffsetY = 4;
       x.font = '178px T'; x.fillStyle = '#fff'; x.fillText(NAME, 640, base);
-      x.shadowBlur = 12; x.font = '60px S'; x.fillStyle = '#f3e3b5'; x.fillText('سورة', 640, sBase);
+      x.shadowBlur = 12; x.font = '60px S'; x.fillStyle = '#f3e3b5'; x.fillText(LABEL, 640, sBase);
       // verify: bottom of سورة ink is above top of name ink
       return (base - mn.actualBoundingBoxAscent) - (sBase + ms.actualBoundingBoxDescent);
     }""")
