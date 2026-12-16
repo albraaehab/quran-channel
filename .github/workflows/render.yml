@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main            # latest scene usage, not the state at dispatch time
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -55,5 +57,17 @@ jobs:
           git config user.email "albraaehab@users.noreply.github.com"
           git add raw/clips/library.json raw/clips/rejected.json
           git diff --cached --quiet && exit 0
-          git commit -m "Scene usage: ${{ inputs.spec }}"
-          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
+          cp raw/clips/library.json /tmp/lib_run.json
+          git commit -qm "Scene usage: ${{ inputs.spec }}"
+          vid=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "${{ inputs.spec }}")
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python scripts/merge_usage.py /tmp/lib_run.json "$vid"
+            git add raw/clips/library.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "Scene usage: ${{ inputs.spec }}"
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "could not save scene usage"; exit 1
