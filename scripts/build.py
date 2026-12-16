@@ -525,7 +525,7 @@ def compose(ep, ref, ov, out, wav, ts):
         cur = f"t{k}"
 
     if majd:
-        filt.append(f"[{cur}]{fades}[fin]")
+        filt.append(f"[{cur}]null[fin]")   # (was a leftover per-page fade string that broke long majd videos)
         cur = "fin"
     # audio: recitation untouched, only silence padded before and after
     ai = n + len(tracks)
