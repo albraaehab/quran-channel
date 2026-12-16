@@ -407,9 +407,9 @@ def compose(ep, ref, ov, out, wav, ts):
         if s["clip_start"] + seg > probe_duration(clip) + 0.01:
             # short clip: play forward then backward (ping-pong) so the motion stays continuous, never a hard jump
             clip = pingpong(clip, s["clip_start"])
-            args += ["-stream_loop", "-1", "-t", f"{seg:.3f}", "-i", str(clip)]
+            args += ["-threads", "2", "-stream_loop", "-1", "-t", f"{seg:.3f}", "-i", str(clip)]   # few decoder threads per scene: less memory
         else:
-            args += ["-ss", str(s["clip_start"]), "-t", f"{seg:.3f}", "-i", str(clip)]
+            args += ["-threads", "2", "-ss", str(s["clip_start"]), "-t", f"{seg:.3f}", "-i", str(clip)]
         if ep.get("style") == "majd":   # scene plays inside the frame's window
             import style_majd as SM
             wx, wy, ww, wh = SM.LAYOUTS[ep.get("layout", "arch")]["win"]
