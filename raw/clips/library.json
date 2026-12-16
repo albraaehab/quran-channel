@@ -1897,7 +1897,13 @@
    "trees"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "short_019_23-26_minshawi",
+    "start": 0,
+    "end": 12.68
+   }
+  ]
  },
  "px157730": {
   "file": "raw/clips/px157730.mp4",
@@ -1988,7 +1994,13 @@
    "trees"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "short_019_23-26_minshawi",
+    "start": 0,
+    "end": 19.43
+   }
+  ]
  },
  "px356398": {
   "file": "raw/clips/px356398.mp4",
@@ -2006,7 +2018,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "short_019_23-26_minshawi",
+    "start": 0.0,
+    "end": 13.83
+   }
+  ]
  },
  "px174860": {
   "file": "raw/clips/px174860.mp4",
@@ -2042,7 +2060,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": []
+  "used": [
+   {
+    "episode": "short_019_23-26_minshawi",
+    "start": 0.0,
+    "end": 26.06
+   }
+  ]
  },
  "px37088": {
   "file": "raw/clips/px37088.mp4",
