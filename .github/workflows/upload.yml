@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: "Render run id"
+        description: "Render run id, or local:<episode id> for a video kept in publish/<id>/"
         required: true
       privacy:
         description: "private, unlisted or public (ignored when publish_at is set)"
@@ -27,7 +27,15 @@ jobs:
       - name: Fetch the render
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh run download "${{ inputs.run_id }}" -R "$GITHUB_REPOSITORY" -n video -D out && find out -type f
+        run: |
+          r="${{ inputs.run_id }}"
+          if [ "${r#local:}" != "$r" ]; then
+            id="${r#local:}"; mkdir -p "out/$id"
+            cp "publish/$id/$id.mp4" "publish/$id/title.txt" "publish/$id/description.txt" "out/$id/"
+          else
+            gh run download "$r" -R "$GITHUB_REPOSITORY" -n video -D out
+          fi
+          find out -type f
       - name: Upload to YouTube
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
