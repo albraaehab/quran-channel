@@ -3,7 +3,7 @@
 Usage: python3 scripts/describe.py episodes/x.json  -> build/<id>/title.txt, description.txt (also printed)
 Rules: Quran text quoted in descriptions is copied from the reference text (never typed); scenes under CC BY are
 credited (title, author, license, link) as their license requires; chapters are added for multi-part videos."""
-import json, re, subprocess, sys
+import json, re, re, subprocess, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import library as L
@@ -89,7 +89,7 @@ def main():
             t += dur(f) if f.exists() else part_len(base | p)
             rep = ROOT / "build" / pid / "report.json"
             if rep.exists():
-                used += [s.get("clip", "").split("/")[-1].rsplit(".", 1)[0] for s in json.load(open(rep))["scenes"]]
+                used += [s.get("clip", "").split("/")[-1].rsplit(".", 1)[0] for s in json.load(open(rep)).get("scenes", [])]
         ss = {p["surah"] for p in spec["parts"]}
         if len(ss) == 1:   # one surah split into parts (a new scene every part): name it as the whole range
             p0 = spec["parts"][0]
@@ -104,7 +104,7 @@ def main():
     else:
         rep = out_dir / "report.json"
         if rep.exists():
-            used = [s.get("clip", "").split("/")[-1].rsplit(".", 1)[0] for s in json.load(open(rep))["scenes"]]
+            used = [s.get("clip", "").split("/")[-1].rsplit(".", 1)[0] for s in json.load(open(rep)).get("scenes", [])]
         parts_txt = rng(spec)
 
     # title: reciter | surah | kind of video | channel  (the order the user chose)
@@ -137,12 +137,12 @@ def main():
         desc += ["الفهرس:"] + chapters + [""]
     desc += [f"التلاوة: {rec}",
              "النص: مصحف المدينة برواية حفص، ويُطابَق آليًا حرفًا بحرف مع مصدرين موثوقين قبل النشر.",
-             "معاني الكلمات: التفسير الميسر." if base.get("meanings") or not style else None,
+             "معاني الكلمات: التفسير الميسر." if (base.get("meanings") or (not style and "repeat" not in spec)) else None,
              "المشاهد: تصوير حقيقي للطبيعة، بلا أي مشاهد مولّدة.", "", SCHEDULE]
     # no credit lines: only scenes whose license needs none are used (library.FREE)
     names = [p["surah_name"] for p in spec.get("parts", [spec])]
     first = "قبل_النوم" if style == "sleep" else "الختمة_المرتلة" if style == "khatma" else f"سورة_{names[0]}"
-    tags = ["#القرآن_الكريم", "#" + first.replace(" ", "_"), tag(rec.split()[-1])]
+    tags = ["#القرآن_الكريم", "#" + first.replace(" ", "_"), tag(re.sub(r"\s*\(.*?\)", "", rec).split()[-1])]
     desc += ["", " ".join(tags)]
     cr = credits(dict.fromkeys(used))   # only older videos still hold CC BY scenes; their credit goes at the very bottom
     if cr:
