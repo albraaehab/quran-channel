@@ -184,11 +184,11 @@ def main():
     import library as L
     lib = L.load()
     if "clip" not in ep:
-        name, st = L.pick(lib, ep["tags"], total, set(), ep["id"])
+        name, st = L.pick(lib, ep["tags"], total, set(), ep["id"], main=ep.get("main"))
         ep["clip"], ep["clip_start"] = lib[name]["file"], st
-    name = Path(ep["clip"]).stem
-    L.ensure_file(lib, name)
-    L.check_scene(lib, name, ep.get("clip_start", 0), total, ep["id"])
+    clip_name = Path(ep["clip"]).stem
+    L.ensure_file(lib, clip_name)
+    L.check_scene(lib, clip_name, ep.get("clip_start", 0), total, ep["id"])
     bgclip = B.pingpong(ROOT / ep["clip"], ep.get("clip_start", 0), total)
     vargs = ["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-t", f"{total:.3f}", "-i", str(bgclip)]
     vf = [f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
@@ -211,7 +211,7 @@ def main():
     print(f"✅ الفيديو اتركّب: {out} ({total:.1f}ث)")
     verify(out, segs, place, total)
     if "--final" in sys.argv:
-        L.record(lib, ep["id"], [(name, ep.get("clip_start", 0), lib[name]["duration"])])
+        L.record(lib, ep["id"], [(clip_name, ep.get("clip_start", 0), lib[clip_name]["duration"])])
         print("✅ المكتبة: اتسجل استخدام المشهد للفيديو ده")
         subprocess.run([sys.executable, str(ROOT / "scripts/watermark.py"), str(out)], check=True)
     (build / "report.json").write_text(json.dumps({"id": ep["id"], "video": str(out),
