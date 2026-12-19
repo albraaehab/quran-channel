@@ -1,0 +1,23 @@
+name: status
+run-name: status
+# Reads the state of channel videos (privacy, schedule, views, blocking). Read-only.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Video ids separated by spaces"
+        required: true
+permissions:
+  contents: read
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Video status
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python scripts/yt_status.py ${{ inputs.ids }}
