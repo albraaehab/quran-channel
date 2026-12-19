@@ -18,13 +18,14 @@
    "from_ayah": 68,
    "to_ayah": 69,
    "tags": [
-    "rain"
+    "stream"
    ],
    "main": [
-    "rain",
-    "storm_sky"
+    "stream",
+    "waterfall",
+    "river"
    ],
-   "why": "الماء الذي تشربون من المزن"
+   "why": "الماء الذي تشربون: ماء عذب جارٍ"
   },
   {
    "from_ayah": 70,
