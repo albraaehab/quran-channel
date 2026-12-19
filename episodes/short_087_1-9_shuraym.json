@@ -1,0 +1,90 @@
+{
+ "id": "short_087_1-9_shuraym",
+ "surah": 87,
+ "surah_name": "الأعلى",
+ "reciter_id": 10,
+ "reciter_name": "سعود الشريم",
+ "audio": "raw/shuraym_87.mp3",
+ "timings": "raw/rec_10_87.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 1,
+ "ayah_to": 9,
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 3,
+   "tags": [
+    "sky"
+   ],
+   "main": [
+    "sky",
+    "cloud_sea"
+   ],
+   "why": "سبح اسم ربك الأعلى"
+  },
+  {
+   "from_ayah": 4,
+   "to_ayah": 4,
+   "tags": [
+    "field"
+   ],
+   "main": [
+    "field"
+   ],
+   "why": "أخرج المرعى"
+  },
+  {
+   "from_ayah": 5,
+   "to_ayah": 5,
+   "tags": [
+    "barren"
+   ],
+   "main": [
+    "barren"
+   ],
+   "why": "غثاءً أحوى"
+  },
+  {
+   "from_ayah": 6,
+   "to_ayah": 9,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun"
+   ],
+   "why": "سنقرئك فلا تنسى"
+  }
+ ],
+ "meanings": {
+  "3": [
+   [
+    [
+     2
+    ],
+    "قدَّر جميع المقدرات"
+   ]
+  ],
+  "4": [
+   [
+    [
+     3
+    ],
+    "الكلأ الأخضر"
+   ]
+  ],
+  "5": [
+   [
+    [
+     2,
+     3
+    ],
+    "هشيمًا جافًا متغيرًا إلى السَّواد"
+   ]
+  ]
+ }
+}

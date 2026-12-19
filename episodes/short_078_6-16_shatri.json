@@ -1,0 +1,210 @@
+{
+ "id": "short_078_6-16_shatri",
+ "surah": 78,
+ "surah_name": "النبأ",
+ "reciter_id": 4,
+ "reciter_name": "أبو بكر الشاطري",
+ "audio": "raw/shatri_78.mp3",
+ "timings": "raw/rec_4_78.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 6,
+ "ayah_to": 16,
+ "scenes": [
+  {
+   "from_ayah": 6,
+   "to_ayah": 6,
+   "tags": [
+    "plain"
+   ],
+   "main": [
+    "plain",
+    "desert"
+   ],
+   "why": "الأرض مهادًا"
+  },
+  {
+   "from_ayah": 7,
+   "to_ayah": 7,
+   "tags": [
+    "mountain"
+   ],
+   "main": [
+    "mountain"
+   ],
+   "why": "الجبال أوتادًا"
+  },
+  {
+   "from_ayah": 8,
+   "to_ayah": 9,
+   "tags": [
+    "lake"
+   ],
+   "main": [
+    "lake"
+   ],
+   "why": "أزواجًا ونومكم سباتًا: سكون"
+  },
+  {
+   "from_ayah": 10,
+   "to_ayah": 10,
+   "tags": [
+    "night_sky"
+   ],
+   "main": [
+    "night_sky",
+    "moon"
+   ],
+   "why": "الليل لباسًا"
+  },
+  {
+   "from_ayah": 11,
+   "to_ayah": 11,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun"
+   ],
+   "why": "النهار معاشًا"
+  },
+  {
+   "from_ayah": 12,
+   "to_ayah": 12,
+   "tags": [
+    "sky"
+   ],
+   "main": [
+    "sky"
+   ],
+   "why": "سبعًا شدادًا"
+  },
+  {
+   "from_ayah": 13,
+   "to_ayah": 13,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun"
+   ],
+   "why": "سراجًا وهاجًا"
+  },
+  {
+   "from_ayah": 14,
+   "to_ayah": 14,
+   "tags": [
+    "rain"
+   ],
+   "main": [
+    "rain"
+   ],
+   "why": "المعصرات ماءً ثجاجًا"
+  },
+  {
+   "from_ayah": 15,
+   "to_ayah": 15,
+   "tags": [
+    "crops"
+   ],
+   "main": [
+    "crops"
+   ],
+   "why": "حبًا ونباتًا"
+  },
+  {
+   "from_ayah": 16,
+   "to_ayah": 16,
+   "tags": [
+    "forest"
+   ],
+   "main": [
+    "forest"
+   ],
+   "why": "جنات ألفافًا"
+  }
+ ],
+ "meanings": {
+  "6": [
+   [
+    [
+     4
+    ],
+    "ممهدة لكم كالفراش"
+   ]
+  ],
+  "7": [
+   [
+    [
+     2
+    ],
+    "رواسي"
+   ]
+  ],
+  "9": [
+   [
+    [
+     3
+    ],
+    "راحة لأبدانكم"
+   ]
+  ],
+  "10": [
+   [
+    [
+     3
+    ],
+    "تَلْبَسكم ظلمته وتغشاكم"
+   ]
+  ],
+  "11": [
+   [
+    [
+     3
+    ],
+    "تنتشرون فيه لمعاشكم"
+   ]
+  ],
+  "12": [
+   [
+    [
+     4
+    ],
+    "متينة البناء محكمة الخلق"
+   ]
+  ],
+  "13": [
+   [
+    [
+     3
+    ],
+    "وقَّادًا مضيئًا"
+   ]
+  ],
+  "14": [
+   [
+    [
+     3
+    ],
+    "السحب الممطرة"
+   ],
+   [
+    [
+     5
+    ],
+    "منصَبّا بكثرة"
+   ]
+  ],
+  "16": [
+   [
+    [
+     2
+    ],
+    "ملتفة بعضها ببعض"
+   ]
+  ]
+ }
+}

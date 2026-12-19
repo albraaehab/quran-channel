@@ -1,0 +1,79 @@
+{
+ "id": "short_056_68-72_tunaiji",
+ "surah": 56,
+ "surah_name": "الواقعة",
+ "reciter_id": 161,
+ "reciter_name": "خليفة الطنيجي",
+ "audio": "raw/tunaiji_56.mp3",
+ "timings": "raw/rec_161_56.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 68,
+ "ayah_to": 72,
+ "scenes": [
+  {
+   "from_ayah": 68,
+   "to_ayah": 69,
+   "tags": [
+    "rain"
+   ],
+   "main": [
+    "rain",
+    "storm_sky"
+   ],
+   "why": "الماء الذي تشربون من المزن"
+  },
+  {
+   "from_ayah": 70,
+   "to_ayah": 70,
+   "tags": [
+    "sea"
+   ],
+   "main": [
+    "sea",
+    "rough_sea"
+   ],
+   "why": "أجاجًا"
+  },
+  {
+   "from_ayah": 71,
+   "to_ayah": 72,
+   "tags": [
+    "fire"
+   ],
+   "main": [
+    "fire"
+   ],
+   "why": "النار التي تورون"
+  }
+ ],
+ "meanings": {
+  "69": [
+   [
+    [
+     4
+    ],
+    "السحاب"
+   ]
+  ],
+  "70": [
+   [
+    [
+     4
+    ],
+    "شديد الملوحة"
+   ]
+  ],
+  "71": [
+   [
+    [
+     4
+    ],
+    "توقدون"
+   ]
+  ]
+ }
+}

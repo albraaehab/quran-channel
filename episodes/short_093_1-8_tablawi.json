@@ -1,0 +1,90 @@
+{
+ "id": "short_093_1-8_tablawi",
+ "surah": 93,
+ "surah_name": "الضحى",
+ "reciter_id": 11,
+ "reciter_name": "محمد محمود الطبلاوي",
+ "audio": "raw/tablawi_93.mp3",
+ "timings": "raw/rec_11_93.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 1,
+ "ayah_to": 8,
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 1,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun"
+   ],
+   "why": "والضحى"
+  },
+  {
+   "from_ayah": 2,
+   "to_ayah": 2,
+   "tags": [
+    "night_sky"
+   ],
+   "main": [
+    "night_sky",
+    "moon"
+   ],
+   "why": "والليل إذا سجى"
+  },
+  {
+   "from_ayah": 3,
+   "to_ayah": 5,
+   "tags": [
+    "sky"
+   ],
+   "main": [
+    "sky"
+   ],
+   "why": "ما ودعك ربك"
+  },
+  {
+   "from_ayah": 6,
+   "to_ayah": 8,
+   "tags": [
+    "field"
+   ],
+   "main": [
+    "field",
+    "flowers"
+   ],
+   "why": "فآوى فهدى فأغنى"
+  }
+ ],
+ "meanings": {
+  "2": [
+   [
+    [
+     3
+    ],
+    "سكن بالخلق واشتد ظلامه"
+   ]
+  ],
+  "3": [
+   [
+    [
+     5
+    ],
+    "وما أبغضك"
+   ]
+  ],
+  "8": [
+   [
+    [
+     2
+    ],
+    "فقيرًا"
+   ]
+  ]
+ }
+}

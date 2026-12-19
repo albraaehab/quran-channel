@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "raw"
 API = "https://api.quran.com/api/v4"
 NAMES = {2: "abdulbasit", 3: "sudais", 4: "shatri", 5: "rifai", 6: "husary", 7: "afasy", 9: "minshawi",
-         10: "shuraym", 97: "dussary", 161: "tunaiji"}
+         10: "shuraym", 11: "tablawi", 8: "minshawi_mujawwad", 97: "dussary", 161: "tunaiji"}
 
 
 def get(url):
