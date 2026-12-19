@@ -107,6 +107,7 @@ def main():
             used = [s.get("clip", "").split("/")[-1].rsplit(".", 1)[0] for s in json.load(open(rep)).get("scenes", [])]
         parts_txt = rng(spec)
 
+    parts_txt = base.get("title_mid", parts_txt)   # a hand-written middle part for long compilations
     # title: reciter | surah | kind of video | channel  (the order the user chose)
     CH = "أفلا يتفكرون"
     if style == "sleep" and spec.get("kind") == "before_sleep":
