@@ -1,0 +1,93 @@
+{
+ "id": "short_050_9-11_dussary",
+ "surah": 50,
+ "surah_name": "ق",
+ "reciter_id": 97,
+ "reciter_name": "ياسر الدوسري",
+ "audio": "raw/dussary_50.mp3",
+ "timings": "raw/rec_97_50.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 9,
+ "ayah_to": 11,
+ "scenes": [
+  {
+   "from_ayah": 9,
+   "to_ayah": 9,
+   "tags": [
+    "rain"
+   ],
+   "main": [
+    "rain"
+   ],
+   "why": "ماءً مباركًا"
+  },
+  {
+   "from_ayah": 10,
+   "to_ayah": 10,
+   "tags": [
+    "palm"
+   ],
+   "main": [
+    "palm"
+   ],
+   "why": "النخل باسقات"
+  },
+  {
+   "from_ayah": 11,
+   "to_ayah": 11,
+   "tags": [
+    "crops"
+   ],
+   "main": [
+    "crops",
+    "field"
+   ],
+   "why": "رزقًا للعباد"
+  }
+ ],
+ "meanings": {
+  "9": [
+   [
+    [
+     5
+    ],
+    "كثير المنافع"
+   ],
+   [
+    [
+     9,
+     10
+    ],
+    "وحب الزرع المحصود"
+   ]
+  ],
+  "10": [
+   [
+    [
+     2
+    ],
+    "طِوالا"
+   ],
+   [
+    [
+     4,
+     5
+    ],
+    "طلع متراكب بعضه فوق بعض"
+   ]
+  ],
+  "11": [
+   [
+    [
+     6,
+     7
+    ],
+    "قد أجدبت وقحطت"
+   ]
+  ]
+ }
+}

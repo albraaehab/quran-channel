@@ -1,0 +1,66 @@
+{
+ "id": "short_067_15-16_afasy",
+ "surah": 67,
+ "surah_name": "الملك",
+ "reciter_id": 7,
+ "reciter_name": "مشاري راشد العفاسي",
+ "audio": "raw/afasy_67.mp3",
+ "timings": "raw/rec_7_67.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 15,
+ "ayah_to": 16,
+ "scenes": [
+  {
+   "from_ayah": 15,
+   "to_ayah": 15,
+   "tags": [
+    "field"
+   ],
+   "main": [
+    "field",
+    "mountain"
+   ],
+   "why": "الأرض ذلولًا فامشوا في مناكبها"
+  },
+  {
+   "from_ayah": 16,
+   "to_ayah": 16,
+   "tags": [
+    "storm_sky"
+   ],
+   "main": [
+    "storm_sky",
+    "storm"
+   ],
+   "why": "فإذا هي تمور"
+  }
+ ],
+ "meanings": {
+  "15": [
+   [
+    [
+     6
+    ],
+    "سهلة ممهدة"
+   ],
+   [
+    [
+     9
+    ],
+    "نواحيها وجوانبها"
+   ]
+  ],
+  "16": [
+   [
+    [
+     11
+    ],
+    "تضطرب بكم"
+   ]
+  ]
+ }
+}
