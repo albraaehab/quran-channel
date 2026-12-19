@@ -373,7 +373,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_078_6-16_shatri",
+    "start": 0.0,
+    "end": 6.53
+   }
+  ],
   "main": "forest"
  },
  "px368458": {
@@ -2425,7 +2431,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_078_6-16_shatri",
+    "start": 0.0,
+    "end": 4.9
+   }
+  ],
   "main": "moon"
  },
  "px2144": {
@@ -2967,7 +2979,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_078_6-16_shatri",
+    "start": 0.0,
+    "end": 5.96
+   }
+  ],
   "main": "desert"
  },
  "px277310": {
@@ -3095,7 +3113,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_078_6-16_shatri",
+    "start": 0.0,
+    "end": 9.23
+   }
+  ],
   "main": "lake"
  },
  "px203872": {
@@ -3467,7 +3491,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_078_6-16_shatri",
+    "start": 0.0,
+    "end": 6.48
+   }
+  ],
   "main": "crops"
  },
  "px167647": {
@@ -3700,7 +3730,13 @@
    "day"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_078_6-16_shatri",
+    "start": 0.0,
+    "end": 6.86
+   }
+  ],
   "main": "sky"
  },
  "px45901": {
@@ -3920,7 +3956,13 @@
    "cold"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_078_6-16_shatri",
+    "start": 0.0,
+    "end": 4.27
+   }
+  ],
   "main": "mountain"
  },
  "px353078": {
@@ -4279,6 +4321,11 @@
     "episode": "018_kahf_minshawi",
     "start": 0.0,
     "end": 53.09
+   },
+   {
+    "episode": "short_078_6-16_shatri",
+    "start": 53.09,
+    "end": 60.0
    }
   ],
   "main": "rain"
@@ -4563,7 +4610,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_078_6-16_shatri",
+    "start": 0.0,
+    "end": 6.15
+   }
+  ],
   "main": "sun"
  },
  "px25082": {
@@ -4607,7 +4660,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_078_6-16_shatri",
+    "start": 0.0,
+    "end": 6.2
+   }
+  ],
   "main": "sun"
  },
  "px9041": {
