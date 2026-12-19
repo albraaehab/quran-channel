@@ -13,7 +13,7 @@ for n in names:
     if not t.exists():
         f = L.ROOT / c["file"]
         if c.get("thumb"):
-            subprocess.run(["curl", "-sS", "--max-time", "30", "-o", str(out / f"{n}_src.jpg"), c["thumb"]])
+            subprocess.run(["curl", "-sS", "--max-time", "30", "-o", str(out / f"{n}_src.jpg"), c["thumb"]]); __import__("time").sleep(1.5)
             src = ["-i", str(out / f"{n}_src.jpg")]
         elif f.exists():
             src = ["-ss", "2", "-i", str(f)]
