@@ -295,7 +295,8 @@ def find_pause(ep, raw, a):
     around the timed boundary and take the center of the LONGEST quiet stretch (the breath between two ayat is
     longer than any gap inside a word). The caller then checks the cut point is silent."""
     import numpy as np
-    words = lambda k: [w for w in raw[k]["segments"] if len(w) >= 3]
+    # word timings when the source has them, else the ayah's own start/end (some recitations come without word segments)
+    words = lambda k: [w for w in raw[k].get("segments", []) if len(w) >= 3] or [[1, raw[k]["timestamp_from"], raw[k]["timestamp_to"]]]
     lo, hi = words(a)[-1][2] / 1000 - 0.6, words(a + 1)[0][1] / 1000 + 0.8
     x = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-ss", f"{lo:.3f}", "-t", f"{hi - lo:.3f}",
                       "-i", str(ROOT / ep["audio"]), "-ac", "1", "-ar", "8000", "-f", "f32le", "-"]), dtype=np.float32)
@@ -333,7 +334,7 @@ def prepare_audio(ep, ref, build):
         die("التوقيتات مش مغطية كل الآيات")
     first, last = min(ref), max(ref)
     src_dur = probe_duration(ROOT / ep["audio"])
-    words = lambda a: [w for w in raw[a]["segments"] if len(w) >= 3]
+    words = lambda a: [w for w in raw[a].get("segments", []) if len(w) >= 3] or [[1, raw[a]["timestamp_from"], raw[a]["timestamp_to"]]]
     cut0 = 0.0 if first == 1 else find_pause(ep, raw, first - 1)
     cut1 = src_dur if last + 1 not in raw else find_pause(ep, raw, last)
     wav = build / "recitation.wav"
