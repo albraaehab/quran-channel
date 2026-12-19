@@ -389,6 +389,43 @@ def pingpong(clip, start, need=None):
     return out
 
 
+def photo_cycle(clip, at, period=120):
+    """A still frame of a real clip with a slow breathing zoom (in, then out), `period` seconds, loops seamlessly."""
+    out = ROOT / "build/_cache" / f"{clip.stem}_photo_{at}_{W}x{H}.mp4"
+    if out.exists():
+        return out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    still = out.with_suffix(".png")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(at), "-i", str(clip), "-frames:v", "1", "-vf",
+                    f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2}", str(still)], check=True)
+    n = period * FPS
+    z = f"1+0.06*(1-cos(2*PI*on/{n}))/2"      # 1.00 -> 1.06 -> 1.00 over one period: no jump at the loop point
+    tmp = out.with_suffix(".part.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(still), "-vf",
+                    f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},format=yuv420p",
+                    "-frames:v", str(n), "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-g", str(FPS), str(tmp)], check=True)
+    tmp.replace(out)
+    return out
+
+
+def loopfade_cycle(clip, at, fade=2.0):
+    """The clip played forward only; its end dissolves into its start, so looping it never shows a jump or reverse motion."""
+    out = ROOT / "build/_cache" / f"{clip.stem}_loop_{at}_{W}x{H}.mp4"
+    if out.exists():
+        return out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    d = probe_duration(clip) - at
+    fit = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=yuv420p,setpts=PTS-STARTPTS"
+    f = (f"[0:v]{fit}[a];[1:v]{fit}[b];[a][b]xfade=transition=fade:duration={fade}:offset={d - fade:.3f},"
+         f"trim=start={fade}:end={d:.3f},setpts=PTS-STARTPTS[v]")
+    tmp = out.with_suffix(".part.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(at), "-i", str(clip), "-ss", str(at), "-i", str(clip), "-an",
+                    "-filter_complex", f, "-map", "[v]",
+                    "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-g", str(FPS), str(tmp)], check=True)
+    tmp.replace(out)
+    return out
+
+
 def compose(ep, ref, ov, out, wav, ts):
     intro, outro, xf = ep["intro_seconds"], ep["outro_seconds"], ep["crossfade"]
     audio_dur = probe_duration(wav)
@@ -426,7 +463,12 @@ def compose(ep, ref, ov, out, wav, ts):
     for i, (s, (a, b)) in enumerate(zip(ep["scenes"], bounds)):
         seg = (b - a) + (xf if i < len(bounds) - 1 else 0)
         clip = ROOT / s["clip"]
-        if s["clip_start"] + seg > probe_duration(clip) + 0.01:
+        mode = s.get("bg_mode", ep.get("bg_mode"))
+        if mode in ("photo", "loopfade"):
+            # sleep backgrounds: a still frame with a very slow zoom, or the clip looped forward with a soft seam
+            clip = photo_cycle(clip, s["clip_start"]) if mode == "photo" else loopfade_cycle(clip, s["clip_start"])
+            args += ["-threads", "2", "-stream_loop", "-1", "-t", f"{seg:.3f}", "-i", str(clip)]
+        elif s["clip_start"] + seg > probe_duration(clip) + 0.01:
             # short clip: play forward then backward (ping-pong) so the motion stays continuous, never a hard jump
             clip = pingpong(clip, s["clip_start"])
             args += ["-threads", "2", "-stream_loop", "-1", "-t", f"{seg:.3f}", "-i", str(clip)]   # few decoder threads per scene: less memory
