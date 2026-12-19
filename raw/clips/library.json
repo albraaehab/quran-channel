@@ -2101,7 +2101,13 @@
    "trees"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_050_9-11_dussary",
+    "start": 0.0,
+    "end": 6.97
+   }
+  ],
   "main": "palm"
  },
  "px7446": {
@@ -2137,7 +2143,13 @@
    "trees"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_055_1-13_sudais",
+    "start": 0.0,
+    "end": 9.96
+   }
+  ],
   "main": "palm"
  },
  "px336427": {
@@ -3139,7 +3151,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_055_1-13_sudais",
+    "start": 0.0,
+    "end": 14.74
+   }
+  ],
   "main": "cloud_sea"
  },
  "px168787": {
@@ -3324,7 +3342,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_067_15-16_afasy",
+    "start": 0.0,
+    "end": 17.15
+   }
+  ],
   "main": "mountain"
  },
  "px207309": {
@@ -3412,7 +3436,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_055_1-13_sudais",
+    "start": 0.0,
+    "end": 5.3
+   }
+  ],
   "main": "crops"
  },
  "px121875": {
@@ -3591,7 +3621,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_055_1-13_sudais",
+    "start": 0.0,
+    "end": 4.53
+   }
+  ],
   "main": "sun"
  },
  "px204006": {
@@ -3677,7 +3713,13 @@
    "day"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_055_1-13_sudais",
+    "start": 0.0,
+    "end": 12.32
+   }
+  ],
   "main": "sky"
  },
  "px226573": {
@@ -3696,7 +3738,13 @@
    "day"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_067_15-16_afasy",
+    "start": 0.0,
+    "end": 15.12
+   }
+  ],
   "main": "storm_sky"
  },
  "px133254": {
@@ -4048,7 +4096,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_050_9-11_dussary",
+    "start": 0.0,
+    "end": 16.07
+   }
+  ],
   "main": "field"
  },
  "px21530": {
@@ -4086,7 +4140,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_055_1-13_sudais",
+    "start": 0.0,
+    "end": 4.74
+   }
+  ],
   "main": "forest"
  },
  "px372048": {
@@ -4148,7 +4208,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_050_9-11_dussary",
+    "start": 0.0,
+    "end": 14.0
+   }
+  ],
   "main": "rain"
  },
  "px98243": {

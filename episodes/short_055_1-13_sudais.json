@@ -12,7 +12,7 @@
  "meanings_source": "التفسير الميسر",
  "format": "vertical",
  "ayah_from": 1,
- "ayah_to": 13,
+ "ayah_to": 12,
  "scenes": [
   {
    "from_ayah": 1,
@@ -79,17 +79,6 @@
     "crops"
    ],
    "why": "والحب ذو العصف"
-  },
-  {
-   "from_ayah": 13,
-   "to_ayah": 13,
-   "tags": [
-    "flowers"
-   ],
-   "main": [
-    "flowers"
-   ],
-   "why": "فبأي آلاء ربكما"
   }
  ],
  "meanings": {
