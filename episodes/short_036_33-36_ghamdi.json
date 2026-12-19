@@ -1,0 +1,91 @@
+{
+ "id": "short_036_33-36_ghamdi",
+ "surah": 36,
+ "surah_name": "يس",
+ "reciter_id": "mq30",
+ "reciter_name": "سعد الغامدي",
+ "audio": "raw/ghamdi_36.mp3",
+ "timings": "raw/rec_mq30_36.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 33,
+ "ayah_to": 36,
+ "scenes": [
+  {
+   "from_ayah": 33,
+   "to_ayah": 33,
+   "tags": [
+    "barren"
+   ],
+   "main": [
+    "barren",
+    "desert"
+   ],
+   "why": "الأرض الميتة أحييناها"
+  },
+  {
+   "from_ayah": 34,
+   "to_ayah": 34,
+   "tags": [
+    "palm"
+   ],
+   "main": [
+    "palm"
+   ],
+   "why": "جنات من نخيل وأعناب"
+  },
+  {
+   "from_ayah": 35,
+   "to_ayah": 35,
+   "tags": [
+    "waterfall"
+   ],
+   "main": [
+    "waterfall",
+    "stream"
+   ],
+   "why": "وفجرنا فيها من العيون"
+  },
+  {
+   "from_ayah": 36,
+   "to_ayah": 36,
+   "tags": [
+    "flowers"
+   ],
+   "main": [
+    "flowers",
+    "field"
+   ],
+   "why": "سبحان الذي خلق الأزواج كلها"
+  }
+ ],
+ "meanings": {
+  "33": [
+   [
+    [
+     4
+    ],
+    "التي لا نبات فيها"
+   ]
+  ],
+  "34": [
+   [
+    [
+     10
+    ],
+    "عيون المياه"
+   ]
+  ],
+  "36": [
+   [
+    [
+     4
+    ],
+    "الأصناف"
+   ]
+  ]
+ }
+}

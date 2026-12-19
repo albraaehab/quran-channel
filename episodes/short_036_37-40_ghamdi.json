@@ -1,0 +1,91 @@
+{
+ "id": "short_036_37-40_ghamdi",
+ "surah": 36,
+ "surah_name": "يس",
+ "reciter_id": "mq30",
+ "reciter_name": "سعد الغامدي",
+ "audio": "raw/ghamdi_36.mp3",
+ "timings": "raw/rec_mq30_36.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 37,
+ "ayah_to": 40,
+ "scenes": [
+  {
+   "from_ayah": 37,
+   "to_ayah": 37,
+   "tags": [
+    "night_sky"
+   ],
+   "main": [
+    "night_sky",
+    "storm_sky"
+   ],
+   "why": "الليل نسلخ منه النهار"
+  },
+  {
+   "from_ayah": 38,
+   "to_ayah": 38,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun"
+   ],
+   "why": "والشمس تجري لمستقر لها"
+  },
+  {
+   "from_ayah": 39,
+   "to_ayah": 39,
+   "tags": [
+    "moon"
+   ],
+   "main": [
+    "moon"
+   ],
+   "why": "والقمر قدرناه منازل"
+  },
+  {
+   "from_ayah": 40,
+   "to_ayah": 40,
+   "tags": [
+    "sky"
+   ],
+   "main": [
+    "sky",
+    "cloud_sea"
+   ],
+   "why": "كل في فلك يسبحون"
+  }
+ ],
+ "meanings": {
+  "37": [
+   [
+    [
+     4
+    ],
+    "ننزع"
+   ]
+  ],
+  "39": [
+   [
+    [
+     6,
+     7
+    ],
+    "مثل عِذْق النخلة المتقوس"
+   ]
+  ],
+  "40": [
+   [
+    [
+     15
+    ],
+    "فلك"
+   ]
+  ]
+ }
+}

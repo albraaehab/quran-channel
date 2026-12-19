@@ -1,0 +1,125 @@
+{
+ "id": "short_055_5-12_islamsobhi",
+ "surah": 55,
+ "surah_name": "الرحمن",
+ "reciter_id": "mq253",
+ "reciter_name": "إسلام صبحي",
+ "audio": "raw/islamsobhi_55.mp3",
+ "timings": "raw/rec_mq253_55.json",
+ "intro_seconds": 0.6,
+ "outro_seconds": 1.5,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "ayah_from": 5,
+ "ayah_to": 12,
+ "scenes": [
+  {
+   "from_ayah": 5,
+   "to_ayah": 5,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun"
+   ],
+   "why": "الشمس والقمر بحسبان"
+  },
+  {
+   "from_ayah": 6,
+   "to_ayah": 6,
+   "tags": [
+    "forest"
+   ],
+   "main": [
+    "forest"
+   ],
+   "why": "والنجم والشجر يسجدان"
+  },
+  {
+   "from_ayah": 7,
+   "to_ayah": 9,
+   "tags": [
+    "sky"
+   ],
+   "main": [
+    "sky",
+    "cloud_sea"
+   ],
+   "why": "والسماء رفعها"
+  },
+  {
+   "from_ayah": 10,
+   "to_ayah": 11,
+   "tags": [
+    "palm"
+   ],
+   "main": [
+    "palm"
+   ],
+   "why": "فيها فاكهة والنخل"
+  },
+  {
+   "from_ayah": 12,
+   "to_ayah": 12,
+   "tags": [
+    "crops"
+   ],
+   "main": [
+    "crops",
+    "flowers"
+   ],
+   "why": "والحب ذو العصف والريحان"
+  }
+ ],
+ "meanings": {
+  "5": [
+   [
+    [
+     3
+    ],
+    "بحساب متقن"
+   ]
+  ],
+  "7": [
+   [
+    [
+     4
+    ],
+    "العدل"
+   ]
+  ],
+  "10": [
+   [
+    [
+     3
+    ],
+    "الخلق"
+   ]
+  ],
+  "11": [
+   [
+    [
+     4,
+     5
+    ],
+    "ذات الأوعية التي يكون منها الثمر"
+   ]
+  ],
+  "12": [
+   [
+    [
+     2,
+     3
+    ],
+    "ذو القشر"
+   ],
+   [
+    [
+     4
+    ],
+    "كل نبت طيب الرائحة"
+   ]
+  ]
+ }
+}
