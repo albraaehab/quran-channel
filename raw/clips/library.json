@@ -1452,7 +1452,13 @@
    "dark"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_036_37-40_ghamdi",
+    "start": 0.0,
+    "end": 9.7
+   }
+  ],
   "main": "storm_sky"
  },
  "px127468": {
@@ -2652,7 +2658,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_093_1-8_tablawi",
+    "start": 0.0,
+    "end": 12.81
+   }
+  ],
   "main": "sky"
  },
  "px18390": {
@@ -2671,7 +2683,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_087_1-9_shuraym",
+    "start": 0.0,
+    "end": 11.0
+   }
+  ],
   "main": "cloud_sea"
  },
  "px25477": {
@@ -2783,7 +2801,13 @@
    "mountain"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_087_1-9_shuraym",
+    "start": 0.0,
+    "end": 8.54
+   }
+  ],
   "main": "cloud_sea"
  },
  "px313145": {
@@ -3841,7 +3865,13 @@
    "day"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_036_37-40_ghamdi",
+    "start": 0.0,
+    "end": 11.0
+   }
+  ],
   "main": "sky"
  },
  "px106963": {
@@ -4197,6 +4227,11 @@
     "episode": "short_050_9-11_dussary",
     "start": 0.0,
     "end": 16.07
+   },
+   {
+    "episode": "short_087_1-9_shuraym",
+    "start": 16.07,
+    "end": 23.04
    }
   ],
   "main": "field"
@@ -4217,7 +4252,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_093_1-8_tablawi",
+    "start": 0.0,
+    "end": 12.0
+   }
+  ],
   "main": "flowers"
  },
  "px117841": {
@@ -4524,6 +4565,11 @@
     "episode": "short_050_6-8_dussary",
     "start": 0.0,
     "end": 8.24
+   },
+   {
+    "episode": "short_036_37-40_ghamdi",
+    "start": 8.24,
+    "end": 18.0
    }
   ],
   "main": "sun"
@@ -4544,7 +4590,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_093_1-8_tablawi",
+    "start": 0.0,
+    "end": 7.46
+   }
+  ],
   "main": "sun"
  },
  "px348904": {
@@ -4618,6 +4670,11 @@
     "episode": "short_088_17-22_minshawi",
     "start": 0.0,
     "end": 15.15
+   },
+   {
+    "episode": "short_087_1-9_shuraym",
+    "start": 15.15,
+    "end": 41.79
    }
   ],
   "main": "sun"
@@ -4787,6 +4844,11 @@
     "episode": "short_067_3-5_afasy",
     "start": 0.0,
     "end": 21.11
+   },
+   {
+    "episode": "short_093_1-8_tablawi",
+    "start": 21.11,
+    "end": 24.37
    }
   ],
   "main": "night_sky"
@@ -4806,170 +4868,9 @@
    "moon",
    "sky"
   ],
-  "reviewed": false,
-  "used": []
- },
- "px147996": {
-  "file": "raw/clips/px147996.mp4",
-  "duration": 19.0,
-  "source": "Pixabay",
-  "pixabay_id": 147996,
-  "title": "moon, full moon, ocean, sea, wave, water, night, moonlight, reflection, horizon, night sky, star, seascape, nature, tranquility, serene, darkness, blue, ripple, moonlit",
-  "page": "https://pixabay.com/videos/id-147996/",
-  "license": "Pixabay Content License",
-  "artist": "u_9akpgfw036",
-  "thumb": "https://cdn.pixabay.com/video/2023/01/26/147996-793140610_large.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "sky"
-  ],
-  "reviewed": false,
-  "used": []
- },
- "px188300": {
-  "file": "raw/clips/px188300.mp4",
-  "duration": 79.0,
-  "source": "Pixabay",
-  "pixabay_id": 188300,
-  "title": "fantasy, moon, full moon, river, waterfall, forest, night, landscape, magical, fairytale, zebra, reflection, rock, glowing, water, blue, purple, illustration, fantasy landscape, relaxation, screensaver",
-  "page": "https://pixabay.com/videos/id-188300/",
-  "license": "Pixabay Content License",
-  "artist": "Monk_Vadim",
-  "thumb": "https://cdn.pixabay.com/video/2023/11/07/188300-882243078_medium.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "sky"
-  ],
-  "reviewed": false,
-  "used": []
- },
- "px132728": {
-  "file": "raw/clips/px132728.mp4",
-  "duration": 50.0,
-  "source": "Pixabay",
-  "pixabay_id": 132728,
-  "title": "moon, field, fog, mist, spooky, halloween, terror, horror, night, eerie, gloomy, dark, cloudy, landscape, full-moon, haunting, atmospheric, scary, chilling, ominous",
-  "page": "https://pixabay.com/videos/id-132728/",
-  "license": "Pixabay Content License",
-  "artist": "AndersonCampos",
-  "thumb": "https://cdn.pixabay.com/video/2022/09/27/132728-754563743_large.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "sky"
-  ],
-  "reviewed": false,
-  "used": []
- },
- "px3068": {
-  "file": "raw/clips/px3068.mp4",
-  "duration": 10.0,
-  "source": "Pixabay",
-  "pixabay_id": 3068,
-  "title": "smoke, rising, mist, blue, ethereal, vapor, swirl, dark, atmospheric, motion, ghostly, cloud, wispy, floating, dreamlike, hazy, shadowy, smooth, billowing, soft",
-  "page": "https://pixabay.com/videos/id-3068/",
-  "license": "Pixabay Content License",
-  "artist": "TH-DARK-Media",
-  "thumb": "https://cdn.pixabay.com/video/2016/05/08/3068-165796695_large.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "sky"
-  ],
-  "reviewed": false,
-  "used": []
- },
- "px11349": {
-  "file": "raw/clips/px11349.mp4",
-  "duration": 30.0,
-  "source": "Pixabay",
-  "pixabay_id": 11349,
-  "title": "elephant, hot-air-balloon, lighthouse, moon, full-moon, sky, cloud, coast, ocean, horizon, surreal, fantasy, floating, flight, dusk, landscape, giant-moon, dream, digital-composite, orange",
-  "page": "https://pixabay.com/videos/id-11349/",
-  "license": "Pixabay Content License",
-  "artist": "PIRO4D",
-  "thumb": "https://cdn.pixabay.com/video/2017/08/12/11349-229874094_large.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "sky"
-  ],
-  "reviewed": false,
-  "used": []
- },
- "px23567": {
-  "file": "raw/clips/px23567.mp4",
-  "duration": 22.0,
-  "source": "Pixabay",
-  "pixabay_id": 23567,
-  "title": "clouds, stars, full-moon, night-sky, light, mood, landscape, mountains, timelapse, moonlight, darkness, sky, atmosphere, night, nature, outdoors, peaceful, scenic, tranquil, majestic",
-  "page": "https://pixabay.com/videos/id-23567/",
-  "license": "Pixabay Content License",
-  "artist": "adege",
-  "thumb": "https://cdn.pixabay.com/video/2019/05/12/23567-335833141_medium.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "sky"
-  ],
-  "reviewed": false,
-  "used": []
- },
- "px253684": {
-  "file": "raw/clips/px253684.mp4",
-  "duration": 11.0,
-  "source": "Pixabay",
-  "pixabay_id": 253684,
-  "title": "mysterious, moon, clouds, fast moving, spooky, full moon",
-  "page": "https://pixabay.com/videos/id-253684/",
-  "license": "Pixabay Content License",
-  "artist": "josepht_007",
-  "thumb": "https://cdn.pixabay.com/video/2025/01/20/253684_medium.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "sky"
-  ],
-  "reviewed": false,
-  "used": []
- },
- "px295216": {
-  "file": "raw/clips/px295216.mp4",
-  "duration": 10.0,
-  "source": "Pixabay",
-  "pixabay_id": 295216,
-  "title": "sunset, sunset time lapse, plymouth, uk, devon, the barbican, the barbican plymouth",
-  "page": "https://pixabay.com/videos/id-295216/",
-  "license": "Pixabay Content License",
-  "artist": "davidsonvideography",
-  "thumb": "https://cdn.pixabay.com/video/2025/08/03/295216_large.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "sky"
-  ],
-  "reviewed": false,
-  "used": []
- },
- "px236691": {
-  "file": "raw/clips/px236691.mp4",
-  "duration": 12.0,
-  "source": "Pixabay",
-  "pixabay_id": 236691,
-  "title": "night, sky, cloud, moonlight, moon, coast, beach hut, coastline, ocean, horizon, timelapse, moving cloud, storm cloud, dark, blue, architecture, coastal, weather, illumination, seaside",
-  "page": "https://pixabay.com/videos/id-236691/",
-  "license": "Pixabay Content License",
-  "artist": "Whitechappel79",
-  "thumb": "https://cdn.pixabay.com/video/2024/10/17/236691_large.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "sky"
-  ],
-  "reviewed": false,
-  "used": []
+  "reviewed": true,
+  "used": [],
+  "main": "moon"
  },
  "px368313": {
   "file": "raw/clips/px368313.mp4",
@@ -4986,26 +4887,9 @@
    "moon",
    "sky"
   ],
-  "reviewed": false,
-  "used": []
- },
- "px343300": {
-  "file": "raw/clips/px343300.mp4",
-  "duration": 27.0,
-  "source": "Pixabay",
-  "pixabay_id": 343300,
-  "title": "cherry, blossom, spring, nature, bloom, bud, petal, flower, timelapse, branch, white, timelapse, botany, flora, seasonal, delicate, budding, growth, plant, horticulture",
-  "page": "https://pixabay.com/videos/id-343300/",
-  "license": "Pixabay Content License",
-  "artist": "adege",
-  "thumb": "https://cdn.pixabay.com/video/2026/03/30/343300_medium.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "sky"
-  ],
-  "reviewed": false,
-  "used": []
+  "reviewed": true,
+  "used": [],
+  "main": "moon"
  },
  "px319666": {
   "file": "raw/clips/px319666.mp4",
@@ -5022,8 +4906,15 @@
    "moon",
    "sky"
   ],
-  "reviewed": false,
-  "used": []
+  "reviewed": true,
+  "used": [
+   {
+    "episode": "short_036_37-40_ghamdi",
+    "start": 0.0,
+    "end": 8.52
+   }
+  ],
+  "main": "moon"
  },
  "px141426": {
   "file": "raw/clips/px141426.mp4",
@@ -5040,8 +4931,9 @@
    "moon",
    "sky"
   ],
-  "reviewed": false,
-  "used": []
+  "reviewed": true,
+  "used": [],
+  "main": "beach"
  },
  "px257182": {
   "file": "raw/clips/px257182.mp4",
@@ -5058,8 +4950,9 @@
    "moon",
    "sky"
   ],
-  "reviewed": false,
-  "used": []
+  "reviewed": true,
+  "used": [],
+  "main": "moon"
  },
  "px291400": {
   "file": "raw/clips/px291400.mp4",
@@ -5076,80 +4969,9 @@
    "moon",
    "sky"
   ],
-  "reviewed": false,
-  "used": []
- },
- "px226330": {
-  "file": "raw/clips/px226330.mp4",
-  "duration": 15.0,
-  "source": "Pixabay",
-  "pixabay_id": 226330,
-  "title": "sunset, twilight, cloud, storm-cloud, cumulonimbus, cloudscape, sky, crescent-moon, horizon, landscape, countryside, field, rural, weather, evening, dusk, time-lapse, wide-shot, blue, orange",
-  "page": "https://pixabay.com/videos/id-226330/",
-  "license": "Pixabay Content License",
-  "artist": "DancingSky",
-  "thumb": "https://cdn.pixabay.com/video/2024/08/14/226330_medium.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "sky"
-  ],
-  "reviewed": false,
-  "used": []
- },
- "px333645": {
-  "file": "raw/clips/px333645.mp4",
-  "duration": 20.0,
-  "source": "Pixabay",
-  "pixabay_id": 333645,
-  "title": "moon, lunar, obloka, sky, night, star",
-  "page": "https://pixabay.com/videos/id-333645/",
-  "license": "Pixabay Content License",
-  "artist": "olenchic",
-  "thumb": "https://cdn.pixabay.com/video/2026/02/09/333645_large.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "sky"
-  ],
-  "reviewed": false,
-  "used": []
- },
- "px1051": {
-  "file": "raw/clips/px1051.mp4",
-  "duration": 10.0,
-  "source": "Pixabay",
-  "pixabay_id": 1051,
-  "title": "sky, moon, daytime, blue, cloud, wispy-cloud, daytime-moon, atmosphere, celestial, lunar, nature, weather, drifting-cloud, tranquil, open-sky, sunlight, white-cloud, minimalism, outdoor, clear-weather",
-  "page": "https://pixabay.com/videos/id-1051/",
-  "license": "Pixabay Content License",
-  "artist": "Coverr-Free-Footage",
-  "thumb": "https://cdn.pixabay.com/video/2015/10/16/1051-142623928_large.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "clouds"
-  ],
-  "reviewed": false,
-  "used": []
- },
- "px11324": {
-  "file": "raw/clips/px11324.mp4",
-  "duration": 30.0,
-  "source": "Pixabay",
-  "pixabay_id": 11324,
-  "title": "hot-air-balloon, airship, lighthouse, moon, full-moon, sea, horizon, cloud, sky, dusk, fantasy, surrealism, vintage, propeller, flight, digital-composite, landscape, orange, black-and-white, nautical",
-  "page": "https://pixabay.com/videos/id-11324/",
-  "license": "Pixabay Content License",
-  "artist": "PIRO4D",
-  "thumb": "https://cdn.pixabay.com/video/2017/08/11/11324-229392551_large.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "clouds"
-  ],
-  "reviewed": false,
-  "used": []
+  "reviewed": true,
+  "used": [],
+  "main": "moon"
  },
  "px145093": {
   "file": "raw/clips/px145093.mp4",
@@ -5166,26 +4988,9 @@
    "moon",
    "clouds"
   ],
-  "reviewed": false,
-  "used": []
- },
- "px192385": {
-  "file": "raw/clips/px192385.mp4",
-  "duration": 78.0,
-  "source": "Pixabay",
-  "pixabay_id": 192385,
-  "title": "fantasy, beautiful wallpaper, landscape, waterfall, river, cavern, mountain, rock, forest, moon, cloud, mist, glow, twilight, purple, pink, orange, nature, digital-art, background, screensaver",
-  "page": "https://pixabay.com/videos/id-192385/",
-  "license": "Pixabay Content License",
-  "artist": "Monk_Vadim",
-  "thumb": "https://cdn.pixabay.com/video/2023/12/07/192385-892475235_medium.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "clouds"
-  ],
-  "reviewed": false,
-  "used": []
+  "reviewed": true,
+  "used": [],
+  "main": "moon"
  },
  "px11103": {
   "file": "raw/clips/px11103.mp4",
@@ -5202,25 +5007,8 @@
    "moon",
    "clouds"
   ],
-  "reviewed": false,
-  "used": []
- },
- "px184384": {
-  "file": "raw/clips/px184384.mp4",
-  "duration": 79.0,
-  "source": "Pixabay",
-  "pixabay_id": 184384,
-  "title": "unicorn, foal, fantasy, fairy-tale, castle, flower, meadow, moon, beautiful wallpaper, night, cloud, purple, white, magic, mythical, landscape, illustration, digital-art, screensaver, wallpaper, loop",
-  "page": "https://pixabay.com/videos/id-184384/",
-  "license": "Pixabay Content License",
-  "artist": "Monk_Vadim",
-  "thumb": "https://cdn.pixabay.com/video/2023/10/10/184384-873181599_medium.jpg",
-  "tags": [
-   "night",
-   "moon",
-   "clouds"
-  ],
-  "reviewed": false,
-  "used": []
+  "reviewed": true,
+  "used": [],
+  "main": "moon"
  }
 }

@@ -569,10 +569,12 @@ def verify_audio(wav, out, audio_dur, delay_ms):
     a = src[: sr * 10]
     lags = range(0, int(sr * 1.0))
     scores = [float(np.dot(a, got[l:l + len(a)])) for l in lags]
-    lag = lags[int(np.argmax(scores))] - int(sr * 0.5) if delay_ms >= 500 else lags[int(np.argmax(scores))]
+    start = delay_ms / 1000 - max(0, delay_ms / 1000 - 0.5)   # where the recitation should begin in `got`
+    found = lags[int(np.argmax(scores))]
+    lag = found - int(sr * start)
     if abs(lag) > sr * 0.05:
         die(f"التلاوة مزاحة عن مكانها ({lag / sr:.3f}ث)")
-    got = got[lag + int(sr * 0.5):][: len(src)] if delay_ms >= 500 else got[lag:][: len(src)]
+    got = got[found:][: len(src)]
     if len(got) < len(src) - sr * 0.03:
         die(f"التلاوة في الفيديو أقصر من الأصل ({len(got)/sr:.2f} مقابل {len(src)/sr:.2f})")
     n = len(got)

@@ -6,13 +6,13 @@
  "reciter_name": "سعود الشريم",
  "audio": "raw/shuraym_87.mp3",
  "timings": "raw/rec_10_87.json",
- "intro_seconds": 0.6,
- "outro_seconds": 1.5,
+ "intro_seconds": 0.4,
+ "outro_seconds": 0.3,
  "crossfade": 1.0,
  "meanings_source": "التفسير الميسر",
  "format": "vertical",
  "ayah_from": 1,
- "ayah_to": 8,
+ "ayah_to": 19,
  "scenes": [
   {
    "from_ayah": 1,
@@ -28,29 +28,18 @@
   },
   {
    "from_ayah": 4,
-   "to_ayah": 4,
-   "tags": [
-    "field"
-   ],
-   "main": [
-    "field"
-   ],
-   "why": "أخرج المرعى"
-  },
-  {
-   "from_ayah": 5,
    "to_ayah": 5,
    "tags": [
-    "barren"
+    "field"
    ],
    "main": [
-    "barren"
+    "field"
    ],
-   "why": "غثاءً أحوى"
+   "why": "أخرج المرعى فجعله غثاءً أحوى"
   },
   {
    "from_ayah": 6,
-   "to_ayah": 8,
+   "to_ayah": 13,
    "tags": [
     "sun"
    ],
@@ -58,6 +47,18 @@
     "sun"
    ],
    "why": "سنقرئك فلا تنسى"
+  },
+  {
+   "from_ayah": 14,
+   "to_ayah": 19,
+   "tags": [
+    "cloud_sea"
+   ],
+   "main": [
+    "cloud_sea",
+    "sky"
+   ],
+   "why": "قد أفلح من تزكى… والآخرة خير وأبقى"
   }
  ],
  "meanings": {
