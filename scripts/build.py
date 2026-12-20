@@ -246,9 +246,10 @@ def render_overlays(ep, ref, outdir):
                 box = pg.eval_on_selector(".wrap", measure)
                 hb = pg.eval_on_selector(".head", "e => e.getBoundingClientRect().bottom") if vertical else 0
                 lo, hi = (SM.LAYOUTS[ep.get("layout", "arch")]["text"][0] - 1, SM.LAYOUTS[ep.get("layout", "arch")]["text"][1] + 1) if majd else (hb + 10, H - (480 if vertical else 100))
-                if vertical:   # a long ayah on a short: smaller text until it fits between the header and the bottom
-                    fs = 80
-                    while (box[0] < lo - 1 or box[1] > hi) and fs > 46:
+                if not majd:   # a very long ayah (e.g. 2:282): smaller text until it fits the safe area
+                    fs = int(float(pg.eval_on_selector(".ayah", "e => getComputedStyle(e).fontSize").replace("px", "")))
+                    floor = 46 if vertical else 30
+                    while (box[0] < lo - 1 or box[1] > hi) and fs > floor:
                         fs -= 4
                         pg.evaluate(f"document.querySelectorAll('.ayah').forEach(e => e.style.fontSize = '{fs}px')")
                         box = pg.eval_on_selector(".wrap", measure)
