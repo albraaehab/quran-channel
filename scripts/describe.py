@@ -41,6 +41,24 @@ def part_len(ep):
     return ep["intro_seconds"] + (c1 - c0) + ep["outro_seconds"]
 
 
+def scene_chapters(ep, t0):
+    """Chapter lines for each scene of a part: the moment its first ayah starts on the video timeline."""
+    import build as B
+    from fetch_surah import NAMES
+    rec = ep["reciter_id"]
+    ep.setdefault("audio", f"raw/{NAMES.get(rec, rec)}_{ep['surah']}.mp3")
+    ep.setdefault("timings", f"raw/rec_{rec}_{ep['surah']}.json")
+    raw = B.load_timings(ep)
+    a0 = ep.get("ayah_from", 1)
+    c0 = 0.0 if a0 == 1 else B.find_pause(ep, raw, a0 - 1)
+    out = []
+    for k, sc in enumerate(ep["scenes"]):
+        at = 0.0 if k == 0 else ep["intro_seconds"] + raw[sc["from_ayah"]]["timestamp_from"] / 1000 - c0
+        rng_ = f"{sc['from_ayah']}–{sc['to_ayah']}".translate(AR) if sc["from_ayah"] != sc["to_ayah"] else str(sc["from_ayah"]).translate(AR)
+        out.append(f"{ts(t0 + at)} {ep['surah_name']} {rng_}: {sc['why']}")
+    return out
+
+
 def ts(sec):
     sec = int(sec)
     return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}" if sec >= 3600 else f"{sec // 60:02d}:{sec % 60:02d}"
@@ -84,14 +102,20 @@ def main():
             label = {255: "آية الكرسي"}.get(p.get("ayah_from")) if p["surah"] == 2 and p.get("ayah_from") == p.get("ayah_to") else None
             if p["surah"] == 2 and p.get("ayah_from") == 285:
                 label = "خواتيم سورة البقرة"
-            chapters.append(f"{ts(t)} {label or rng(p)}")
+            if style == "khatma" and len(p.get("scenes", [])) > 1:
+                # long khatma parts: one chapter per section (where the scene changes), so the timeline is split by topic
+                chapters += scene_chapters(base | p, t)
+            else:
+                chapters.append(f"{ts(t)} {label or rng(p)}")
             f = ROOT / "build" / pid / f"{pid}.mp4"
             t += dur(f) if f.exists() else part_len(base | p)
             rep = ROOT / "build" / pid / "report.json"
             if rep.exists():
                 used += [s.get("clip", "").split("/")[-1].rsplit(".", 1)[0] for s in json.load(open(rep)).get("scenes", [])]
         ss = {p["surah"] for p in spec["parts"]}
-        if len(ss) == 1:   # one surah split into parts (a new scene every part): name it as the whole range
+        if style == "khatma":   # topic chapters already made; the summary names each part
+            parts_txt = "، ".join(rng(p) for p in spec["parts"])
+        elif len(ss) == 1:   # one surah split into parts (a new scene every part): name it as the whole range
             p0 = spec["parts"][0]
             whole = {"surah": p0["surah"], "surah_name": p0["surah_name"], "ayah_from": spec["parts"][0].get("ayah_from", 1),
                      "ayah_to": spec["parts"][-1].get("ayah_to")}

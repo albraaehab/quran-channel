@@ -1,0 +1,26 @@
+name: update
+run-name: update ${{ inputs.pairs }}
+# Replaces video descriptions on the channel. pairs: "VIDEO_ID=episode_id VIDEO_ID=episode_id" (text from publish/<episode>/description.txt)
+on:
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: "VIDEO_ID=episode_id ..."
+        required: true
+permissions:
+  contents: read
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update descriptions
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          for p in ${{ inputs.pairs }}; do
+            python scripts/yt_update.py "${p%%=*}" "publish/${p#*=}/description.txt"
+          done

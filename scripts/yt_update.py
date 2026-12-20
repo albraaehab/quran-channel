@@ -1,0 +1,16 @@
+"""Replace the description of an uploaded video (keeps its title, tags and category).
+python scripts/yt_update.py VIDEO_ID DESCRIPTION_FILE"""
+import json, sys, urllib.request
+sys.path.insert(0, __import__("os").path.dirname(__file__))
+from yt_upload import token
+
+vid, f = sys.argv[1], sys.argv[2]
+auth = {"Authorization": f"Bearer {token()}"}
+cur = json.load(urllib.request.urlopen(urllib.request.Request(
+    f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={vid}", headers=auth)))["items"][0]["snippet"]
+body = {"id": vid, "snippet": {k: cur[k] for k in ("title", "categoryId", "tags", "defaultLanguage", "defaultAudioLanguage") if k in cur}}
+body["snippet"]["description"] = open(f, encoding="utf-8").read().strip()[:5000]
+req = urllib.request.Request("https://www.googleapis.com/youtube/v3/videos?part=snippet", data=json.dumps(body).encode(),
+                             method="PUT", headers=auth | {"Content-Type": "application/json"})
+urllib.request.urlopen(req).read()
+print("description updated:", vid, cur["title"][:60])
