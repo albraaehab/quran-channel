@@ -1,0 +1,121 @@
+{
+ "id": "khatma_juz05_husary",
+ "base": {
+  "style": "khatma",
+  "series_label": "الختمة المرتلة · الجزء الخامس",
+  "reciter_id": 6,
+  "reciter_name": "محمود خليل الحصري",
+  "intro_seconds": 4.0,
+  "outro_seconds": 3.0,
+  "crossfade": 1.5,
+  "bg_brightness": -0.1,
+  "blur": 7,
+  "group_chars": 230,
+  "preset": "veryfast",
+  "crf": 22,
+  "meanings_source": "التفسير الميسر",
+  "meanings": {}
+ },
+ "parts": [
+  {
+   "surah": 4,
+   "surah_name": "النساء",
+   "ayah_from": 24,
+   "ayah_to": 147,
+   "scenes": [
+    {
+     "from_ayah": 24,
+     "to_ayah": 35,
+     "tags": [
+      "lake"
+     ],
+     "main": [
+      "lake"
+     ],
+     "why": "أحكام النكاح والأسرة"
+    },
+    {
+     "from_ayah": 36,
+     "to_ayah": 42,
+     "tags": [
+      "field"
+     ],
+     "main": [
+      "field",
+      "crops"
+     ],
+     "why": "وبالوالدين إحسانًا"
+    },
+    {
+     "from_ayah": 43,
+     "to_ayah": 57,
+     "tags": [
+      "sky"
+     ],
+     "main": [
+      "sky",
+      "cloud_sea"
+     ],
+     "why": "الطهارة والصلاة"
+    },
+    {
+     "from_ayah": 58,
+     "to_ayah": 70,
+     "tags": [
+      "sun"
+     ],
+     "main": [
+      "sun"
+     ],
+     "why": "أداء الأمانات وطاعة الله ورسوله"
+    },
+    {
+     "from_ayah": 71,
+     "to_ayah": 87,
+     "tags": [
+      "mountain"
+     ],
+     "main": [
+      "mountain"
+     ],
+     "why": "الجهاد والثبات"
+    },
+    {
+     "from_ayah": 88,
+     "to_ayah": 104,
+     "tags": [
+      "plain"
+     ],
+     "main": [
+      "plain",
+      "desert"
+     ],
+     "why": "ألم تكن أرض الله واسعة"
+    },
+    {
+     "from_ayah": 105,
+     "to_ayah": 126,
+     "tags": [
+      "forest"
+     ],
+     "main": [
+      "forest",
+      "flowers"
+     ],
+     "why": "العدل، وملة إبراهيم"
+    },
+    {
+     "from_ayah": 127,
+     "to_ayah": 147,
+     "tags": [
+      "storm_sky"
+     ],
+     "main": [
+      "storm_sky"
+     ],
+     "why": "القيام بالقسط، وصفات المنافقين"
+    }
+   ]
+  }
+ ]
+}
