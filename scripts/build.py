@@ -253,6 +253,9 @@ def render_overlays(ep, ref, outdir):
                         fs -= 4
                         pg.evaluate(f"document.querySelectorAll('.ayah').forEach(e => e.style.fontSize = '{fs}px')")
                         box = pg.eval_on_selector(".wrap", measure)
+                    if box[0] < lo - 1 and box[1] - box[0] <= hi - lo:   # fits in height but sits too high: move it down
+                        pg.evaluate(f"document.querySelector('.wrap').style.transform = 'translateY({lo - box[0] + 2:.0f}px)'")
+                        box = pg.eval_on_selector(".wrap", measure)
                 if box[0] < lo - 1 or box[1] > hi:
                     die(f"نص الآية {int(name[1:])} طالع برّه المساحة الآمنة ({box[0]:.0f}–{box[1]:.0f}، المسموح {lo:.0f}–{hi:.0f})")
                 fam = pg.evaluate("document.fonts.check('92px Q')")
