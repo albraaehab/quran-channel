@@ -1388,7 +1388,13 @@
    "dark"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz05_husary__p01",
+    "start": 0.0,
+    "end": 10.0
+   }
+  ],
   "main": "storm_sky"
  },
  "px379251": {
@@ -2883,7 +2889,13 @@
    "mountain"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz05_husary__p01",
+    "start": 0.0,
+    "end": 12.0
+   }
+  ],
   "main": "mountain"
  },
  "px360527": {
@@ -2901,7 +2913,13 @@
    "mountain"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz05_husary__p01",
+    "start": 0.0,
+    "end": 17.0
+   }
+  ],
   "main": "lake"
  },
  "px371424": {
@@ -3008,6 +3026,11 @@
     "episode": "088_ghashiya_minshawi",
     "start": 0.0,
     "end": 5.96
+   },
+   {
+    "episode": "khatma_juz05_husary__p01",
+    "start": 5.96,
+    "end": 20.0
    }
   ],
   "main": "plain"
@@ -3763,6 +3786,11 @@
     "episode": "short_088_17-22_minshawi",
     "start": 0.0,
     "end": 7.3
+   },
+   {
+    "episode": "khatma_juz05_husary__p01",
+    "start": 7.3,
+    "end": 46.0
    }
   ],
   "main": "sky"
@@ -4302,6 +4330,11 @@
     "episode": "short_087_1-9_shuraym",
     "start": 16.07,
     "end": 23.04
+   },
+   {
+    "episode": "khatma_juz05_husary__p01",
+    "start": 23.04,
+    "end": 39.0
    }
   ],
   "main": "field"
@@ -4611,6 +4644,11 @@
     "episode": "short_055_5-12_islamsobhi",
     "start": 0.0,
     "end": 7.18
+   },
+   {
+    "episode": "khatma_juz05_husary__p01",
+    "start": 7.18,
+    "end": 20.0
    }
   ],
   "main": "flowers"
@@ -4801,6 +4839,11 @@
     "episode": "short_078_6-16_shatri",
     "start": 0.0,
     "end": 6.15
+   },
+   {
+    "episode": "khatma_juz05_husary__p01",
+    "start": 6.15,
+    "end": 16.0
    }
   ],
   "main": "sun"
