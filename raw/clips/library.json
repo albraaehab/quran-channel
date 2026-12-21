@@ -360,6 +360,11 @@
     "episode": "short_078_6-16_minshawi",
     "start": 0.0,
     "end": 11.63
+   },
+   {
+    "episode": "khatma_juz04_husary__p01",
+    "start": 11.63,
+    "end": 28.12
    }
   ],
   "main": "flowers"
@@ -2542,6 +2547,11 @@
     "episode": "short_088_17-22_minshawi",
     "start": 0.0,
     "end": 5.96
+   },
+   {
+    "episode": "khatma_juz04_husary__p01",
+    "start": 5.96,
+    "end": 72.0
    }
   ],
   "main": "plain"
@@ -2909,7 +2919,13 @@
    "mountain"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz04_husary__p02",
+    "start": 0.0,
+    "end": 14.0
+   }
+  ],
   "main": "river"
  },
  "px30850": {
@@ -2935,6 +2951,11 @@
    },
    {
     "episode": "short_002_286_ghamdi",
+    "start": 12.37,
+    "end": 33.0
+   },
+   {
+    "episode": "khatma_juz04_husary__p01",
     "start": 12.37,
     "end": 33.0
    }
@@ -3197,7 +3218,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz04_husary__p02",
+    "start": 0.0,
+    "end": 22.0
+   }
+  ],
   "main": "lake"
  },
  "px178753": {
@@ -3306,7 +3333,13 @@
    "earth"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz04_husary__p01",
+    "start": 0.0,
+    "end": 15.0
+   }
+  ],
   "main": "mountain"
  },
  "px158229": {
@@ -3352,6 +3385,11 @@
   "used": [
    {
     "episode": "short_002_255_islamsobhi",
+    "start": 0.0,
+    "end": 10.0
+   },
+   {
+    "episode": "khatma_juz04_husary__p01",
     "start": 0.0,
     "end": 10.0
    }
@@ -3542,6 +3580,11 @@
     "episode": "short_055_1-13_sudais",
     "start": 0.0,
     "end": 5.3
+   },
+   {
+    "episode": "khatma_juz04_husary__p01",
+    "start": 5.3,
+    "end": 24.0
    }
   ],
   "main": "crops"
@@ -3567,6 +3610,11 @@
     "episode": "short_078_6-16_shatri",
     "start": 0.0,
     "end": 6.48
+   },
+   {
+    "episode": "khatma_juz04_husary__p02",
+    "start": 6.48,
+    "end": 22.0
    }
   ],
   "main": "crops"
@@ -3739,6 +3787,11 @@
     "episode": "short_055_1-13_sudais",
     "start": 0.0,
     "end": 4.53
+   },
+   {
+    "episode": "khatma_juz04_husary__p01",
+    "start": 4.53,
+    "end": 18.0
    }
   ],
   "main": "sun"
@@ -3932,7 +3985,13 @@
    "day"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz04_husary__p01",
+    "start": 0.0,
+    "end": 23.0
+   }
+  ],
   "main": "storm_sky"
  },
  "px200449": {
@@ -4712,6 +4771,11 @@
     "episode": "088_ghashiya_minshawi",
     "start": 0.0,
     "end": 7.3
+   },
+   {
+    "episode": "khatma_juz04_husary__p01",
+    "start": 7.3,
+    "end": 50.0
    }
   ],
   "main": "sky"
@@ -5001,7 +5065,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz04_husary__p01",
+    "start": 0.0,
+    "end": 50.0
+   }
+  ],
   "main": "moon"
  },
  "px11103": {
