@@ -1,0 +1,53 @@
+{
+ "id": "short_002_255_islamsobhi",
+ "surah": 2,
+ "surah_name": "البقرة",
+ "reciter_id": "mq253",
+ "reciter_name": "إسلام صبحي",
+ "audio": "raw/islamsobhi_2.mp3",
+ "timings": "raw/rec_mq253_2.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "ayah_from": 255,
+ "ayah_to": 255,
+ "scenes": [
+  {
+   "from_ayah": 255,
+   "to_ayah": 255,
+   "tags": [
+    "night_sky"
+   ],
+   "main": [
+    "night_sky",
+    "cloud_sea"
+   ],
+   "why": "وسع كرسيه السماوات والأرض"
+  }
+ ],
+ "meanings": {
+  "255": [
+   [
+    [
+     7
+    ],
+    "القائم على كل شيء"
+   ],
+   [
+    [
+     11
+    ],
+    "نعاس"
+   ],
+   [
+    [
+     53
+    ],
+    "ولا يثقله"
+   ]
+  ]
+ }
+}

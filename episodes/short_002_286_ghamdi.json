@@ -1,0 +1,46 @@
+{
+ "id": "short_002_286_ghamdi",
+ "surah": 2,
+ "surah_name": "البقرة",
+ "reciter_id": "mq30",
+ "reciter_name": "سعد الغامدي",
+ "audio": "raw/ghamdi_2.mp3",
+ "timings": "raw/rec_mq30_2.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "ayah_from": 286,
+ "ayah_to": 286,
+ "scenes": [
+  {
+   "from_ayah": 286,
+   "to_ayah": 286,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun"
+   ],
+   "why": "ربنا لا تؤاخذنا… واعف عنا واغفر لنا وارحمنا"
+  }
+ ],
+ "meanings": {
+  "286": [
+   [
+    [
+     17
+    ],
+    "لا تعاقبنا"
+   ],
+   [
+    [
+     27
+    ],
+    "الأعمال الشاقة"
+   ]
+  ]
+ }
+}

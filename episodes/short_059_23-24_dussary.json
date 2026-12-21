@@ -1,0 +1,67 @@
+{
+ "id": "short_059_23-24_dussary",
+ "surah": 59,
+ "surah_name": "الحشر",
+ "reciter_id": 97,
+ "reciter_name": "ياسر الدوسري",
+ "audio": "raw/dussary_59.mp3",
+ "timings": "raw/rec_97_59.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "ayah_from": 23,
+ "ayah_to": 24,
+ "scenes": [
+  {
+   "from_ayah": 23,
+   "to_ayah": 23,
+   "tags": [
+    "cloud_sea"
+   ],
+   "main": [
+    "cloud_sea",
+    "sky"
+   ],
+   "why": "الملك القدوس السلام"
+  },
+  {
+   "from_ayah": 24,
+   "to_ayah": 24,
+   "tags": [
+    "flowers"
+   ],
+   "main": [
+    "flowers",
+    "forest"
+   ],
+   "why": "يسبح له ما في السماوات والأرض"
+  }
+ ],
+ "meanings": {
+  "23": [
+   [
+    [
+     9
+    ],
+    "المنزَّه عن كل نقص"
+   ],
+   [
+    [
+     12
+    ],
+    "الرقيب على كل خلقه"
+   ]
+  ],
+  "24": [
+   [
+    [
+     4
+    ],
+    "المنشئ الموجد"
+   ]
+  ]
+ }
+}
