@@ -1,0 +1,143 @@
+{
+ "id": "khatma_juz06_husary",
+ "base": {
+  "style": "khatma",
+  "series_label": "الختمة المرتلة · الجزء السادس",
+  "reciter_id": 6,
+  "reciter_name": "محمود خليل الحصري",
+  "intro_seconds": 4.0,
+  "outro_seconds": 3.0,
+  "crossfade": 1.5,
+  "bg_brightness": -0.1,
+  "blur": 7,
+  "group_chars": 230,
+  "preset": "veryfast",
+  "crf": 22,
+  "meanings_source": "التفسير الميسر",
+  "meanings": {}
+ },
+ "parts": [
+  {
+   "surah": 4,
+   "surah_name": "النساء",
+   "ayah_from": 148,
+   "ayah_to": 176,
+   "scenes": [
+    {
+     "from_ayah": 148,
+     "to_ayah": 162,
+     "tags": [
+      "sky"
+     ],
+     "main": [
+      "sky",
+      "cloud_sea"
+     ],
+     "why": "لا يحب الله الجهر بالسوء، ورفع عيسى"
+    },
+    {
+     "from_ayah": 163,
+     "to_ayah": 176,
+     "tags": [
+      "sun"
+     ],
+     "main": [
+      "sun"
+     ],
+     "why": "إنا أوحينا إليك كما أوحينا إلى نوح"
+    }
+   ]
+  },
+  {
+   "surah": 5,
+   "surah_name": "المائدة",
+   "ayah_from": 1,
+   "ayah_to": 81,
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 5,
+     "tags": [
+      "field"
+     ],
+     "main": [
+      "field",
+      "crops"
+     ],
+     "why": "أوفوا بالعقود، اليوم أكملت لكم دينكم"
+    },
+    {
+     "from_ayah": 6,
+     "to_ayah": 11,
+     "tags": [
+      "stream"
+     ],
+     "main": [
+      "stream",
+      "river",
+      "waterfall"
+     ],
+     "why": "الوضوء والطهارة"
+    },
+    {
+     "from_ayah": 12,
+     "to_ayah": 26,
+     "tags": [
+      "desert"
+     ],
+     "main": [
+      "desert",
+      "plain"
+     ],
+     "why": "ميثاق بني إسرائيل والتيه"
+    },
+    {
+     "from_ayah": 27,
+     "to_ayah": 40,
+     "tags": [
+      "mountain"
+     ],
+     "main": [
+      "mountain",
+      "barren"
+     ],
+     "why": "ابنا آدم"
+    },
+    {
+     "from_ayah": 41,
+     "to_ayah": 50,
+     "tags": [
+      "lake"
+     ],
+     "main": [
+      "lake"
+     ],
+     "why": "الحكم بما أنزل الله"
+    },
+    {
+     "from_ayah": 51,
+     "to_ayah": 66,
+     "tags": [
+      "cloud_sea"
+     ],
+     "main": [
+      "cloud_sea",
+      "sky"
+     ],
+     "why": "الولاء، ولو أنهم أقاموا التوراة والإنجيل"
+    },
+    {
+     "from_ayah": 67,
+     "to_ayah": 81,
+     "tags": [
+      "sea"
+     ],
+     "main": [
+      "sea"
+     ],
+     "why": "بلّغ ما أنزل إليك"
+    }
+   ]
+  }
+ ]
+}
