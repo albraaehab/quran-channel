@@ -1,0 +1,53 @@
+{
+ "id": "short_089_27-30_minshawi",
+ "surah": 89,
+ "surah_name": "الفجر",
+ "reciter_id": 9,
+ "reciter_name": "محمد صديق المنشاوي",
+ "audio": "raw/minshawi_89.mp3",
+ "timings": "raw/rec_9_89.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "ayah_from": 27,
+ "ayah_to": 30,
+ "scenes": [
+  {
+   "from_ayah": 27,
+   "to_ayah": 28,
+   "tags": [
+    "lake"
+   ],
+   "main": [
+    "lake"
+   ],
+   "why": "يا أيتها النفس المطمئنة"
+  },
+  {
+   "from_ayah": 29,
+   "to_ayah": 30,
+   "tags": [
+    "waterfall"
+   ],
+   "main": [
+    "waterfall",
+    "stream",
+    "flowers"
+   ],
+   "why": "وادخلي جنتي"
+  }
+ ],
+ "meanings": {
+  "27": [
+   [
+    [
+     3
+    ],
+    "المطمئنة إلى ذِكر الله والإيمان به"
+   ]
+  ]
+ }
+}

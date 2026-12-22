@@ -1,0 +1,41 @@
+{
+ "id": "short_002_285_shatri",
+ "surah": 2,
+ "surah_name": "البقرة",
+ "reciter_id": 4,
+ "reciter_name": "أبو بكر الشاطري",
+ "audio": "raw/shatri_2.mp3",
+ "timings": "raw/rec_4_2.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "ayah_from": 285,
+ "ayah_to": 285,
+ "scenes": [
+  {
+   "from_ayah": 285,
+   "to_ayah": 285,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun",
+    "cloud_sea"
+   ],
+   "why": "آمن الرسول… غفرانك ربنا وإليك المصير"
+  }
+ ],
+ "meanings": {
+  "285": [
+   [
+    [
+     1
+    ],
+    "صدَّق وأيقن"
+   ]
+  ]
+ }
+}

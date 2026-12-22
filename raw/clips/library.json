@@ -2844,6 +2844,11 @@
     "episode": "short_087_1-9_shuraym",
     "start": 0.0,
     "end": 8.54
+   },
+   {
+    "episode": "short_002_285_shatri",
+    "start": 8.54,
+    "end": 15.0
    }
   ],
   "main": "cloud_sea"
@@ -3218,7 +3223,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_089_27-30_minshawi",
+    "start": 0.0,
+    "end": 13.0
+   }
+  ],
   "main": "lake"
  },
  "px201424": {
@@ -3919,6 +3930,11 @@
     "episode": "short_078_6-16_shatri",
     "start": 0.0,
     "end": 6.86
+   },
+   {
+    "episode": "short_067_1-4_islamsobhi",
+    "start": 6.86,
+    "end": 18.0
    }
   ],
   "main": "sky"
@@ -4114,7 +4130,13 @@
    "cold"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_067_1-4_islamsobhi",
+    "start": 0.0,
+    "end": 11.01
+   }
+  ],
   "main": "mountain"
  },
  "px330323": {
@@ -4721,6 +4743,11 @@
     "episode": "short_036_37-40_ghamdi",
     "start": 8.24,
     "end": 18.0
+   },
+   {
+    "episode": "short_067_1-4_islamsobhi",
+    "start": 18.0,
+    "end": 31.06
    }
   ],
   "main": "sun"
@@ -5521,7 +5548,13 @@
    "field"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_089_27-30_minshawi",
+    "start": 0.0,
+    "end": 9.74
+   }
+  ],
   "main": "flowers"
  },
  "px86697": {

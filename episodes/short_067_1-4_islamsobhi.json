@@ -1,0 +1,85 @@
+{
+ "id": "short_067_1-4_islamsobhi",
+ "surah": 67,
+ "surah_name": "الملك",
+ "reciter_id": "mq253",
+ "reciter_name": "إسلام صبحي",
+ "audio": "raw/islamsobhi_67.mp3",
+ "timings": "raw/rec_mq253_67.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "ayah_from": 1,
+ "ayah_to": 4,
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 1,
+   "tags": [
+    "cloud_sea"
+   ],
+   "main": [
+    "cloud_sea",
+    "mountain"
+   ],
+   "why": "تبارك الذي بيده الملك"
+  },
+  {
+   "from_ayah": 2,
+   "to_ayah": 2,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun"
+   ],
+   "why": "خلق الموت والحياة"
+  },
+  {
+   "from_ayah": 3,
+   "to_ayah": 4,
+   "tags": [
+    "sky"
+   ],
+   "main": [
+    "sky"
+   ],
+   "why": "سبع سماوات طباقًا، فارجع البصر"
+  }
+ ],
+ "meanings": {
+  "1": [
+   [
+    [
+     5
+    ],
+    "تكاثر خير الله وبرُّه"
+   ]
+  ],
+  "3": [
+   [
+    [
+     5
+    ],
+    "بعضها فوق بعض"
+   ],
+   [
+    [
+     20
+    ],
+    "شقوق أو صدوع"
+   ]
+  ],
+  "4": [
+   [
+    [
+     10
+    ],
+    "متعب كليل"
+   ]
+  ]
+ }
+}
