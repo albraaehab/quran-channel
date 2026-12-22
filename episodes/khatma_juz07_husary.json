@@ -1,0 +1,167 @@
+{
+ "id": "khatma_juz07_husary",
+ "base": {
+  "style": "khatma",
+  "series_label": "الختمة المرتلة · الجزء السابع",
+  "reciter_id": 6,
+  "reciter_name": "محمود خليل الحصري",
+  "intro_seconds": 4.0,
+  "outro_seconds": 3.0,
+  "crossfade": 1.5,
+  "bg_brightness": -0.1,
+  "blur": 7,
+  "group_chars": 230,
+  "preset": "veryfast",
+  "crf": 22,
+  "meanings_source": "التفسير الميسر",
+  "meanings": {}
+ },
+ "parts": [
+  {
+   "surah": 5,
+   "surah_name": "المائدة",
+   "ayah_from": 82,
+   "ayah_to": 120,
+   "scenes": [
+    {
+     "from_ayah": 82,
+     "to_ayah": 88,
+     "tags": [
+      "stream"
+     ],
+     "main": [
+      "stream",
+      "waterfall"
+     ],
+     "why": "تفيض أعينهم من الدمع"
+    },
+    {
+     "from_ayah": 89,
+     "to_ayah": 100,
+     "tags": [
+      "field"
+     ],
+     "main": [
+      "field",
+      "crops"
+     ],
+     "why": "الأيمان والكفارة، وتحريم الخمر"
+    },
+    {
+     "from_ayah": 101,
+     "to_ayah": 108,
+     "tags": [
+      "lake"
+     ],
+     "main": [
+      "lake"
+     ],
+     "why": "لا تسألوا عن أشياء، والوصية"
+    },
+    {
+     "from_ayah": 109,
+     "to_ayah": 120,
+     "tags": [
+      "sky"
+     ],
+     "main": [
+      "sky",
+      "cloud_sea"
+     ],
+     "why": "يوم يجمع الله الرسل، والمائدة"
+    }
+   ]
+  },
+  {
+   "surah": 6,
+   "surah_name": "الأنعام",
+   "ayah_from": 1,
+   "ayah_to": 110,
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 11,
+     "tags": [
+      "night_sky"
+     ],
+     "main": [
+      "night_sky",
+      "sun"
+     ],
+     "why": "جعل الظلمات والنور"
+    },
+    {
+     "from_ayah": 12,
+     "to_ayah": 32,
+     "tags": [
+      "desert"
+     ],
+     "main": [
+      "desert",
+      "plain"
+     ],
+     "why": "قل لمن ما في السماوات والأرض"
+    },
+    {
+     "from_ayah": 33,
+     "to_ayah": 58,
+     "tags": [
+      "sea"
+     ],
+     "main": [
+      "sea",
+      "rough_sea"
+     ],
+     "why": "وعنده مفاتح الغيب"
+    },
+    {
+     "from_ayah": 59,
+     "to_ayah": 73,
+     "tags": [
+      "night_sky"
+     ],
+     "main": [
+      "night_sky",
+      "moon"
+     ],
+     "why": "يعلم ما في البر والبحر"
+    },
+    {
+     "from_ayah": 74,
+     "to_ayah": 83,
+     "tags": [
+      "moon"
+     ],
+     "main": [
+      "moon",
+      "sun"
+     ],
+     "why": "إبراهيم والكوكب والقمر والشمس"
+    },
+    {
+     "from_ayah": 84,
+     "to_ayah": 98,
+     "tags": [
+      "sun"
+     ],
+     "main": [
+      "sun"
+     ],
+     "why": "فالق الإصباح، والشمس والقمر حسبانًا"
+    },
+    {
+     "from_ayah": 99,
+     "to_ayah": 110,
+     "tags": [
+      "palm"
+     ],
+     "main": [
+      "palm",
+      "crops"
+     ],
+     "why": "أنزل من السماء ماءً فأخرجنا به نبات كل شيء"
+    }
+   ]
+  }
+ ]
+}
