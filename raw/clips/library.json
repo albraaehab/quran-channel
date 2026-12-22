@@ -136,6 +136,11 @@
     "episode": "076_insan_abdulbasit",
     "start": 5.81,
     "end": 15.59
+   },
+   {
+    "episode": "khatma_juz07_husary__p02",
+    "start": 15.59,
+    "end": 46.21
    }
   ],
   "main": "night_sky"
@@ -1584,7 +1589,13 @@
    "day"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz07_husary__p02",
+    "start": 0.0,
+    "end": 28.0
+   }
+  ],
   "main": "rough_sea"
  },
  "px296643": {
@@ -3082,6 +3093,11 @@
     "episode": "short_088_17-22_minshawi",
     "start": 0.0,
     "end": 9.68
+   },
+   {
+    "episode": "khatma_juz07_husary__p02",
+    "start": 9.68,
+    "end": 21.0
    }
   ],
   "main": "desert"
@@ -3226,6 +3242,11 @@
   "used": [
    {
     "episode": "short_089_27-30_minshawi",
+    "start": 0.0,
+    "end": 13.0
+   },
+   {
+    "episode": "khatma_juz07_husary__p01",
     "start": 0.0,
     "end": 13.0
    }
@@ -3417,6 +3438,11 @@
     "episode": "short_036_33-36_ghamdi",
     "start": 0.0,
     "end": 8.94
+   },
+   {
+    "episode": "khatma_juz07_husary__p01",
+    "start": 8.94,
+    "end": 20.0
    }
   ],
   "main": "waterfall"
@@ -3933,6 +3959,11 @@
    },
    {
     "episode": "short_067_1-4_islamsobhi",
+    "start": 6.86,
+    "end": 18.0
+   },
+   {
+    "episode": "khatma_juz07_husary__p01",
     "start": 6.86,
     "end": 18.0
    }
@@ -4748,6 +4779,11 @@
     "episode": "short_067_1-4_islamsobhi",
     "start": 18.0,
     "end": 31.06
+   },
+   {
+    "episode": "khatma_juz07_husary__p02",
+    "start": 18.0,
+    "end": 32.0
    }
   ],
   "main": "sun"
@@ -5062,7 +5098,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz07_husary__p02",
+    "start": 0.0,
+    "end": 29.0
+   }
+  ],
   "main": "moon"
  },
  "px368313": {
@@ -5163,7 +5205,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz07_husary__p02",
+    "start": 0.0,
+    "end": 20.0
+   }
+  ],
   "main": "moon"
  },
  "px145093": {
@@ -5328,7 +5376,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz07_husary__p01",
+    "start": 0.0,
+    "end": 40.0
+   }
+  ],
   "main": "field"
  },
  "px89182": {
@@ -5419,7 +5473,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz07_husary__p02",
+    "start": 0.0,
+    "end": 31.0
+   }
+  ],
   "main": "crops"
  },
  "px184811": {
