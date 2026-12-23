@@ -1,0 +1,155 @@
+{
+ "id": "khatma_juz08_husary",
+ "base": {
+  "style": "khatma",
+  "series_label": "الختمة المرتلة · الجزء الثامن",
+  "reciter_id": 6,
+  "reciter_name": "محمود خليل الحصري",
+  "intro_seconds": 4.0,
+  "outro_seconds": 3.0,
+  "crossfade": 1.5,
+  "bg_brightness": -0.1,
+  "blur": 7,
+  "group_chars": 230,
+  "preset": "veryfast",
+  "crf": 22,
+  "meanings_source": "التفسير الميسر",
+  "meanings": {}
+ },
+ "parts": [
+  {
+   "surah": 6,
+   "surah_name": "الأنعام",
+   "ayah_from": 111,
+   "ayah_to": 165,
+   "scenes": [
+    {
+     "from_ayah": 111,
+     "to_ayah": 124,
+     "tags": [
+      "cloud_sea"
+     ],
+     "main": [
+      "cloud_sea",
+      "sky"
+     ],
+     "why": "وتمت كلمة ربك صدقًا وعدلًا"
+    },
+    {
+     "from_ayah": 125,
+     "to_ayah": 140,
+     "tags": [
+      "mountain"
+     ],
+     "main": [
+      "mountain"
+     ],
+     "why": "يشرح صدره للإسلام"
+    },
+    {
+     "from_ayah": 141,
+     "to_ayah": 150,
+     "tags": [
+      "palm"
+     ],
+     "main": [
+      "palm",
+      "crops"
+     ],
+     "why": "جنات معروشات والنخل والزرع"
+    },
+    {
+     "from_ayah": 151,
+     "to_ayah": 165,
+     "tags": [
+      "cloud_sea"
+     ],
+     "main": [
+      "cloud_sea",
+      "sky"
+     ],
+     "why": "الوصايا العشر، إن صلاتي ونسكي"
+    }
+   ]
+  },
+  {
+   "surah": 7,
+   "surah_name": "الأعراف",
+   "ayah_from": 1,
+   "ayah_to": 87,
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 25,
+     "tags": [
+      "forest"
+     ],
+     "main": [
+      "forest",
+      "flowers"
+     ],
+     "why": "آدم في الجنة"
+    },
+    {
+     "from_ayah": 26,
+     "to_ayah": 41,
+     "tags": [
+      "field"
+     ],
+     "main": [
+      "field"
+     ],
+     "why": "لباس التقوى، خذوا زينتكم"
+    },
+    {
+     "from_ayah": 42,
+     "to_ayah": 58,
+     "tags": [
+      "rain"
+     ],
+     "main": [
+      "rain",
+      "storm_sky"
+     ],
+     "why": "يرسل الرياح بشرًا… فأنزلنا به الماء"
+    },
+    {
+     "from_ayah": 59,
+     "to_ayah": 72,
+     "tags": [
+      "rough_sea"
+     ],
+     "main": [
+      "rough_sea",
+      "sea"
+     ],
+     "why": "نوح وهود"
+    },
+    {
+     "from_ayah": 73,
+     "to_ayah": 79,
+     "tags": [
+      "mountain"
+     ],
+     "main": [
+      "mountain",
+      "desert"
+     ],
+     "why": "صالح والناقة، تنحتون الجبال بيوتًا"
+    },
+    {
+     "from_ayah": 80,
+     "to_ayah": 87,
+     "tags": [
+      "barren"
+     ],
+     "main": [
+      "barren",
+      "desert"
+     ],
+     "why": "لوط وشعيب"
+    }
+   ]
+  }
+ ]
+}
