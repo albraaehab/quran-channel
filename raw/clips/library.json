@@ -2455,7 +2455,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz08_husary__p01",
+    "start": 0.0,
+    "end": 10.0
+   }
+  ],
   "main": "mountain"
  },
  "px2145": {
@@ -3123,6 +3129,11 @@
     "episode": "short_078_6-16_shatri",
     "start": 0.0,
     "end": 5.96
+   },
+   {
+    "episode": "khatma_juz08_husary__p02",
+    "start": 5.96,
+    "end": 13.0
    }
   ],
   "main": "desert"
@@ -3219,6 +3230,11 @@
     "episode": "short_088_17-22_minshawi",
     "start": 0.0,
     "end": 6.07
+   },
+   {
+    "episode": "khatma_juz08_husary__p02",
+    "start": 6.07,
+    "end": 45.0
    }
   ],
   "main": "mountain"
@@ -3348,6 +3364,11 @@
     "episode": "short_055_1-13_sudais",
     "start": 0.0,
     "end": 14.74
+   },
+   {
+    "episode": "khatma_juz08_husary__p01",
+    "start": 14.74,
+    "end": 21.0
    }
   ],
   "main": "cloud_sea"
@@ -3991,6 +4012,11 @@
     "episode": "short_055_1-13_sudais",
     "start": 0.0,
     "end": 12.32
+   },
+   {
+    "episode": "khatma_juz08_husary__p01",
+    "start": 12.32,
+    "end": 20.0
    }
   ],
   "main": "sky"
@@ -4253,7 +4279,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz08_husary__p02",
+    "start": 0.0,
+    "end": 10.0
+   }
+  ],
   "main": "rough_sea"
  },
  "px4006": {
@@ -5024,7 +5056,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz08_husary__p02",
+    "start": 0.0,
+    "end": 10.0
+   }
+  ],
   "main": "storm_sky"
  },
  "px42396": {
@@ -5436,7 +5474,13 @@
    "crops"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz08_husary__p02",
+    "start": 0.0,
+    "end": 28.0
+   }
+  ],
   "main": "flowers"
  },
  "px216584": {
@@ -5454,7 +5498,13 @@
    "crops"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz08_husary__p02",
+    "start": 0.0,
+    "end": 36.0
+   }
+  ],
   "main": "field"
  },
  "px184808": {
@@ -5498,7 +5548,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz08_husary__p01",
+    "start": 0.0,
+    "end": 28.0
+   }
+  ],
   "main": "crops"
  },
  "px218934": {
