@@ -1,0 +1,143 @@
+{
+ "id": "khatma_juz09_husary",
+ "base": {
+  "style": "khatma",
+  "series_label": "الختمة المرتلة · الجزء التاسع",
+  "reciter_id": 6,
+  "reciter_name": "محمود خليل الحصري",
+  "intro_seconds": 4.0,
+  "outro_seconds": 3.0,
+  "crossfade": 1.5,
+  "bg_brightness": -0.1,
+  "blur": 7,
+  "group_chars": 230,
+  "preset": "veryfast",
+  "crf": 22,
+  "meanings_source": "التفسير الميسر",
+  "meanings": {}
+ },
+ "parts": [
+  {
+   "surah": 7,
+   "surah_name": "الأعراف",
+   "ayah_from": 88,
+   "ayah_to": 206,
+   "scenes": [
+    {
+     "from_ayah": 88,
+     "to_ayah": 102,
+     "tags": [
+      "storm_sky"
+     ],
+     "main": [
+      "storm_sky",
+      "storm"
+     ],
+     "why": "شعيب، وأخذ القرى بالرجفة"
+    },
+    {
+     "from_ayah": 103,
+     "to_ayah": 137,
+     "tags": [
+      "sea"
+     ],
+     "main": [
+      "sea",
+      "rough_sea"
+     ],
+     "why": "موسى وفرعون والبحر"
+    },
+    {
+     "from_ayah": 138,
+     "to_ayah": 147,
+     "tags": [
+      "mountain"
+     ],
+     "main": [
+      "mountain"
+     ],
+     "why": "فلما تجلى ربه للجبل"
+    },
+    {
+     "from_ayah": 148,
+     "to_ayah": 171,
+     "tags": [
+      "desert"
+     ],
+     "main": [
+      "desert",
+      "plain"
+     ],
+     "why": "العجل، وبنو إسرائيل"
+    },
+    {
+     "from_ayah": 172,
+     "to_ayah": 186,
+     "tags": [
+      "night_sky"
+     ],
+     "main": [
+      "night_sky",
+      "moon"
+     ],
+     "why": "ألست بربكم"
+    },
+    {
+     "from_ayah": 187,
+     "to_ayah": 206,
+     "tags": [
+      "sun"
+     ],
+     "main": [
+      "sun",
+      "cloud_sea"
+     ],
+     "why": "يسألونك عن الساعة، خذ العفو"
+    }
+   ]
+  },
+  {
+   "surah": 8,
+   "surah_name": "الأنفال",
+   "ayah_from": 1,
+   "ayah_to": 40,
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 10,
+     "tags": [
+      "field"
+     ],
+     "main": [
+      "field",
+      "crops"
+     ],
+     "why": "الأنفال، صفات المؤمنين"
+    },
+    {
+     "from_ayah": 11,
+     "to_ayah": 19,
+     "tags": [
+      "rain"
+     ],
+     "main": [
+      "rain"
+     ],
+     "why": "وينزل عليكم من السماء ماءً ليطهركم"
+    },
+    {
+     "from_ayah": 20,
+     "to_ayah": 40,
+     "tags": [
+      "lake"
+     ],
+     "main": [
+      "lake",
+      "river"
+     ],
+     "why": "استجيبوا لله وللرسول إذا دعاكم لما يحييكم"
+    }
+   ]
+  }
+ ]
+}
