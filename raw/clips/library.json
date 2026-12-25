@@ -1439,6 +1439,11 @@
     "episode": "078_naba_minshawi",
     "start": 0.0,
     "end": 16.05
+   },
+   {
+    "episode": "khatma_juz09_husary__p01",
+    "start": 16.05,
+    "end": 59.0
    }
   ],
   "main": "storm_sky"
@@ -3519,6 +3524,11 @@
     "episode": "088_ghashiya_minshawi",
     "start": 0.0,
     "end": 6.07
+   },
+   {
+    "episode": "khatma_juz09_husary__p01",
+    "start": 6.07,
+    "end": 40.0
    }
   ],
   "main": "mountain"
@@ -5224,7 +5234,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz09_husary__p01",
+    "start": 0.0,
+    "end": 12.0
+   }
+  ],
   "main": "moon"
  },
  "px291400": {
@@ -5706,7 +5722,13 @@
    "field"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz09_husary__p02",
+    "start": 0.0,
+    "end": 24.0
+   }
+  ],
   "main": "crops"
  },
  "px66810": {
@@ -5796,7 +5818,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz09_husary__p02",
+    "start": 0.0,
+    "end": 32.0
+   }
+  ],
   "main": "river"
  },
  "px44867": {
@@ -5850,7 +5878,13 @@
    "sand"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz09_husary__p01",
+    "start": 0.0,
+    "end": 32.0
+   }
+  ],
   "main": "desert"
  },
  "px112040": {
@@ -6012,7 +6046,13 @@
    "dawn"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz09_husary__p01",
+    "start": 0.0,
+    "end": 22.0
+   }
+  ],
   "main": "sea"
  },
  "px7127": {
@@ -6102,7 +6142,13 @@
    "sunset"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz09_husary__p01",
+    "start": 0.0,
+    "end": 60.0
+   }
+  ],
   "main": "sun"
  },
  "px3136": {
@@ -6138,7 +6184,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz09_husary__p02",
+    "start": 0.0,
+    "end": 37.0
+   }
+  ],
   "main": "rain"
  },
  "px6847": {
