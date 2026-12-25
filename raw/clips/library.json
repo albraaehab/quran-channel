@@ -2614,7 +2614,13 @@
    "fire"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "036_yasin_ghamdi",
+    "start": 0.0,
+    "end": 14.0
+   }
+  ],
   "main": "fire"
  },
  "px3742": {
@@ -4413,6 +4419,11 @@
     "episode": "short_055_17-24_sudais",
     "start": 0.0,
     "end": 7.84
+   },
+   {
+    "episode": "036_yasin_ghamdi",
+    "start": 7.84,
+    "end": 35.36
    }
   ],
   "main": "rough_sea"
@@ -5171,7 +5182,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "036_yasin_ghamdi",
+    "start": 0.0,
+    "end": 10.0
+   }
+  ],
   "main": "moon"
  },
  "px319666": {
@@ -5412,7 +5429,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "036_yasin_ghamdi",
+    "start": 0.0,
+    "end": 14.0
+   }
+  ],
   "main": "flowers"
  },
  "px164099": {
@@ -5764,7 +5787,13 @@
    "sun"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "036_yasin_ghamdi",
+    "start": 0.0,
+    "end": 24.0
+   }
+  ],
   "main": "crops"
  },
  "px61557": {
@@ -5860,7 +5889,13 @@
    "sand"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "036_yasin_ghamdi",
+    "start": 0.0,
+    "end": 22.0
+   }
+  ],
   "main": "barren"
  },
  "px125113": {
@@ -5920,7 +5955,13 @@
    "sand"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "036_yasin_ghamdi",
+    "start": 0.0,
+    "end": 26.0
+   }
+  ],
   "main": "desert"
  },
  "px113622": {
@@ -5992,7 +6033,13 @@
    "sand"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "036_yasin_ghamdi",
+    "start": 0.0,
+    "end": 26.0
+   }
+  ],
   "main": "desert"
  },
  "px1844": {
@@ -6088,7 +6135,13 @@
    "dawn"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "036_yasin_ghamdi",
+    "start": 0.0,
+    "end": 10.26
+   }
+  ],
   "main": "sun"
  },
  "px153976": {
@@ -6388,7 +6441,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "036_yasin_ghamdi",
+    "start": 0.0,
+    "end": 40.0
+   }
+  ],
   "main": "storm_sky"
  },
  "px231493": {
@@ -6424,7 +6483,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "036_yasin_ghamdi",
+    "start": 0.0,
+    "end": 79.0
+   }
+  ],
   "main": "sky"
  },
  "px203416": {
@@ -6442,7 +6507,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "036_yasin_ghamdi",
+    "start": 0.0,
+    "end": 9.64
+   }
+  ],
   "main": "storm_sky"
  },
  "px214409": {
@@ -6676,7 +6747,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "036_yasin_ghamdi",
+    "start": 0.0,
+    "end": 44.69
+   }
+  ],
   "main": "cloud_sea"
  },
  "px190332": {
@@ -6712,7 +6789,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "036_yasin_ghamdi",
+    "start": 0.0,
+    "end": 21.0
+   }
+  ],
   "main": "mountain"
  },
  "px211302": {
