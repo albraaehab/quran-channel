@@ -1,0 +1,149 @@
+{
+ "id": "055_rahman_islamsobhi",
+ "surah": 55,
+ "surah_name": "الرحمن",
+ "reciter_id": "mq253",
+ "reciter_name": "إسلام صبحي",
+ "audio": "raw/islamsobhi_55.mp3",
+ "timings": "raw/rec_mq253_55.json",
+ "intro_seconds": 4.0,
+ "outro_seconds": 3.0,
+ "crossfade": 1.5,
+ "meanings_source": "التفسير الميسر",
+ "bg_mode": "loopfade",
+ "preset": "veryfast",
+ "crf": 22,
+ "meanings": {},
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 4,
+   "tags": [
+    "sky"
+   ],
+   "main": [
+    "sky"
+   ],
+   "why": "الرحمن علم القرآن"
+  },
+  {
+   "from_ayah": 5,
+   "to_ayah": 6,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun"
+   ],
+   "why": "الشمس والقمر بحسبان"
+  },
+  {
+   "from_ayah": 7,
+   "to_ayah": 13,
+   "tags": [
+    "cloud_sea"
+   ],
+   "main": [
+    "cloud_sea",
+    "sky"
+   ],
+   "why": "والسماء رفعها ووضع الميزان"
+  },
+  {
+   "from_ayah": 14,
+   "to_ayah": 16,
+   "tags": [
+    "barren"
+   ],
+   "main": [
+    "barren",
+    "desert"
+   ],
+   "why": "خلق الإنسان من صلصال"
+  },
+  {
+   "from_ayah": 17,
+   "to_ayah": 18,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun"
+   ],
+   "why": "رب المشرقين ورب المغربين"
+  },
+  {
+   "from_ayah": 19,
+   "to_ayah": 25,
+   "tags": [
+    "sea"
+   ],
+   "main": [
+    "sea",
+    "beach"
+   ],
+   "why": "مرج البحرين يلتقيان"
+  },
+  {
+   "from_ayah": 26,
+   "to_ayah": 30,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun",
+    "cloud_sea"
+   ],
+   "why": "كل من عليها فان"
+  },
+  {
+   "from_ayah": 31,
+   "to_ayah": 36,
+   "tags": [
+    "storm_sky"
+   ],
+   "main": [
+    "storm_sky"
+   ],
+   "why": "سنفرغ لكم أيها الثقلان"
+  },
+  {
+   "from_ayah": 37,
+   "to_ayah": 45,
+   "tags": [
+    "volcano"
+   ],
+   "main": [
+    "volcano",
+    "fire"
+   ],
+   "why": "فإذا انشقت السماء فكانت وردة كالدهان"
+  },
+  {
+   "from_ayah": 46,
+   "to_ayah": 61,
+   "tags": [
+    "waterfall"
+   ],
+   "main": [
+    "waterfall",
+    "stream",
+    "forest"
+   ],
+   "why": "ولمن خاف مقام ربه جنتان"
+  },
+  {
+   "from_ayah": 62,
+   "to_ayah": 78,
+   "tags": [
+    "palm"
+   ],
+   "main": [
+    "palm",
+    "flowers",
+    "lake"
+   ],
+   "why": "ومن دونهما جنتان، فيهما فاكهة ونخل ورمان"
+  }
+ ]
+}
