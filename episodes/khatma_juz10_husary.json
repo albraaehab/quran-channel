@@ -1,0 +1,143 @@
+{
+ "id": "khatma_juz10_husary",
+ "base": {
+  "style": "khatma",
+  "series_label": "الختمة المرتلة · الجزء العاشر",
+  "reciter_id": 6,
+  "reciter_name": "محمود خليل الحصري",
+  "intro_seconds": 4.0,
+  "outro_seconds": 3.0,
+  "crossfade": 1.5,
+  "bg_brightness": -0.1,
+  "blur": 7,
+  "group_chars": 230,
+  "preset": "veryfast",
+  "crf": 22,
+  "meanings_source": "التفسير الميسر",
+  "meanings": {}
+ },
+ "parts": [
+  {
+   "surah": 8,
+   "surah_name": "الأنفال",
+   "ayah_from": 41,
+   "ayah_to": 75,
+   "scenes": [
+    {
+     "from_ayah": 41,
+     "to_ayah": 54,
+     "tags": [
+      "desert"
+     ],
+     "main": [
+      "desert",
+      "plain"
+     ],
+     "why": "يوم الفرقان يوم التقى الجمعان"
+    },
+    {
+     "from_ayah": 55,
+     "to_ayah": 66,
+     "tags": [
+      "mountain"
+     ],
+     "main": [
+      "mountain"
+     ],
+     "why": "وأعدوا لهم ما استطعتم"
+    },
+    {
+     "from_ayah": 67,
+     "to_ayah": 75,
+     "tags": [
+      "field"
+     ],
+     "main": [
+      "field",
+      "crops"
+     ],
+     "why": "والذين آمنوا وهاجروا"
+    }
+   ]
+  },
+  {
+   "surah": 9,
+   "surah_name": "التوبة",
+   "ayah_from": 1,
+   "ayah_to": 92,
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 16,
+     "tags": [
+      "storm_sky"
+     ],
+     "main": [
+      "storm_sky"
+     ],
+     "why": "براءة من الله ورسوله"
+    },
+    {
+     "from_ayah": 17,
+     "to_ayah": 24,
+     "tags": [
+      "sun"
+     ],
+     "main": [
+      "sun"
+     ],
+     "why": "إنما يعمر مساجد الله"
+    },
+    {
+     "from_ayah": 25,
+     "to_ayah": 40,
+     "tags": [
+      "desert"
+     ],
+     "main": [
+      "desert",
+      "barren"
+     ],
+     "why": "حنين، وثاني اثنين إذ هما في الغار"
+    },
+    {
+     "from_ayah": 41,
+     "to_ayah": 59,
+     "tags": [
+      "sky"
+     ],
+     "main": [
+      "sky",
+      "cloud_sea"
+     ],
+     "why": "انفروا خفافًا وثقالًا"
+    },
+    {
+     "from_ayah": 60,
+     "to_ayah": 72,
+     "tags": [
+      "forest"
+     ],
+     "main": [
+      "forest",
+      "waterfall",
+      "flowers"
+     ],
+     "why": "وعد الله المؤمنين جنات"
+    },
+    {
+     "from_ayah": 73,
+     "to_ayah": 92,
+     "tags": [
+      "barren"
+     ],
+     "main": [
+      "barren",
+      "storm_sky"
+     ],
+     "why": "قل نار جهنم أشد حرًا"
+    }
+   ]
+  }
+ ]
+}
