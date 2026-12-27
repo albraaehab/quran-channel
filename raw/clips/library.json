@@ -2681,7 +2681,13 @@
    "fire"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "067_mulk_shatri",
+    "start": 0.0,
+    "end": 10.0
+   }
+  ],
   "main": "fire"
  },
  "px28690": {
@@ -3576,7 +3582,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "067_mulk_shatri",
+    "start": 0.0,
+    "end": 13.0
+   }
+  ],
   "main": "lake"
  },
  "px171110": {
@@ -5233,6 +5245,11 @@
     "episode": "short_036_37-40_ghamdi",
     "start": 0.0,
     "end": 8.52
+   },
+   {
+    "episode": "067_mulk_shatri",
+    "start": 8.52,
+    "end": 27.77
    }
   ],
   "main": "moon"
@@ -5414,7 +5431,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "067_mulk_shatri",
+    "start": 0.0,
+    "end": 13.94
+   }
+  ],
   "main": "field"
  },
  "px146585": {
@@ -6137,7 +6160,13 @@
    "dawn"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "067_mulk_shatri",
+    "start": 0.0,
+    "end": 24.66
+   }
+  ],
   "main": "cloud_sea"
  },
  "px1917": {
@@ -6287,7 +6316,13 @@
    "sunset"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "067_mulk_shatri",
+    "start": 0.0,
+    "end": 25.0
+   }
+  ],
   "main": "sun"
  },
  "px17013": {
@@ -6497,7 +6532,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "067_mulk_shatri",
+    "start": 0.0,
+    "end": 19.75
+   }
+  ],
   "main": "sky"
  },
  "px215149": {
@@ -7187,7 +7228,13 @@
    "dark"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "067_mulk_shatri",
+    "start": 0.0,
+    "end": 32.9
+   }
+  ],
   "main": "sky"
  },
  "px94416": {
@@ -7205,7 +7252,13 @@
    "lightning"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "067_mulk_shatri",
+    "start": 0.0,
+    "end": 31.0
+   }
+  ],
   "main": "storm"
  },
  "px51876": {
@@ -7313,7 +7366,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "067_mulk_shatri",
+    "start": 0.0,
+    "end": 33.53
+   }
+  ],
   "main": "waterfall"
  },
  "px233941": {
@@ -7439,7 +7498,13 @@
    "sand"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "067_mulk_shatri",
+    "start": 0.0,
+    "end": 17.0
+   }
+  ],
   "main": "desert"
  }
 }
