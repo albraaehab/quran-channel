@@ -22,5 +22,6 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           for p in ${{ inputs.pairs }}; do
-            python scripts/yt_update.py "${p%%=*}" "publish/${p#*=}/description.txt"
+            if [ "${p#*=}" = "private" ]; then python scripts/yt_update.py "${p%%=*}" --private
+            else python scripts/yt_update.py "${p%%=*}" "publish/${p#*=}/description.txt"; fi
           done

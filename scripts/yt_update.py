@@ -5,6 +5,12 @@ sys.path.insert(0, __import__("os").path.dirname(__file__))
 from yt_upload import token
 
 vid, f = sys.argv[1], sys.argv[2]
+if f == "--private":   # take a video off the channel's public view (kept, not deleted)
+    import urllib.request as U
+    auth = {"Authorization": f"Bearer {token()}", "Content-Type": "application/json"}
+    U.urlopen(U.Request("https://www.googleapis.com/youtube/v3/videos?part=status", method="PUT", headers=auth,
+              data=json.dumps({"id": vid, "status": {"privacyStatus": "private"}}).encode())).read()
+    print("made private:", vid); sys.exit()
 auth = {"Authorization": f"Bearer {token()}"}
 cur = json.load(urllib.request.urlopen(urllib.request.Request(
     f"https://www.googleapis.com/youtube/v3/videos?part=snippet&id={vid}", headers=auth)))["items"][0]["snippet"]
