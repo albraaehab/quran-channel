@@ -1252,6 +1252,11 @@
     "episode": "short_078_6-16_minshawi",
     "start": 0.0,
     "end": 5.05
+   },
+   {
+    "episode": "khatma_juz10_husary__p01",
+    "start": 5.05,
+    "end": 23.66
    }
   ],
   "main": "mountain"
@@ -1524,6 +1529,11 @@
     "episode": "076_insan_abdulbasit",
     "start": 0.0,
     "end": 11.17
+   },
+   {
+    "episode": "khatma_juz10_husary__p02",
+    "start": 11.17,
+    "end": 37.0
    }
   ],
   "main": "storm_sky"
@@ -5660,7 +5670,13 @@
    "field"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz10_husary__p01",
+    "start": 0.0,
+    "end": 22.0
+   }
+  ],
   "main": "crops"
  },
  "px220088": {
@@ -5719,6 +5735,11 @@
     "episode": "short_089_27-30_minshawi",
     "start": 0.0,
     "end": 9.74
+   },
+   {
+    "episode": "khatma_juz10_husary__p02",
+    "start": 9.74,
+    "end": 44.0
    }
   ],
   "main": "flowers"
@@ -5996,7 +6017,13 @@
    "sand"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz10_husary__p02",
+    "start": 0.0,
+    "end": 10.0
+   }
+  ],
   "main": "desert"
  },
  "px202100": {
@@ -6014,7 +6041,13 @@
    "sand"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz10_husary__p01",
+    "start": 0.0,
+    "end": 17.0
+   }
+  ],
   "main": "desert"
  },
  "px223357": {
@@ -6080,7 +6113,13 @@
    "dawn"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz10_husary__p02",
+    "start": 0.0,
+    "end": 28.0
+   }
+  ],
   "main": "sun"
  },
  "px289855": {
@@ -6416,7 +6455,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz10_husary__p02",
+    "start": 0.0,
+    "end": 40.0
+   }
+  ],
   "main": "sky"
  },
  "px213455": {
@@ -6541,6 +6586,11 @@
     "episode": "036_yasin_ghamdi",
     "start": 0.0,
     "end": 9.64
+   },
+   {
+    "episode": "khatma_juz10_husary__p02",
+    "start": 9.64,
+    "end": 49.0
    }
   ],
   "main": "storm_sky"
