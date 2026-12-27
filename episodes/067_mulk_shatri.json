@@ -1,0 +1,148 @@
+{
+ "id": "067_mulk_shatri",
+ "surah": 67,
+ "surah_name": "الملك",
+ "reciter_id": 4,
+ "reciter_name": "أبو بكر الشاطري",
+ "audio": "raw/shatri_67.mp3",
+ "timings": "raw/rec_4_67.json",
+ "intro_seconds": 4.0,
+ "outro_seconds": 3.0,
+ "crossfade": 1.5,
+ "meanings_source": "التفسير الميسر",
+ "bg_mode": "loopfade",
+ "preset": "veryfast",
+ "crf": 22,
+ "meanings": {},
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 2,
+   "tags": [
+    "cloud_sea"
+   ],
+   "main": [
+    "cloud_sea",
+    "mountain"
+   ],
+   "why": "تبارك الذي بيده الملك"
+  },
+  {
+   "from_ayah": 3,
+   "to_ayah": 4,
+   "tags": [
+    "sky"
+   ],
+   "main": [
+    "sky"
+   ],
+   "why": "سبع سماوات طباقًا"
+  },
+  {
+   "from_ayah": 5,
+   "to_ayah": 5,
+   "tags": [
+    "night_sky"
+   ],
+   "main": [
+    "night_sky",
+    "moon"
+   ],
+   "why": "زينا السماء الدنيا بمصابيح"
+  },
+  {
+   "from_ayah": 6,
+   "to_ayah": 11,
+   "tags": [
+    "volcano"
+   ],
+   "main": [
+    "volcano",
+    "fire"
+   ],
+   "why": "إذا ألقوا فيها سمعوا لها شهيقًا"
+  },
+  {
+   "from_ayah": 12,
+   "to_ayah": 14,
+   "tags": [
+    "lake"
+   ],
+   "main": [
+    "lake"
+   ],
+   "why": "إن الذين يخشون ربهم بالغيب"
+  },
+  {
+   "from_ayah": 15,
+   "to_ayah": 15,
+   "tags": [
+    "field"
+   ],
+   "main": [
+    "field",
+    "plain"
+   ],
+   "why": "جعل لكم الأرض ذلولًا"
+  },
+  {
+   "from_ayah": 16,
+   "to_ayah": 18,
+   "tags": [
+    "storm_sky"
+   ],
+   "main": [
+    "storm_sky",
+    "storm"
+   ],
+   "why": "أن يرسل عليكم حاصبًا"
+  },
+  {
+   "from_ayah": 19,
+   "to_ayah": 19,
+   "tags": [
+    "sky"
+   ],
+   "main": [
+    "sky"
+   ],
+   "why": "أولم يروا إلى الطير فوقهم صافات"
+  },
+  {
+   "from_ayah": 20,
+   "to_ayah": 27,
+   "tags": [
+    "desert"
+   ],
+   "main": [
+    "desert",
+    "barren"
+   ],
+   "why": "أمن هذا الذي هو جند لكم"
+  },
+  {
+   "from_ayah": 28,
+   "to_ayah": 29,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun"
+   ],
+   "why": "قل هو الرحمن آمنا به"
+  },
+  {
+   "from_ayah": 30,
+   "to_ayah": 30,
+   "tags": [
+    "waterfall"
+   ],
+   "main": [
+    "waterfall",
+    "stream",
+    "river"
+   ],
+   "why": "إن أصبح ماؤكم غورًا فمن يأتيكم بماء معين"
+  }
+ ]
+}

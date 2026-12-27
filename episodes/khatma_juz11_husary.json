@@ -1,0 +1,160 @@
+{
+ "id": "khatma_juz11_husary",
+ "base": {
+  "style": "khatma",
+  "series_label": "الختمة المرتلة · الجزء الحادي عشر",
+  "reciter_id": 6,
+  "reciter_name": "محمود خليل الحصري",
+  "intro_seconds": 4.0,
+  "outro_seconds": 3.0,
+  "crossfade": 1.5,
+  "bg_brightness": -0.1,
+  "blur": 7,
+  "group_chars": 230,
+  "preset": "veryfast",
+  "crf": 22,
+  "meanings_source": "التفسير الميسر",
+  "meanings": {}
+ },
+ "parts": [
+  {
+   "surah": 9,
+   "surah_name": "التوبة",
+   "ayah_from": 93,
+   "ayah_to": 129,
+   "scenes": [
+    {
+     "from_ayah": 93,
+     "to_ayah": 110,
+     "tags": [
+      "barren"
+     ],
+     "main": [
+      "barren",
+      "storm_sky"
+     ],
+     "why": "المتخلفون، ومسجد الضرار"
+    },
+    {
+     "from_ayah": 111,
+     "to_ayah": 118,
+     "tags": [
+      "sun"
+     ],
+     "main": [
+      "sun"
+     ],
+     "why": "إن الله اشترى من المؤمنين، والثلاثة الذين خلفوا"
+    },
+    {
+     "from_ayah": 119,
+     "to_ayah": 129,
+     "tags": [
+      "sky"
+     ],
+     "main": [
+      "sky",
+      "cloud_sea"
+     ],
+     "why": "لقد جاءكم رسول من أنفسكم"
+    }
+   ]
+  },
+  {
+   "surah": 10,
+   "surah_name": "يونس",
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 10,
+     "tags": [
+      "sun"
+     ],
+     "main": [
+      "sun",
+      "moon"
+     ],
+     "why": "جعل الشمس ضياء والقمر نورًا"
+    },
+    {
+     "from_ayah": 11,
+     "to_ayah": 23,
+     "tags": [
+      "sea"
+     ],
+     "main": [
+      "sea",
+      "rough_sea"
+     ],
+     "why": "يسيركم في البر والبحر"
+    },
+    {
+     "from_ayah": 24,
+     "to_ayah": 36,
+     "tags": [
+      "crops"
+     ],
+     "main": [
+      "crops",
+      "field"
+     ],
+     "why": "إنما مثل الحياة الدنيا كماء أنزلناه"
+    },
+    {
+     "from_ayah": 37,
+     "to_ayah": 70,
+     "tags": [
+      "mountain"
+     ],
+     "main": [
+      "mountain"
+     ],
+     "why": "تحدي القرآن"
+    },
+    {
+     "from_ayah": 71,
+     "to_ayah": 93,
+     "tags": [
+      "sea"
+     ],
+     "main": [
+      "sea",
+      "rough_sea"
+     ],
+     "why": "نوح، وموسى وفرعون والبحر"
+    },
+    {
+     "from_ayah": 94,
+     "to_ayah": 109,
+     "tags": [
+      "lake"
+     ],
+     "main": [
+      "lake"
+     ],
+     "why": "قوم يونس"
+    }
+   ]
+  },
+  {
+   "surah": 11,
+   "surah_name": "هود",
+   "ayah_from": 1,
+   "ayah_to": 5,
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 5,
+     "tags": [
+      "cloud_sea"
+     ],
+     "main": [
+      "cloud_sea",
+      "sky"
+     ],
+     "why": "كتاب أحكمت آياته"
+    }
+   ]
+  }
+ ]
+}
