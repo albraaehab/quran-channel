@@ -1,0 +1,71 @@
+{
+ "id": "short_055_19-25_tunaiji",
+ "surah": 55,
+ "surah_name": "الرحمن",
+ "reciter_id": 161,
+ "reciter_name": "خليفة الطنيجي",
+ "audio": "raw/tunaiji_55.mp3",
+ "timings": "raw/rec_161_55.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "ayah_from": 19,
+ "ayah_to": 25,
+ "scenes": [
+  {
+   "from_ayah": 19,
+   "to_ayah": 21,
+   "tags": [
+    "sea"
+   ],
+   "main": [
+    "sea"
+   ],
+   "why": "مرج البحرين يلتقيان"
+  },
+  {
+   "from_ayah": 22,
+   "to_ayah": 23,
+   "tags": [
+    "beach"
+   ],
+   "main": [
+    "beach"
+   ],
+   "why": "يخرج منهما اللؤلؤ والمرجان"
+  },
+  {
+   "from_ayah": 24,
+   "to_ayah": 25,
+   "tags": [
+    "rough_sea"
+   ],
+   "main": [
+    "rough_sea",
+    "sea"
+   ],
+   "why": "وله الجوار المنشآت في البحر"
+  }
+ ],
+ "meanings": {
+  "19": [
+   [
+    [
+     1
+    ],
+    "خلط"
+   ]
+  ],
+  "20": [
+   [
+    [
+     2
+    ],
+    "حاجز"
+   ]
+  ]
+ }
+}

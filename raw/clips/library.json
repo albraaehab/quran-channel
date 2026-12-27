@@ -4285,6 +4285,11 @@
     "episode": "short_078_6-16_shatri",
     "start": 0.0,
     "end": 4.27
+   },
+   {
+    "episode": "short_094_alqasim",
+    "start": 4.27,
+    "end": 11.84
    }
   ],
   "main": "mountain"
@@ -5250,6 +5255,11 @@
     "episode": "067_mulk_shatri",
     "start": 8.52,
     "end": 27.77
+   },
+   {
+    "episode": "short_097_ghamdi",
+    "start": 27.77,
+    "end": 51.62
    }
   ],
   "main": "moon"
@@ -6208,7 +6218,13 @@
    "dawn"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_094_alqasim",
+    "start": 0.0,
+    "end": 17.07
+   }
+  ],
   "main": "sun"
  },
  "px201308": {
@@ -6231,6 +6247,11 @@
     "episode": "036_yasin_ghamdi",
     "start": 0.0,
     "end": 10.26
+   },
+   {
+    "episode": "short_097_ghamdi",
+    "start": 10.26,
+    "end": 16.93
    }
   ],
   "main": "sun"
@@ -6250,7 +6271,13 @@
    "sunset"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_103_sudais",
+    "start": 0.0,
+    "end": 6.12
+   }
+  ],
   "main": "sun"
  },
  "px137764": {
@@ -6514,7 +6541,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_103_sudais",
+    "start": 0.0,
+    "end": 17.85
+   }
+  ],
   "main": "sky"
  },
  "px222448": {
@@ -6693,7 +6726,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_094_alqasim",
+    "start": 0.0,
+    "end": 7.06
+   }
+  ],
   "main": "sky"
  },
  "px158384": {
@@ -6711,7 +6750,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_097_ghamdi",
+    "start": 0.0,
+    "end": 10.79
+   }
+  ],
   "main": "sky"
  },
  "px64767": {
@@ -7023,7 +7068,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_055_19-25_tunaiji",
+    "start": 0.0,
+    "end": 21.25
+   }
+  ],
   "main": "sea"
  },
  "px70796": {
@@ -7059,7 +7110,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_055_19-25_tunaiji",
+    "start": 0.0,
+    "end": 18.66
+   }
+  ],
   "main": "rough_sea"
  },
  "px334716": {
@@ -7077,7 +7134,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_055_19-25_tunaiji",
+    "start": 0.0,
+    "end": 16.86
+   }
+  ],
   "main": "beach"
  },
  "px186115": {

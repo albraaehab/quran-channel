@@ -35,8 +35,13 @@ def load_tanzil(surah):
         if line.startswith(f"{surah}|"):
             _, a, t = line.rstrip("\n").split("|", 2)
             out[int(a)] = t.strip()
-    if surah not in (1, 9) and out[1].startswith(BASMALA + " "):
-        out[1] = out[1][len(BASMALA) + 1:]
+    # Tanzil sometimes writes the basmala with a shadda on its first letter (idgham with the end of the surah before),
+    # e.g. Al-Qadr: the same basmala, so it is stripped the same way
+    alt = BASMALA[0] + "\u0651" + BASMALA[1:]
+    for b in (BASMALA, alt):
+        if surah not in (1, 9) and out[1].startswith(b + " "):
+            out[1] = out[1][len(b) + 1:]
+            break
     return out
 
 

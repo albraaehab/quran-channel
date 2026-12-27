@@ -1,0 +1,41 @@
+{
+ "id": "short_103_sudais",
+ "surah": 103,
+ "surah_name": "العصر",
+ "reciter_id": 3,
+ "reciter_name": "عبد الرحمن السديس",
+ "audio": "raw/sudais_103.mp3",
+ "timings": "raw/rec_3_103.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 2,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun"
+   ],
+   "why": "والعصر"
+  },
+  {
+   "from_ayah": 3,
+   "to_ayah": 3,
+   "tags": [
+    "lake"
+   ],
+   "main": [
+    "lake",
+    "sky"
+   ],
+   "why": "إلا الذين آمنوا وعملوا الصالحات"
+  }
+ ],
+ "meanings": {}
+}
