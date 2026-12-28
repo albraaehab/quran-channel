@@ -2309,6 +2309,11 @@
     "episode": "short_019_23-26_minshawi",
     "start": 0.0,
     "end": 13.83
+   },
+   {
+    "episode": "khatma_juz11_husary__p02",
+    "start": 13.83,
+    "end": 59.0
    }
   ],
   "main": "lake"
@@ -3436,6 +3441,11 @@
     "episode": "short_050_6-8_dussary",
     "start": 0.0,
     "end": 18.32
+   },
+   {
+    "episode": "khatma_juz11_husary__p02",
+    "start": 18.32,
+    "end": 33.0
    }
   ],
   "main": "mountain"
@@ -5744,7 +5754,13 @@
    "field"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz11_husary__p02",
+    "start": 0.0,
+    "end": 20.0
+   }
+  ],
   "main": "crops"
  },
  "px213754": {
@@ -6317,6 +6333,11 @@
     "episode": "055_rahman_islamsobhi",
     "start": 0.0,
     "end": 14.32
+   },
+   {
+    "episode": "khatma_juz11_husary__p02",
+    "start": 14.32,
+    "end": 30.0
    }
   ],
   "main": "sun"
@@ -6635,6 +6656,11 @@
     "episode": "short_093_dussary",
     "start": 0.0,
     "end": 12.63
+   },
+   {
+    "episode": "khatma_juz11_husary__p03",
+    "start": 0.0,
+    "end": 24.0
    }
   ],
   "main": "sky"
@@ -6909,6 +6935,11 @@
     "episode": "short_093_dussary",
     "start": 12.45,
     "end": 15.03
+   },
+   {
+    "episode": "khatma_juz11_husary__p01",
+    "start": 12.45,
+    "end": 41.0
    }
   ],
   "main": "sun"
@@ -6931,6 +6962,11 @@
   "used": [
    {
     "episode": "short_002_255_shatri",
+    "start": 0.0,
+    "end": 25.0
+   },
+   {
+    "episode": "khatma_juz11_husary__p01",
     "start": 0.0,
     "end": 25.0
    }
@@ -7217,7 +7253,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz11_husary__p02",
+    "start": 0.0,
+    "end": 31.0
+   }
+  ],
   "main": "sea"
  },
  "px198488": {
@@ -7255,7 +7297,13 @@
    "calm"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz11_husary__p02",
+    "start": 0.0,
+    "end": 19.0
+   }
+  ],
   "main": "sea"
  },
  "px176303": {
@@ -7293,7 +7341,13 @@
    "dark"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz11_husary__p01",
+    "start": 0.0,
+    "end": 14.0
+   }
+  ],
   "main": "storm_sky"
  },
  "px175219": {
