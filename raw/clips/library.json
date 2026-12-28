@@ -2536,6 +2536,11 @@
     "episode": "short_078_6-16_shatri",
     "start": 0.0,
     "end": 4.9
+   },
+   {
+    "episode": "short_093_dussary",
+    "start": 4.9,
+    "end": 8.51
    }
   ],
   "main": "moon"
@@ -5423,7 +5428,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_093_dussary",
+    "start": 0.0,
+    "end": 18.07
+   }
+  ],
   "main": "field"
  },
  "px203923": {
@@ -5531,7 +5542,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_095_islamsobhi",
+    "start": 0.0,
+    "end": 7.72
+   }
+  ],
   "main": "plants"
  },
  "px121877": {
@@ -6613,7 +6630,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_093_dussary",
+    "start": 0.0,
+    "end": 12.63
+   }
+  ],
   "main": "sky"
  },
  "px119990": {
@@ -6708,7 +6731,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_095_islamsobhi",
+    "start": 0.0,
+    "end": 15.44
+   }
+  ],
   "main": "sky"
  },
  "px2142": {
@@ -6875,6 +6904,11 @@
     "episode": "055_rahman_islamsobhi",
     "start": 0.0,
     "end": 12.45
+   },
+   {
+    "episode": "short_093_dussary",
+    "start": 12.45,
+    "end": 15.03
    }
   ],
   "main": "sun"
@@ -6894,7 +6928,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_002_255_shatri",
+    "start": 0.0,
+    "end": 25.0
+   }
+  ],
   "main": "cloud_sea"
  },
  "px53359": {
@@ -7393,7 +7433,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_093_dussary",
+    "start": 0.0,
+    "end": 15.36
+   }
+  ],
   "main": "river"
  },
  "px220776": {
@@ -7569,5 +7615,149 @@
    }
   ],
   "main": "desert"
+ },
+ "px204968": {
+  "file": "raw/clips/px204968.mp4",
+  "duration": 30.0,
+  "source": "Pixabay",
+  "pixabay_id": 204968,
+  "title": "mountain, sunset, cloud, sky, snow, peak, mountain range, landscape, wilderness, yucca, desert, dusk, twilight, orange, red, dramatic sky, nature, rocky, evening, golden hour, red sky",
+  "page": "https://pixabay.com/videos/id-204968/",
+  "license": "Pixabay Content License",
+  "artist": "JoshuaWoroniecki",
+  "thumb": "https://cdn.pixabay.com/video/2024/03/21/204968-925994562_medium.jpg",
+  "tags": [
+   "desert",
+   "mountain"
+  ],
+  "reviewed": true,
+  "used": [
+   {
+    "episode": "short_095_islamsobhi",
+    "start": 0.0,
+    "end": 5.75
+   }
+  ],
+  "main": "mountain"
+ },
+ "px70872": {
+  "file": "raw/clips/px70872.mp4",
+  "duration": 25.0,
+  "source": "Pixabay",
+  "pixabay_id": 70872,
+  "title": "desert, mountain, sunny, landscape, nature, sand, sky, dry, scenic, barren, vast, horizon, wilderness, remote, expanse, outdoors, tranquil, arid, dune, solitude",
+  "page": "https://pixabay.com/videos/id-70872/",
+  "license": "Pixabay Content License",
+  "artist": "Amirirani",
+  "thumb": "https://cdn.pixabay.com/video/2021/04/12/70872-536317019_medium.jpg",
+  "tags": [
+   "desert",
+   "mountain"
+  ],
+  "reviewed": true,
+  "used": [
+   {
+    "episode": "short_095_islamsobhi",
+    "start": 0.0,
+    "end": 6.18
+   }
+  ],
+  "main": "desert"
+ },
+ "px201779": {
+  "file": "raw/clips/px201779.mp4",
+  "duration": 20.0,
+  "source": "Pixabay",
+  "pixabay_id": 201779,
+  "title": "mountain, mountain range, snow, snow-capped, cloud, overcast, landscape, California, Sierra Nevada, desert, sagebrush, shrub, wilderness, winter, nature, panorama, tracking shot, cinematic, remote, rugged",
+  "page": "https://pixabay.com/videos/id-201779/",
+  "license": "Pixabay Content License",
+  "artist": "MountainDweller",
+  "thumb": "https://cdn.pixabay.com/video/2024/02/24/201779-916357991_medium.jpg",
+  "tags": [
+   "desert",
+   "mountain"
+  ],
+  "reviewed": true,
+  "used": [],
+  "main": "mountain"
+ },
+ "px222163": {
+  "file": "raw/clips/px222163.mp4",
+  "duration": 25.0,
+  "source": "Pixabay",
+  "pixabay_id": 222163,
+  "title": "Sedona, Arizona, sunset, timelapse, red-rock, sandstone, mountain, canyon, landscape, desert, cloud, sky, tree, shrub, wilderness, nature, golden-hour, evening, scenic, rock-formation",
+  "page": "https://pixabay.com/videos/id-222163/",
+  "license": "Pixabay Content License",
+  "artist": "Creative_Spark",
+  "thumb": "https://cdn.pixabay.com/video/2024/07/20/222163_large.jpg",
+  "tags": [
+   "desert",
+   "mountain"
+  ],
+  "reviewed": true,
+  "used": [],
+  "main": "barren"
+ },
+ "px307408": {
+  "file": "raw/clips/px307408.mp4",
+  "duration": 25.0,
+  "source": "Pixabay",
+  "pixabay_id": 307408,
+  "title": "desert, nature, landscape, dune, sahara, dubai, sable, oasis, papyrus, oman, morocco",
+  "page": "https://pixabay.com/videos/id-307408/",
+  "license": "Pixabay Content License",
+  "artist": "C-STyLe-Background",
+  "thumb": "https://cdn.pixabay.com/video/2025/10/01/307408_large.jpg",
+  "tags": [
+   "desert",
+   "sand"
+  ],
+  "reviewed": true,
+  "used": [],
+  "main": "desert"
+ },
+ "px390228": {
+  "file": "raw/clips/px390228.mp4",
+  "duration": 10.0,
+  "source": "Pixabay",
+  "pixabay_id": 390228,
+  "title": "desert, sand dunes, sunset, golden hour, shadows, ridges, warm tones, amber, purple sky, nature, landscape, cinematic, smooth motion, 4k video, majestic, scenic, travel, arabian desert, evening, serene",
+  "page": "https://pixabay.com/videos/id-390228/",
+  "license": "Pixabay Content License",
+  "artist": "GabruDeen",
+  "thumb": "https://cdn.pixabay.com/video/2026/11/20/390228_large.jpg",
+  "tags": [
+   "desert",
+   "sand"
+  ],
+  "reviewed": true,
+  "used": [],
+  "main": "desert"
+ },
+ "px138917": {
+  "file": "raw/clips/px138917.mp4",
+  "duration": 25.0,
+  "source": "Pixabay",
+  "pixabay_id": 138917,
+  "title": "sunset, coast, ocean, beach, dune, cliff, wave, shoreline, aerial, drone, landscape, nature, seascape, sand, horizon, golden-hour, cloud, tide, tranquil, panoramic, Arequipa, Peru, Quilca",
+  "page": "https://pixabay.com/videos/id-138917/",
+  "license": "Pixabay Content License",
+  "artist": "edson_",
+  "thumb": "https://cdn.pixabay.com/video/2022/11/14/138917-770799830_large.jpg",
+  "tags": [
+   "desert",
+   "sun"
+  ],
+  "reviewed": true,
+  "used": [
+   {
+    "episode": "short_095_islamsobhi",
+    "start": 0.0,
+    "end": 25.0
+   }
+  ],
+  "main": "sun"
  }
 }
