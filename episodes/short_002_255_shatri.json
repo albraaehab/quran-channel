@@ -1,0 +1,33 @@
+{
+ "id": "short_002_255_shatri",
+ "surah": 2,
+ "surah_name": "البقرة",
+ "reciter_id": 4,
+ "reciter_name": "أبو بكر الشاطري",
+ "audio": "raw/shatri_2.mp3",
+ "timings": "raw/rec_4_2.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "meanings": {},
+ "ayah_from": 255,
+ "ayah_to": 255,
+ "scenes": [
+  {
+   "from_ayah": 255,
+   "to_ayah": 255,
+   "tags": [
+    "night_sky"
+   ],
+   "main": [
+    "night_sky",
+    "cloud_sea",
+    "sky"
+   ],
+   "why": "وسع كرسيه السماوات والأرض"
+  }
+ ]
+}
