@@ -1,0 +1,54 @@
+{
+ "id": "short_105_minshawi",
+ "surah": 105,
+ "surah_name": "الفيل",
+ "reciter_id": 9,
+ "reciter_name": "محمد صديق المنشاوي",
+ "audio": "raw/minshawi_105.mp3",
+ "timings": "raw/rec_9_105.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "meanings": {},
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 2,
+   "tags": [
+    "desert"
+   ],
+   "main": [
+    "desert",
+    "barren"
+   ],
+   "why": "أصحاب الفيل"
+  },
+  {
+   "from_ayah": 3,
+   "to_ayah": 4,
+   "tags": [
+    "sky"
+   ],
+   "main": [
+    "sky",
+    "storm_sky"
+   ],
+   "why": "طيرًا أبابيل ترميهم بحجارة"
+  },
+  {
+   "from_ayah": 5,
+   "to_ayah": 5,
+   "tags": [
+    "crops"
+   ],
+   "main": [
+    "crops",
+    "field"
+   ],
+   "why": "كعصف مأكول"
+  }
+ ]
+}

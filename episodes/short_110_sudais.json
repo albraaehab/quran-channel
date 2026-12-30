@@ -1,0 +1,42 @@
+{
+ "id": "short_110_sudais",
+ "surah": 110,
+ "surah_name": "النصر",
+ "reciter_id": 3,
+ "reciter_name": "عبد الرحمن السديس",
+ "audio": "raw/sudais_110.mp3",
+ "timings": "raw/rec_3_110.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "meanings": {},
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 2,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun",
+    "mountain"
+   ],
+   "why": "إذا جاء نصر الله والفتح"
+  },
+  {
+   "from_ayah": 3,
+   "to_ayah": 3,
+   "tags": [
+    "cloud_sea"
+   ],
+   "main": [
+    "cloud_sea",
+    "sky"
+   ],
+   "why": "فسبح بحمد ربك واستغفره"
+  }
+ ]
+}

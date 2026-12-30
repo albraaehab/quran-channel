@@ -1,0 +1,78 @@
+{
+ "id": "short_093_ghamdi",
+ "surah": 93,
+ "surah_name": "الضحى",
+ "reciter_id": "mq30",
+ "reciter_name": "سعد الغامدي",
+ "audio": "raw/ghamdi_93.mp3",
+ "timings": "raw/rec_mq30_93.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "meanings": {},
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 1,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun",
+    "sky"
+   ],
+   "why": "والضحى"
+  },
+  {
+   "from_ayah": 2,
+   "to_ayah": 2,
+   "tags": [
+    "night_sky"
+   ],
+   "main": [
+    "night_sky",
+    "moon"
+   ],
+   "why": "والليل إذا سجى"
+  },
+  {
+   "from_ayah": 3,
+   "to_ayah": 5,
+   "tags": [
+    "sky"
+   ],
+   "main": [
+    "sky",
+    "cloud_sea"
+   ],
+   "why": "ما ودعك ربك"
+  },
+  {
+   "from_ayah": 6,
+   "to_ayah": 8,
+   "tags": [
+    "field"
+   ],
+   "main": [
+    "field",
+    "flowers"
+   ],
+   "why": "ألم يجدك يتيمًا فآوى"
+  },
+  {
+   "from_ayah": 9,
+   "to_ayah": 11,
+   "tags": [
+    "lake"
+   ],
+   "main": [
+    "lake",
+    "river"
+   ],
+   "why": "وأما بنعمة ربك فحدث"
+  }
+ ]
+}

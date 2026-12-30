@@ -1,0 +1,53 @@
+{
+ "id": "short_097_shuraym",
+ "surah": 97,
+ "surah_name": "القدر",
+ "reciter_id": 10,
+ "reciter_name": "سعود الشريم",
+ "audio": "raw/shuraym_97.mp3",
+ "timings": "raw/rec_10_97.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "meanings": {},
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 3,
+   "tags": [
+    "night_sky"
+   ],
+   "main": [
+    "night_sky",
+    "moon"
+   ],
+   "why": "إنا أنزلناه في ليلة القدر"
+  },
+  {
+   "from_ayah": 4,
+   "to_ayah": 4,
+   "tags": [
+    "cloud_sea"
+   ],
+   "main": [
+    "cloud_sea",
+    "sky"
+   ],
+   "why": "تنزل الملائكة والروح فيها"
+  },
+  {
+   "from_ayah": 5,
+   "to_ayah": 5,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun"
+   ],
+   "why": "سلام هي حتى مطلع الفجر"
+  }
+ ]
+}

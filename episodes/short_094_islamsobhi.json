@@ -1,0 +1,52 @@
+{
+ "id": "short_094_islamsobhi",
+ "surah": 94,
+ "surah_name": "الشرح",
+ "reciter_id": "mq253",
+ "reciter_name": "إسلام صبحي",
+ "audio": "raw/islamsobhi_94.mp3",
+ "timings": "raw/rec_mq253_94.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "meanings": {},
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 4,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun"
+   ],
+   "why": "ألم نشرح لك صدرك"
+  },
+  {
+   "from_ayah": 5,
+   "to_ayah": 6,
+   "tags": [
+    "sky"
+   ],
+   "main": [
+    "sky",
+    "cloud_sea"
+   ],
+   "why": "فإن مع العسر يسرًا"
+  },
+  {
+   "from_ayah": 7,
+   "to_ayah": 8,
+   "tags": [
+    "mountain"
+   ],
+   "main": [
+    "mountain"
+   ],
+   "why": "فإذا فرغت فانصب"
+  }
+ ]
+}
