@@ -5788,6 +5788,11 @@
     "episode": "056_waqia_tunaiji",
     "start": 0.0,
     "end": 19.0
+   },
+   {
+    "episode": "short_105_minshawi",
+    "start": 0.0,
+    "end": 6.81
    }
   ],
   "main": "crops"
@@ -6296,6 +6301,11 @@
     "episode": "short_097_ghamdi",
     "start": 10.26,
     "end": 16.93
+   },
+   {
+    "episode": "short_094_islamsobhi",
+    "start": 16.93,
+    "end": 38.94
    }
   ],
   "main": "sun"
@@ -6320,6 +6330,11 @@
     "episode": "short_103_sudais",
     "start": 0.0,
     "end": 6.12
+   },
+   {
+    "episode": "short_097_shuraym",
+    "start": 6.12,
+    "end": 10.82
    }
   ],
   "main": "sun"
@@ -6840,7 +6855,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_105_minshawi",
+    "start": 0.0,
+    "end": 14.69
+   }
+  ],
   "main": "sky"
  },
  "px64759": {
@@ -6858,7 +6879,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_094_islamsobhi",
+    "start": 0.0,
+    "end": 10.82
+   }
+  ],
   "main": "sky"
  },
  "px35573": {
@@ -6881,6 +6908,11 @@
     "episode": "056_waqia_tunaiji",
     "start": 0.0,
     "end": 18.0
+   },
+   {
+    "episode": "short_097_shuraym",
+    "start": 0.0,
+    "end": 7.76
    }
   ],
   "main": "cloud_sea"
@@ -6924,7 +6956,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_093_ghamdi",
+    "start": 0.0,
+    "end": 7.99
+   }
+  ],
   "main": "sky"
  },
  "px134738": {
@@ -7005,7 +7043,13 @@
    "sky"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_093_ghamdi",
+    "start": 0.0,
+    "end": 14.08
+   }
+  ],
   "main": "cloud_sea"
  },
  "px175489": {
@@ -7047,7 +7091,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_110_sudais",
+    "start": 0.0,
+    "end": 11.21
+   }
+  ],
   "main": "sky"
  },
  "px15138": {
@@ -7581,6 +7631,11 @@
     "episode": "056_waqia_tunaiji",
     "start": 0.0,
     "end": 28.65
+   },
+   {
+    "episode": "short_093_ghamdi",
+    "start": 0.0,
+    "end": 16.16
    }
   ],
   "main": "river"
@@ -7762,7 +7817,13 @@
    "mountain"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_094_islamsobhi",
+    "start": 0.0,
+    "end": 14.57
+   }
+  ],
   "main": "mountain"
  },
  "px222163": {
@@ -7937,7 +7998,13 @@
    "fire"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_105_minshawi",
+    "start": 0.0,
+    "end": 14.63
+   }
+  ],
   "main": "barren"
  },
  "px223848": {
@@ -8052,6 +8119,11 @@
     "episode": "056_waqia_tunaiji",
     "start": 0.0,
     "end": 40.0
+   },
+   {
+    "episode": "short_093_ghamdi",
+    "start": 0.0,
+    "end": 17.16
    }
   ],
   "main": "flowers"
@@ -8112,6 +8184,11 @@
     "episode": "056_waqia_tunaiji",
     "start": 0.0,
     "end": 37.0
+   },
+   {
+    "episode": "short_097_shuraym",
+    "start": 0.0,
+    "end": 10.93
    }
   ],
   "main": "moon"
@@ -8149,7 +8226,13 @@
    "night"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_093_ghamdi",
+    "start": 0.0,
+    "end": 3.91
+   }
+  ],
   "main": "night_sky"
  },
  "px360833": {
@@ -8167,7 +8250,13 @@
    "night"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_110_sudais",
+    "start": 0.0,
+    "end": 13.76
+   }
+  ],
   "main": "mountain"
  }
 }
