@@ -1,0 +1,180 @@
+{
+ "id": "khatma_juz12_husary",
+ "base": {
+  "style": "khatma",
+  "series_label": "الختمة المرتلة · الجزء الثاني عشر",
+  "reciter_id": 6,
+  "reciter_name": "محمود خليل الحصري",
+  "intro_seconds": 4.0,
+  "outro_seconds": 3.0,
+  "crossfade": 1.5,
+  "bg_brightness": -0.1,
+  "blur": 7,
+  "group_chars": 230,
+  "preset": "veryfast",
+  "crf": 22,
+  "meanings_source": "التفسير الميسر",
+  "meanings": {}
+ },
+ "parts": [
+  {
+   "surah": 11,
+   "surah_name": "هود",
+   "ayah_from": 6,
+   "ayah_to": 123,
+   "scenes": [
+    {
+     "from_ayah": 6,
+     "to_ayah": 24,
+     "tags": [
+      "sky"
+     ],
+     "main": [
+      "sky",
+      "cloud_sea"
+     ],
+     "why": "وما من دابة في الأرض إلا على الله رزقها"
+    },
+    {
+     "from_ayah": 25,
+     "to_ayah": 49,
+     "tags": [
+      "rough_sea"
+     ],
+     "main": [
+      "rough_sea",
+      "storm"
+     ],
+     "why": "نوح والسفينة والطوفان"
+    },
+    {
+     "from_ayah": 50,
+     "to_ayah": 60,
+     "tags": [
+      "desert"
+     ],
+     "main": [
+      "desert",
+      "barren"
+     ],
+     "why": "هود وعاد"
+    },
+    {
+     "from_ayah": 61,
+     "to_ayah": 68,
+     "tags": [
+      "mountain"
+     ],
+     "main": [
+      "mountain"
+     ],
+     "why": "صالح وثمود"
+    },
+    {
+     "from_ayah": 69,
+     "to_ayah": 83,
+     "tags": [
+      "storm_sky"
+     ],
+     "main": [
+      "storm_sky",
+      "volcano"
+     ],
+     "why": "إبراهيم ولوط"
+    },
+    {
+     "from_ayah": 84,
+     "to_ayah": 99,
+     "tags": [
+      "field"
+     ],
+     "main": [
+      "field",
+      "crops"
+     ],
+     "why": "شعيب ومدين"
+    },
+    {
+     "from_ayah": 100,
+     "to_ayah": 123,
+     "tags": [
+      "sun"
+     ],
+     "main": [
+      "sun",
+      "lake"
+     ],
+     "why": "وأقم الصلاة طرفي النهار"
+    }
+   ]
+  },
+  {
+   "surah": 12,
+   "surah_name": "يوسف",
+   "ayah_from": 1,
+   "ayah_to": 52,
+   "scenes": [
+    {
+     "from_ayah": 1,
+     "to_ayah": 6,
+     "tags": [
+      "night_sky"
+     ],
+     "main": [
+      "night_sky",
+      "moon"
+     ],
+     "why": "رؤيا يوسف: الشمس والقمر والكواكب"
+    },
+    {
+     "from_ayah": 7,
+     "to_ayah": 20,
+     "tags": [
+      "desert"
+     ],
+     "main": [
+      "desert",
+      "plain"
+     ],
+     "why": "إخوة يوسف والجب"
+    },
+    {
+     "from_ayah": 21,
+     "to_ayah": 34,
+     "tags": [
+      "palm"
+     ],
+     "main": [
+      "palm",
+      "forest"
+     ],
+     "why": "يوسف في بيت العزيز"
+    },
+    {
+     "from_ayah": 35,
+     "to_ayah": 42,
+     "tags": [
+      "barren"
+     ],
+     "main": [
+      "barren",
+      "mountain"
+     ],
+     "why": "يوسف في السجن"
+    },
+    {
+     "from_ayah": 43,
+     "to_ayah": 52,
+     "tags": [
+      "crops"
+     ],
+     "main": [
+      "crops",
+      "field"
+     ],
+     "why": "رؤيا الملك: سبع بقرات وسبع سنبلات"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "id": "056_waqia_tunaiji",
+ "surah": 56,
+ "surah_name": "الواقعة",
+ "reciter_id": 161,
+ "reciter_name": "خليفة الطنيجي",
+ "audio": "raw/tunaiji_56.mp3",
+ "timings": "raw/rec_161_56.json",
+ "intro_seconds": 4.0,
+ "outro_seconds": 3.0,
+ "crossfade": 1.5,
+ "meanings_source": "التفسير الميسر",
+ "bg_mode": "loopfade",
+ "preset": "veryfast",
+ "crf": 22,
+ "meanings": {},
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 6,
+   "tags": [
+    "storm_sky"
+   ],
+   "main": [
+    "storm_sky",
+    "storm"
+   ],
+   "why": "إذا وقعت الواقعة، وبست الجبال بسًا"
+  },
+  {
+   "from_ayah": 7,
+   "to_ayah": 26,
+   "tags": [
+    "waterfall"
+   ],
+   "main": [
+    "waterfall",
+    "stream"
+   ],
+   "why": "السابقون السابقون في جنات النعيم"
+  },
+  {
+   "from_ayah": 27,
+   "to_ayah": 40,
+   "tags": [
+    "forest"
+   ],
+   "main": [
+    "forest",
+    "flowers"
+   ],
+   "why": "في سدر مخضود وطلح منضود"
+  },
+  {
+   "from_ayah": 41,
+   "to_ayah": 56,
+   "tags": [
+    "volcano"
+   ],
+   "main": [
+    "volcano",
+    "fire"
+   ],
+   "why": "أصحاب الشمال في سموم وحميم"
+  },
+  {
+   "from_ayah": 57,
+   "to_ayah": 62,
+   "tags": [
+    "sky"
+   ],
+   "main": [
+    "sky",
+    "cloud_sea"
+   ],
+   "why": "نحن خلقناكم فلولا تصدقون"
+  },
+  {
+   "from_ayah": 63,
+   "to_ayah": 67,
+   "tags": [
+    "crops"
+   ],
+   "main": [
+    "crops",
+    "field"
+   ],
+   "why": "أفرأيتم ما تحرثون"
+  },
+  {
+   "from_ayah": 68,
+   "to_ayah": 70,
+   "tags": [
+    "river"
+   ],
+   "main": [
+    "river",
+    "stream"
+   ],
+   "why": "أفرأيتم الماء الذي تشربون"
+  },
+  {
+   "from_ayah": 71,
+   "to_ayah": 74,
+   "tags": [
+    "fire"
+   ],
+   "main": [
+    "fire"
+   ],
+   "why": "أفرأيتم النار التي تورون"
+  },
+  {
+   "from_ayah": 75,
+   "to_ayah": 82,
+   "tags": [
+    "night_sky"
+   ],
+   "main": [
+    "night_sky",
+    "moon"
+   ],
+   "why": "فلا أقسم بمواقع النجوم"
+  },
+  {
+   "from_ayah": 83,
+   "to_ayah": 96,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun",
+    "lake"
+   ],
+   "why": "فروح وريحان وجنة نعيم"
+  }
+ ]
+}
