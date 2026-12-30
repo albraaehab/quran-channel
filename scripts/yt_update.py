@@ -29,3 +29,9 @@ req = urllib.request.Request("https://www.googleapis.com/youtube/v3/videos?part=
                              method="PUT", headers=auth | {"Content-Type": "application/json"})
 urllib.request.urlopen(req).read()
 print("description updated:", vid, cur["title"][:60])
+th = os.path.join(os.path.dirname(f), "thumb.jpg")
+if os.path.exists(th):   # the episode's thumbnail too (e.g. a video that went up before its thumbnail was ready)
+    req = urllib.request.Request(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
+                                 data=open(th, "rb").read(), method="POST", headers=auth | {"Content-Type": "image/jpeg"})
+    urllib.request.urlopen(req).read()
+    print("thumbnail set:", vid)
