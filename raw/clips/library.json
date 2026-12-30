@@ -3338,6 +3338,11 @@
     "episode": "short_078_6-16_shatri",
     "start": 0.0,
     "end": 9.23
+   },
+   {
+    "episode": "056_waqia_tunaiji",
+    "start": 9.23,
+    "end": 26.0
    }
   ],
   "main": "lake"
@@ -5778,7 +5783,13 @@
    "field"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "056_waqia_tunaiji",
+    "start": 0.0,
+    "end": 19.0
+   }
+  ],
   "main": "crops"
  },
  "px81269": {
@@ -6865,7 +6876,13 @@
    "clouds"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "056_waqia_tunaiji",
+    "start": 0.0,
+    "end": 18.0
+   }
+  ],
   "main": "cloud_sea"
  },
  "px175487": {
@@ -7469,7 +7486,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "056_waqia_tunaiji",
+    "start": 0.0,
+    "end": 33.0
+   }
+  ],
   "main": "waterfall"
  },
  "px235063": {
@@ -7553,7 +7576,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "056_waqia_tunaiji",
+    "start": 0.0,
+    "end": 28.65
+   }
+  ],
   "main": "river"
  },
  "px216134": {
@@ -7828,7 +7857,13 @@
    "fire"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "056_waqia_tunaiji",
+    "start": 0.0,
+    "end": 61.0
+   }
+  ],
   "main": "fire"
  },
  "px61277": {
@@ -7862,7 +7897,13 @@
    "fire"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "056_waqia_tunaiji",
+    "start": 0.0,
+    "end": 32.66
+   }
+  ],
   "main": "fire"
  },
  "px35557": {
@@ -7913,7 +7954,13 @@
    "fire"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "056_waqia_tunaiji",
+    "start": 0.0,
+    "end": 15.0
+   }
+  ],
   "main": "storm_sky"
  },
  "px8625": {
@@ -8000,7 +8047,13 @@
    "night"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "056_waqia_tunaiji",
+    "start": 0.0,
+    "end": 40.0
+   }
+  ],
   "main": "flowers"
  },
  "px7924": {
@@ -8054,7 +8107,13 @@
    "night"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "056_waqia_tunaiji",
+    "start": 0.0,
+    "end": 37.0
+   }
+  ],
   "main": "moon"
  },
  "px54835": {
