@@ -2082,7 +2082,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz12_husary__p02",
+    "start": 0.0,
+    "end": 15.0
+   }
+  ],
   "main": "palm"
  },
  "px122448": {
@@ -4406,6 +4412,11 @@
     "episode": "short_056_68-72_tunaiji",
     "start": 0.0,
     "end": 10.12
+   },
+   {
+    "episode": "khatma_juz12_husary__p01",
+    "start": 10.12,
+    "end": 29.0
    }
   ],
   "main": "rough_sea"
@@ -5698,7 +5709,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz12_husary__p02",
+    "start": 0.0,
+    "end": 17.0
+   }
+  ],
   "main": "crops"
  },
  "px149862": {
@@ -5943,7 +5960,13 @@
    "sun"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz12_husary__p01",
+    "start": 0.0,
+    "end": 18.0
+   }
+  ],
   "main": "field"
  },
  "px47872": {
@@ -6335,6 +6358,11 @@
     "episode": "short_097_shuraym",
     "start": 6.12,
     "end": 10.82
+   },
+   {
+    "episode": "khatma_juz12_husary__p01",
+    "start": 6.12,
+    "end": 21.0
    }
   ],
   "main": "sun"
@@ -6860,6 +6888,11 @@
     "episode": "short_105_minshawi",
     "start": 0.0,
     "end": 14.69
+   },
+   {
+    "episode": "khatma_juz12_husary__p01",
+    "start": 0.0,
+    "end": 16.0
    }
   ],
   "main": "sky"
@@ -7500,7 +7533,13 @@
    "lightning"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz12_husary__p01",
+    "start": 0.0,
+    "end": 10.0
+   }
+  ],
   "main": "storm_sky"
  },
  "px159627": {
@@ -7822,6 +7861,11 @@
     "episode": "short_094_islamsobhi",
     "start": 0.0,
     "end": 14.57
+   },
+   {
+    "episode": "khatma_juz12_husary__p01",
+    "start": 0.0,
+    "end": 20.0
    }
   ],
   "main": "mountain"
@@ -7841,7 +7885,13 @@
    "mountain"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz12_husary__p02",
+    "start": 0.0,
+    "end": 25.0
+   }
+  ],
   "main": "barren"
  },
  "px307408": {
@@ -7859,7 +7909,13 @@
    "sand"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "khatma_juz12_husary__p02",
+    "start": 0.0,
+    "end": 25.0
+   }
+  ],
   "main": "desert"
  },
  "px390228": {
@@ -8003,6 +8059,11 @@
     "episode": "short_105_minshawi",
     "start": 0.0,
     "end": 14.63
+   },
+   {
+    "episode": "khatma_juz12_husary__p01",
+    "start": 0.0,
+    "end": 59.0
    }
   ],
   "main": "barren"
@@ -8231,6 +8292,11 @@
     "episode": "short_093_ghamdi",
     "start": 0.0,
     "end": 3.91
+   },
+   {
+    "episode": "khatma_juz12_husary__p02",
+    "start": 0.0,
+    "end": 29.0
    }
   ],
   "main": "night_sky"
