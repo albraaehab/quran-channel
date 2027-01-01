@@ -1,0 +1,42 @@
+{
+ "id": "short_103_dussary",
+ "surah": 103,
+ "surah_name": "العصر",
+ "reciter_id": 97,
+ "reciter_name": "ياسر الدوسري",
+ "audio": "raw/dussary_103.mp3",
+ "timings": "raw/rec_97_103.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "meanings": {},
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 2,
+   "tags": [
+    "sun"
+   ],
+   "main": [
+    "sun",
+    "sky"
+   ],
+   "why": "والعصر"
+  },
+  {
+   "from_ayah": 3,
+   "to_ayah": 3,
+   "tags": [
+    "lake"
+   ],
+   "main": [
+    "lake",
+    "sky"
+   ],
+   "why": "إلا الذين آمنوا وعملوا الصالحات"
+  }
+ ]
+}

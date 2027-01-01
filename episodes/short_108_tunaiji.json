@@ -1,0 +1,30 @@
+{
+ "id": "short_108_tunaiji",
+ "surah": 108,
+ "surah_name": "الكوثر",
+ "reciter_id": 161,
+ "reciter_name": "خليفة الطنيجي",
+ "audio": "raw/tunaiji_108.mp3",
+ "timings": "raw/rec_161_108.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "meanings": {},
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 3,
+   "tags": [
+    "river"
+   ],
+   "main": [
+    "river",
+    "waterfall"
+   ],
+   "why": "إنا أعطيناك الكوثر"
+  }
+ ]
+}

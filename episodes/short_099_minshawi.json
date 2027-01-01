@@ -1,0 +1,54 @@
+{
+ "id": "short_099_minshawi",
+ "surah": 99,
+ "surah_name": "الزلزلة",
+ "reciter_id": 9,
+ "reciter_name": "محمد صديق المنشاوي",
+ "audio": "raw/minshawi_99.mp3",
+ "timings": "raw/rec_9_99.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "meanings": {},
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 3,
+   "tags": [
+    "volcano"
+   ],
+   "main": [
+    "volcano",
+    "barren"
+   ],
+   "why": "إذا زلزلت الأرض زلزالها وأخرجت الأرض أثقالها"
+  },
+  {
+   "from_ayah": 4,
+   "to_ayah": 5,
+   "tags": [
+    "barren"
+   ],
+   "main": [
+    "barren",
+    "desert"
+   ],
+   "why": "يومئذ تحدث أخبارها"
+  },
+  {
+   "from_ayah": 6,
+   "to_ayah": 8,
+   "tags": [
+    "plain"
+   ],
+   "main": [
+    "plain",
+    "desert"
+   ],
+   "why": "يومئذ يصدر الناس أشتاتًا"
+  }
+ ]
+}

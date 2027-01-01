@@ -1,0 +1,78 @@
+{
+ "id": "short_095_ghamdi",
+ "surah": 95,
+ "surah_name": "التين",
+ "reciter_id": "mq30",
+ "reciter_name": "سعد الغامدي",
+ "audio": "raw/ghamdi_95.mp3",
+ "timings": "raw/rec_mq30_95.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "meanings": {},
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 1,
+   "tags": [
+    "forest"
+   ],
+   "main": [
+    "forest",
+    "plants"
+   ],
+   "why": "والتين والزيتون"
+  },
+  {
+   "from_ayah": 2,
+   "to_ayah": 2,
+   "tags": [
+    "mountain"
+   ],
+   "main": [
+    "mountain"
+   ],
+   "why": "وطور سينين"
+  },
+  {
+   "from_ayah": 3,
+   "to_ayah": 3,
+   "tags": [
+    "desert"
+   ],
+   "main": [
+    "desert",
+    "plain",
+    "barren"
+   ],
+   "why": "وهذا البلد الأمين"
+  },
+  {
+   "from_ayah": 4,
+   "to_ayah": 6,
+   "tags": [
+    "sky"
+   ],
+   "main": [
+    "sky",
+    "sun"
+   ],
+   "why": "لقد خلقنا الإنسان في أحسن تقويم"
+  },
+  {
+   "from_ayah": 7,
+   "to_ayah": 8,
+   "tags": [
+    "cloud_sea"
+   ],
+   "main": [
+    "cloud_sea",
+    "sky"
+   ],
+   "why": "أليس الله بأحكم الحاكمين"
+  }
+ ]
+}

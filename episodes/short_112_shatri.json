@@ -1,0 +1,30 @@
+{
+ "id": "short_112_shatri",
+ "surah": 112,
+ "surah_name": "الإخلاص",
+ "reciter_id": 4,
+ "reciter_name": "أبو بكر الشاطري",
+ "audio": "raw/shatri_112.mp3",
+ "timings": "raw/rec_4_112.json",
+ "intro_seconds": 0.2,
+ "outro_seconds": 1.0,
+ "crossfade": 1.0,
+ "meanings_source": "التفسير الميسر",
+ "format": "vertical",
+ "bg_mode": "loopfade",
+ "meanings": {},
+ "scenes": [
+  {
+   "from_ayah": 1,
+   "to_ayah": 4,
+   "tags": [
+    "cloud_sea"
+   ],
+   "main": [
+    "cloud_sea",
+    "sky"
+   ],
+   "why": "قل هو الله أحد"
+  }
+ ]
+}
