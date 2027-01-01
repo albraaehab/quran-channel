@@ -8324,5 +8324,124 @@
    }
   ],
   "main": "mountain"
+ },
+ "px125415": {
+  "file": "raw/clips/px125415.mp4",
+  "duration": 21.0,
+  "source": "Pixabay",
+  "pixabay_id": 125415,
+  "title": "drone, aerial view, beach, coastline, ocean, sea, estuary, sandbar, lagoon, white sand, turquoise water, coastal vegetation, shore, landscape, nature, travel, summer, sunshine, aerial footage, waterway, dune, seascape",
+  "page": "https://pixabay.com/videos/id-125415/",
+  "license": "Pixabay Content License",
+  "artist": "Tom_Dorval",
+  "thumb": "https://cdn.pixabay.com/video/2022/07/25/125415-733398945_medium.jpg",
+  "tags": [
+   "desert"
+  ],
+  "reviewed": true,
+  "used": [],
+  "main": "beach"
+ },
+ "px367099": {
+  "file": "raw/clips/px367099.mp4",
+  "duration": 11.0,
+  "source": "Pixabay",
+  "pixabay_id": 367099,
+  "title": "beach, sand, region-de-murcia, san-pedro-del-pinatar, morning, coast, sea, mediterranean, aerial, drone, dune, landscape, beautiful, blue, waves, ocean, shoreline, tranquil, serene, nature",
+  "page": "https://pixabay.com/videos/id-367099/",
+  "license": "Pixabay Content License",
+  "artist": "Leolo212",
+  "thumb": "https://cdn.pixabay.com/video/2026/07/28/367099_medium.jpg",
+  "tags": [
+   "desert"
+  ],
+  "reviewed": true,
+  "used": [],
+  "main": "beach"
+ },
+ "px62316": {
+  "file": "raw/clips/px62316.mp4",
+  "duration": 60.0,
+  "source": "Pixabay",
+  "pixabay_id": 62316,
+  "title": "beach, coastline, ocean, sea, wave, aerial view, drone, shoreline, sand, sand dune, coastal vegetation, forest, beachgoer, summer, vacation, travel, seascape, nature, scenic, blue water, coastal landscape, sunlight",
+  "page": "https://pixabay.com/videos/id-62316/",
+  "license": "Pixabay Content License",
+  "artist": "dlabiebrzy",
+  "thumb": "https://cdn.pixabay.com/video/2021/01/19/62316-504238575_medium.jpg",
+  "tags": [
+   "desert"
+  ],
+  "reviewed": true,
+  "used": [],
+  "main": "beach"
+ },
+ "px71494": {
+  "file": "raw/clips/px71494.mp4",
+  "duration": 53.0,
+  "source": "Pixabay",
+  "pixabay_id": 71494,
+  "title": "desert, landscape, New Mexico, Southwest, United States, aerial, drone, hill, mountain, plain, wilderness, arid, scrubland, red-earth, railroad, freight-train, blue-sky, rocky, panorama, remote",
+  "page": "https://pixabay.com/videos/id-71494/",
+  "license": "Pixabay Content License",
+  "artist": "geraldmullins",
+  "thumb": "https://cdn.pixabay.com/video/2021/04/18/71494-538476239_medium.jpg",
+  "tags": [
+   "desert"
+  ],
+  "reviewed": true,
+  "used": [],
+  "main": "barren"
+ },
+ "px317982": {
+  "file": "raw/clips/px317982.mp4",
+  "duration": 18.0,
+  "source": "Pixabay",
+  "pixabay_id": 317982,
+  "title": "australia, outback, rocks, cliff, nature, landscape, bush, scenic, scrubland, aerial, drone, outdoors, wilderness, desert, rocky, terrain, arid, vast, remote",
+  "page": "https://pixabay.com/videos/id-317982/",
+  "license": "Pixabay Content License",
+  "artist": "Ian5152",
+  "thumb": "https://cdn.pixabay.com/video/2025/11/25/317982_medium.jpg",
+  "tags": [
+   "desert"
+  ],
+  "reviewed": true,
+  "used": [],
+  "main": "barren"
+ },
+ "px128114": {
+  "file": "raw/clips/px128114.mp4",
+  "duration": 11.0,
+  "source": "Pixabay",
+  "pixabay_id": 128114,
+  "title": "salt flat, salt, Salar de Uyuni, Bolivia, Andes, mountain, cracked earth, polygon, desert, landscape, aerial, drone, horizon, sky, blue, white, high altitude, remote, nature, panorama",
+  "page": "https://pixabay.com/videos/id-128114/",
+  "license": "Pixabay Content License",
+  "artist": "antonlukin",
+  "thumb": "https://cdn.pixabay.com/video/2022/08/17/128114-740906918_medium.jpg",
+  "tags": [
+   "desert"
+  ],
+  "reviewed": true,
+  "used": [],
+  "main": "plain"
+ },
+ "px219027": {
+  "file": "raw/clips/px219027.mp4",
+  "duration": 35.0,
+  "source": "Pixabay",
+  "pixabay_id": 219027,
+  "title": "mountain, mountain range, aerial, drone, landscape, wilderness, arid, scrubland, shrub, hill, desert, twilight, sunset, sky, scenic, remote, nature, flight, panorama, travel",
+  "page": "https://pixabay.com/videos/id-219027/",
+  "license": "Pixabay Content License",
+  "artist": "Lenzatic",
+  "thumb": "https://cdn.pixabay.com/video/2024/07/01/219027_medium.jpg",
+  "tags": [
+   "desert"
+  ],
+  "reviewed": true,
+  "used": [],
+  "main": "plain"
  }
 }
