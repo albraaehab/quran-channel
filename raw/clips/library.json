@@ -4837,7 +4837,13 @@
    "green"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_095_ghamdi",
+    "start": 0.0,
+    "end": 8.86
+   }
+  ],
   "main": "plants"
  },
  "px120396": {
@@ -6662,6 +6668,11 @@
     "episode": "067_mulk_shatri",
     "start": 0.0,
     "end": 19.75
+   },
+   {
+    "episode": "short_103_dussary",
+    "start": 19.75,
+    "end": 32.8
    }
   ],
   "main": "sky"
@@ -6792,6 +6803,11 @@
     "episode": "055_rahman_islamsobhi",
     "start": 0.0,
     "end": 20.88
+   },
+   {
+    "episode": "short_112_shatri",
+    "start": 20.88,
+    "end": 33.29
    }
   ],
   "main": "sky"
@@ -6840,6 +6856,11 @@
     "episode": "short_094_alqasim",
     "start": 0.0,
     "end": 7.06
+   },
+   {
+    "episode": "short_103_dussary",
+    "start": 7.06,
+    "end": 13.29
    }
   ],
   "main": "sky"
@@ -6864,6 +6885,11 @@
     "episode": "short_097_ghamdi",
     "start": 0.0,
     "end": 10.79
+   },
+   {
+    "episode": "short_095_ghamdi",
+    "start": 10.79,
+    "end": 25.0
    }
   ],
   "main": "sky"
@@ -7105,6 +7131,11 @@
     "episode": "036_yasin_ghamdi",
     "start": 0.0,
     "end": 44.69
+   },
+   {
+    "episode": "short_095_ghamdi",
+    "start": 44.69,
+    "end": 56.76
    }
   ],
   "main": "cloud_sea"
@@ -7748,7 +7779,13 @@
    "water"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_108_tunaiji",
+    "start": 0.0,
+    "end": 14.52
+   }
+  ],
   "main": "waterfall"
  },
  "px29312": {
@@ -7813,6 +7850,11 @@
     "episode": "short_095_islamsobhi",
     "start": 0.0,
     "end": 5.75
+   },
+   {
+    "episode": "short_095_ghamdi",
+    "start": 5.75,
+    "end": 8.51
    }
   ],
   "main": "mountain"
@@ -8390,7 +8432,13 @@
    "desert"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_099_minshawi",
+    "start": 0.0,
+    "end": 17.91
+   }
+  ],
   "main": "barren"
  },
  "px317982": {
@@ -8407,7 +8455,13 @@
    "desert"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_099_minshawi",
+    "start": 0.0,
+    "end": 13.2
+   }
+  ],
   "main": "barren"
  },
  "px128114": {
@@ -8424,7 +8478,13 @@
    "desert"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_095_ghamdi",
+    "start": 0.0,
+    "end": 5.49
+   }
+  ],
   "main": "plain"
  },
  "px219027": {
@@ -8441,7 +8501,13 @@
    "desert"
   ],
   "reviewed": true,
-  "used": [],
+  "used": [
+   {
+    "episode": "short_099_minshawi",
+    "start": 0.0,
+    "end": 29.76
+   }
+  ],
   "main": "plain"
  }
 }
